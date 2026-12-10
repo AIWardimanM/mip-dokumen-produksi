@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dokumen SOP dan Standar · Engineering · Mandiri Intiperkasa</title>
-<meta name="description" content="Daftar induk dan isi dokumen SOP, INK, serta Standar Parameter Departemen Engineering PT Mandiri Intiperkasa.">
+<title>Dokumen Produksi · Mandiri Intiperkasa</title>
+<meta name="description" content="Daftar induk dan isi dokumen SOP, INK, Standar Parameter, dan Formulir Departemen Produksi PT Mandiri Intiperkasa.">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" href="gambar/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="sistem/tampilan.css">
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="top">
   <div class="bar">
     <div class="wrap">
-      <a class="logo" href="#/beranda" aria-label="Beranda dokumen Engineering"><img src="assets/logo.png" alt="Mandiri Coal, Fueling Tomorrow" width="138" height="40"></a>
+      <a class="logo" href="#/beranda" aria-label="Beranda dokumen Produksi"><img src="gambar/logo.png" onerror="this.hidden=true" alt="Mandiri Coal, Fueling Tomorrow" width="138" height="40"></a>
       <span class="sep" aria-hidden="true"></span>
-      <div class="name">Dokumen Engineering<small>PT Mandiri Intiperkasa</small></div>
+      <div class="name">Dokumen Produksi<small>PT Mandiri Intiperkasa</small></div>
       <nav class="util" aria-label="Tautan sumber">
         <a href="https://us06web.zoom.us/j/89572906444?pwd=Zjkq8L7PfS8JYvo5nIai6w0vfDfZYm.1" target="_blank" rel="noopener">DOC Selasa sd. Minggu</a>
         <a href="https://us06web.zoom.us/j/84530605800?pwd=yeJNLfxbYQubx1ZbHEtObcrgI8qA8n.1" target="_blank" rel="noopener">DOC Senin</a>
@@ -30,12 +30,12 @@
   <nav class="tabs" aria-label="Menu utama">
     <div class="wrap">
       <a href="#/beranda" data-k="beranda">Beranda</a>
-      <a href="#/dokumen" data-k="dok">Dokumen ENG MIP</a>
+      <a href="#/dokumen" data-k="dok">Dokumen PRD MIP</a>
       <a href="#/agenda" data-k="agenda">Agenda Tim</a>
       <a href="#/cuti" data-k="cuti">Roster Cuti</a>
       <a href="#/tautan" data-k="tautan">Daftar Tautan</a>
       <a href="#/struktur" data-k="struktur">Struktur Organisasi MIP</a>
-      <a href="#/kontak" data-k="kontak">Daftar Email MIP</a>
+      <a href="#/email" data-k="kontak">Daftar Email MIP</a>
     </div>
   </nav>
 </header>
@@ -46,12 +46,16 @@
     <span id="upd"></span>
   </div>
 </footer>
-<script src="assets/register.js"></script>
-<script src="assets/links.js"></script>
-<script src="assets/halaman.js"></script>
-<script src="assets/beranda.js"></script>
-<script src="assets/agenda.js"></script>
-<script src="assets/cuti.js"></script>
-<script src="assets/app.js"></script>
+<!-- data/ : isi situs, satu berkas per menu (yang rutin diubah) -->
+<script src="data/pengaturan.js"></script>
+<script src="data/beranda.js"></script>
+<script src="data/dokumen-daftar-induk.js"></script>
+<script src="data/agenda-tim.js"></script>
+<script src="data/roster-cuti.js"></script>
+<script src="data/tautan.js"></script>
+<script src="data/struktur-organisasi.js"></script>
+<script src="data/daftar-email.js"></script>
+<!-- sistem/ : mesin situs (sama di repo Engineering dan Produksi, jarang diubah) -->
+<script src="sistem/mesin.js"></script>
 </body>
 </html>

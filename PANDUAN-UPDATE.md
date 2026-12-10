@@ -3,22 +3,29 @@
 Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap kali kamu menyimpan perubahan
 (*Commit*) di GitHub, Vercel membangun ulang website dalam ±1 menit. Tidak ada yang perlu dipasang di komputer.
 
-## Peta berkas
+## Peta berkas: "mau ubah apa, buka berkas mana"
 
-| Lokasi                    | Isinya                                                            |
-|---------------------------|-------------------------------------------------------------------|
-| `assets/register.js`      | Daftar induk: satu baris per dokumen (judul, revisi, tanggal, dll) |
-| `assets/sop-010.js` dst.  | Isi lengkap dokumen (`sop-`, `std-`, `ink-` + 3 digit nomor)      |
-| `assets/fig/`             | Gambar/diagram yang dipotong dari PDF                             |
-| `pdf/MIP-SOP-ENG-010.pdf` | PDF asli untuk tombol "Unduh PDF" (nama = ID dokumen)             |
-| `index.html`, `assets/app.js`, `assets/style.css` | Mesin dan tampilan. Biasanya tidak perlu diubah |
+| Yang ingin diubah | Buka berkas / folder |
+|---|---|
+| Nama situs, menu tampil/sembunyi, link Zoom, kelompok dokumen | `data/pengaturan.js` |
+| Pengumuman, poster, galeri Beranda | `data/beranda.js` (gambar ke `gambar/beranda/`) |
+| Judul, revisi, tanggal dokumen; menambah/menghapus dokumen | `data/dokumen-daftar-induk.js` |
+| PDF asli dokumen | `dokumen/pdf/<ID>.pdf` |
+| Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen/isi/<ID>.js` (+ gambar ke `dokumen/gambar/`) |
+| Agenda Tim | `data/agenda-tim.js` |
+| Roster Cuti | `data/roster-cuti.js` |
+| Daftar tautan | `data/tautan.js` |
+| Bagan struktur organisasi | `data/struktur-organisasi.js` (PDF ke `dokumen/struktur-organisasi/`) |
+| Daftar email | `data/daftar-email.js` |
+| Logo dan ikon tab | `gambar/logo.png`, `gambar/favicon.png` |
+| Tampilan dan perilaku situs (jarang) | `sistem/tampilan.css`, `sistem/mesin.js` |
 
-**ID dokumen** = nomor dokumen dengan garis hubung. `MIP/SOP/ENG/010` → `MIP-SOP-ENG-010`.
+**ID dokumen** = nomor dokumen dengan garis hubung. `MIP/SOP/PRD/001` → `MIP-SOP-PRD-001`.
 
 ## Tugas 1. Mengubah data dokumen (judul, revisi, tanggal)
 
-1. Di GitHub, buka `assets/register.js`, klik ikon **pensil** (Edit this file).
-2. Tekan Ctrl+F, cari nomor dokumen (mis. `MIP/SOP/ENG/010`).
+1. Di GitHub, buka `data/dokumen-daftar-induk.js`, klik ikon **pensil** (Edit this file).
+2. Tekan Ctrl+F, cari nomor dokumen (mis. `MIP/SOP/PRD/001`).
 3. Ubah nilainya, **jangan menghapus tanda kutip `"`, koma `,`, atau kurung `{ }`**.
 4. Klik **Commit changes** (kanan atas) → **Commit changes**. Tunggu ±1 menit, lalu buka website (tekan Ctrl+F5).
 
@@ -26,52 +33,58 @@ Arti kolom pada satu baris:
 
 | Kolom        | Contoh                          | Keterangan                                              |
 |--------------|---------------------------------|---------------------------------------------------------|
-| `no`         | `"MIP/SOP/ENG/010"`             | Nomor dokumen                                           |
-| `jenis`      | `"SOP"`                         | `SOP`, `INK`, `STD`, atau `JSA`                         |
+| `no`         | `"MIP/SOP/PRD/001"`             | Nomor dokumen                                           |
+| `jenis`      | `"SOP"`                         | `SOP`, `INK`, `STD`, `FRM`, atau `JSA`                         |
 | `judul`      | `"Pembuatan dan Perawatan ..."` | Judul                                                   |
-| `seksi`      | `"MSV"`                         | Kode seksi (SVY, MPE, MDV, MSV)                         |
+| `seksi`      | `""`                            | Kode seksi (boleh dikosongkan)                          |
+| `kelompok`   | `"air"`                         | (opsional) kelompok kegiatan: lahan, ob, coal, jalan, air |
 | `efektif`    | `"2024-10-07"`                  | Tanggal berlaku, format TAHUN-BULAN-TANGGAL             |
 | `rev`        | `"00"`                          | Nomor revisi                                            |
 | `tglDok`     | `"2024-10-07"`                  | (opsional) tanggal pada header dokumen                  |
-| `id`         | `"MIP-SOP-ENG-010"`             | Jangan diubah                                           |
-| `hasContent` | `true`                          | `true` jika ada berkas isi `assets/sop-010.js`          |
+| `id`         | `"MIP-SOP-PRD-001"`             | Jangan diubah                                           |
+| `hasContent` | `true`                          | `true` jika ada berkas isi `dokumen/isi/<ID>.js`          |
 | `pages`      | `7`                             | (opsional) jumlah halaman                               |
 | `link`       | `"https://..."` atau `null`     | (opsional) tautan sumber (Drive/Bitrix)                 |
 
 ## Tugas 2. Mengganti PDF asli dengan revisi baru
 
-1. Beri nama file PDF baru **persis** seperti ID dokumen, mis. `MIP-SOP-ENG-010.pdf`.
-2. Di GitHub buka folder `pdf`, klik **Add file → Upload files**, seret file itu, **Commit changes**.
+1. Beri nama file PDF baru **persis** seperti ID dokumen, mis. `MIP-SOP-PRD-001.pdf`.
+2. Di GitHub buka folder `dokumen/pdf`, klik **Add file → Upload files**, seret file itu, **Commit changes**.
    Nama yang sama otomatis menimpa file lama.
-3. Ubah `rev` dan `efektif` di `register.js` (Tugas 1).
+3. Ubah `rev` dan `efektif` di `dokumen-daftar-induk.js` (Tugas 1).
 
 > Isi teks di halaman web tidak ikut berubah dari PDF. Untuk memperbarui teksnya, lihat Tugas 4.
 
 ## Tugas 3. Menambah dokumen baru (hanya data + PDF)
 
-1. Di `register.js`, **salin satu baris dokumen yang sudah ada** (dari `{` sampai `},`), tempel di bawahnya, lalu ubah
+1. Di `dokumen-daftar-induk.js`, **salin satu baris dokumen yang sudah ada** (dari `{` sampai `},`), tempel di bawahnya, lalu ubah
    isinya. Pastikan `"hasContent"` dihapus atau diubah menjadi `false` (belum ada berkas isi).
-2. Unggah PDF-nya ke folder `pdf/` dengan nama `ID-dokumen.pdf`.
+2. Unggah PDF-nya ke folder `dokumen/pdf/` dengan nama `ID-dokumen.pdf`.
 3. Commit. Dokumen muncul di daftar dengan tombol **Unduh PDF asli**.
 
 ## Tugas 4. Menambah / memperbarui isi dokumen lengkap (bisa dicari dan dibaca di web)
 
-Isi dokumen disimpan sebagai berkas `assets/sop-019.js` (format khusus). Cara paling mudah:
+Isi dokumen disimpan sebagai berkas `dokumen/isi/MIP-SOP-PRD-001.js` (format khusus). Cara paling mudah:
 
-1. Kirim PDF-nya ke Claude di chat dan minta: *"tambahkan dokumen ini ke website"* (atau *"perbarui isi SOP-010 dengan revisi baru"*).
-2. Claude memberi berkas hasil. Unggah ke GitHub: berkas `assets/sop-019.js` ke folder `assets`, gambar ke `assets/fig`,
-   PDF ke `pdf`, lalu Commit. Baris di `register.js` diberi `"hasContent": true`.
+1. Kirim PDF-nya ke Claude di chat dan minta: *"tambahkan dokumen ini ke website"* (atau *"perbarui isi SOP-PRD-001 dengan revisi baru"*).
+2. Claude memberi berkas hasil. Unggah ke GitHub: berkas isi ke folder `dokumen/isi`, gambar ke `dokumen/gambar`,
+   PDF ke `dokumen/pdf`, lalu Commit. Baris di `dokumen-daftar-induk.js` diberi `"hasContent": true`.
 
-Memuat berkas isi **tidak** butuh mengubah `index.html`: website membacanya otomatis dari `register.js`.
+Memuat berkas isi **tidak** butuh mengubah `index.html`: website membacanya otomatis dari `dokumen-daftar-induk.js`.
 
-## Tugas 5. Menghapus dokumen
+## Tugas 5. Menyalakan/mematikan menu atau mengganti kelompok
 
-Hapus barisnya di `register.js` (dari `{` sampai `},`), lalu Commit. Berkas lain boleh dibiarkan.
+Buka `data/pengaturan.js`. Di bagian `menu`, ubah `true`/`false`. Di bagian `kelompok.peta`, pasangkan ID dokumen dengan kunci kelompok (`lahan`, `ob`, `coal`, `jalan`, `air`).
+Agenda Tim dan Roster Cuti baru boleh dinyalakan setelah `data/agenda-tim.js` dan `data/roster-cuti.js` diarahkan ke spreadsheet tim Produksi.
+
+## Tugas 6. Menghapus dokumen
+
+Hapus barisnya di `dokumen-daftar-induk.js` (dari `{` sampai `},`), lalu Commit. Berkas lain boleh dibiarkan.
 
 ## Memeriksa hasil dan mengembalikan bila salah
 
 - **Cek deploy:** buka vercel.com → proyekmu → **Deployments**. Status **Ready** = sukses; **Error** = gagal.
-- **Halaman putih / daftar kosong:** hampir pasti ada tanda kutip, koma, atau kurung yang terhapus di `register.js`.
+- **Halaman putih / daftar kosong:** hampir pasti ada tanda kutip, koma, atau kurung yang terhapus di `dokumen-daftar-induk.js`.
   Perbaiki, atau batalkan perubahan: di GitHub buka **Commits**, pilih commit terakhir, klik **Revert**.
 - **Kembali ke versi sebelumnya segera:** di Vercel → Deployments → pilih deployment lama yang baik →
   titik tiga → **Promote to Production** (atau **Instant Rollback**).
@@ -80,6 +93,6 @@ Hapus barisnya di `register.js` (dari `{` sampai `},`), lalu Commit. Berkas lain
 ## Catatan
 
 - Selalu edit lewat GitHub (web); jangan mengunggah ulang seluruh paket kecuali untuk pertama kali.
-- Unggahan lewat browser GitHub dibatasi ±100 berkas sekali jalan. Unggah folder `assets`, `fig`, dan `pdf` terpisah.
+- Unggahan lewat browser GitHub dibatasi ±100 berkas sekali jalan. Unggah folder `dokumen/isi`, `dokumen/gambar`, dan `dokumen/pdf` terpisah.
 - PDF asli menyatakan bahwa salinan di luar bitrix.mandiricoal.co.id berstatus Dokumen Tidak Terkendali.
-  Bila kebijakan perusahaan tidak mengizinkan, hapus folder `pdf` (tombol Unduh PDF lalu memakai cetak ke PDF).
+  Bila kebijakan perusahaan tidak mengizinkan, kosongkan folder `dokumen/pdf` (tombol Unduh PDF lalu memakai cetak ke PDF).

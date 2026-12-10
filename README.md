@@ -1,79 +1,77 @@
-# Dokumen Engineering MIP
+# Dokumen Produksi MIP
 
-Situs internal Departemen Engineering PT Mandiri Intiperkasa. Situs ini menyatukan daftar dan isi dokumen SOP, INK, dan Standar Parameter, agenda dan roster tim, tautan kerja, struktur organisasi, serta daftar email, dalam satu alamat web.
+Situs internal Departemen Produksi PT Mandiri Intiperkasa. Isinya daftar induk dan isi dokumen SOP, INK, Standar Parameter, dan Formulir, ditambah tautan kerja, struktur organisasi, dan daftar email.
 
-- Alamat situs: https://dokumen-eng-mip.vercel.app/
-- Repository: https://github.com/AIWardimanM/mip-dokumen-engineering
+- Repository: https://github.com/AIWardimanM/mip-dokumen-produksi
+- Situs saudara: Dokumen Engineering, https://dokumen-eng-mip.vercel.app/
 - Cara memperbarui isi: lihat [PANDUAN-UPDATE.md](PANDUAN-UPDATE.md)
 
-> **Penting.** Salinan dokumen di situs ini hanya untuk referensi. Menurut ketentuan pada setiap dokumen, dokumen yang diakses, disimpan, atau diarsipkan di luar bitrix.mandiricoal.co.id berstatus *Dokumen Tidak Terkendali*. Rujuk Bitrix untuk versi terkendali. Catatan ini tampil di bagian bawah setiap halaman.
+> **Penting.** Salinan dokumen di situs ini hanya untuk referensi. Dokumen yang diakses, disimpan, atau diarsipkan di luar bitrix.mandiricoal.co.id berstatus *Dokumen Tidak Terkendali*. Rujuk Bitrix untuk versi terkendali.
 
-## Isi situs
+## Peta situs
 
-| Menu | Alamat | Isi |
+Satu menu = satu alamat = satu berkas data. Nama berkas di `data/` sama dengan nama menunya.
+
+| Menu | Alamat | Berkas yang diubah |
 |---|---|---|
-| Beranda | `#/beranda` | Halaman pertama. Pengumuman, akses cepat, poster, dan galeri foto. |
-| Dokumen ENG MIP | `#/dokumen` | Daftar induk 32 dokumen (SOP, INK, STD) dengan pencarian dan filter per jenis, seksi, dan tahap daur tambang. Dokumen yang isinya tersedia dibuka di `#/d/<ID dokumen>`. |
-| Agenda Tim | `#/agenda` | Meeting, rekonsil, dan inspeksi dari Google Sheets, dalam tampilan Daftar atau Kalender, lengkap dengan hari libur nasional. |
-| Roster Cuti | `#/cuti` | Status on site dan cuti tim Mine Plan, timeline harian per bulan, dan ringkasan cuti, dari Google Sheets. |
-| Daftar Tautan | `#/tautan` | Aplikasi dan situs kerja, ditambah tautan folder dokumen. |
-| Struktur Organisasi MIP | `#/struktur` | Bagan Engineering serta MIP Site dan Kantor Pusat, dengan PDF asli. |
-| Daftar Email MIP | `#/kontak` | Pencarian email dengan filter checkbox (divisi, klasifikasi, jabatan, jenis email) dan penyalinan massal. |
+| (semua halaman) | | `data/pengaturan.js`: nama situs, menu tampil/sembunyi, Zoom, jenis, kelompok |
+| Beranda | `#/beranda` | `data/beranda.js` + gambar di `gambar/beranda/` |
+| Dokumen PRD MIP | `#/dokumen` | `data/dokumen-daftar-induk.js` |
+| ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen/isi/<ID>.js`, `dokumen/pdf/<ID>.pdf`, `dokumen/gambar/` |
+| Agenda Tim *(nonaktif)* | `#/agenda` | `data/agenda-tim.js` → Google Sheets |
+| Roster Cuti *(nonaktif)* | `#/cuti` | `data/roster-cuti.js` → Google Sheets |
+| Daftar Tautan | `#/tautan` | `data/tautan.js` |
+| Struktur Organisasi MIP | `#/struktur` | `data/struktur-organisasi.js` + PDF di `dokumen/struktur-organisasi/` |
+| Daftar Email MIP | `#/email` | `data/daftar-email.js` |
 
-Membuka alamat tanpa tambahan apa pun otomatis diarahkan ke `#/beranda`. Halaman, bagian halaman, dan elemen tertentu dapat ditampilkan atau disembunyikan lewat satu berkas, `assets/tampilan.js`.
-
-## Cara kerja
-
-Situs ini **statis**: tidak ada server, basis data, atau proses build. Semua halaman dirender di peramban oleh JavaScript. Berkas diserahkan apa adanya oleh Vercel, dan setiap perubahan yang di-*push* ke cabang `main` langsung diterbitkan otomatis.
-
-Data berasal dari dua sumber:
-
-1. **Berkas di repository**, yaitu daftar dokumen, isi dokumen, tautan, struktur organisasi, daftar email, dan isi Beranda.
-2. **Google Sheets**, yaitu Agenda Tim dan Roster Cuti. Data dibaca langsung setiap halaman dibuka, jadi perubahan di spreadsheet langsung terlihat tanpa deploy ulang.
+Alamat lama tetap berfungsi: `#/d/<ID>` diarahkan ke `#/dokumen/<ID>`, dan `#/kontak` diarahkan ke `#/email`. Menu yang dimatikan di `data/pengaturan.js` diarahkan ke Beranda.
 
 ## Struktur berkas
 
 ```
-index.html                  Kerangka halaman, menu, banner, urutan pemuatan skrip
-assets/
-  app.js                    Seluruh logika halaman (jangan diubah tanpa perlu)
-  style.css                 Seluruh tampilan
-  tampilan.js               Saklar tampil/sembunyi halaman dan elemen
-  register.js               Daftar induk dokumen
-  sop-001.js ... std-007.js Isi dokumen, satu berkas per dokumen (huruf kecil)
-  links.js                  Daftar tautan
-  halaman.js                Struktur organisasi dan daftar email
-  beranda.js                Pengumuman, poster, dan galeri Beranda
-  agenda.js                 Pengaturan sumber data Agenda Tim
-  cuti.js                   Pengaturan sumber data Roster Cuti
-  beranda/                  Gambar poster dan galeri
-  struktur-engineering.pdf  PDF asli bagan Engineering
-  struktur-ho-site.pdf      PDF asli bagan MIP Site dan Kantor Pusat
-  logo.png, favicon.png
-pdf/                        (opsional) PDF asli dokumen, dinamai <ID>.pdf
+index.html                     Kerangka halaman (jarang diubah)
+vercel.json                    Header keamanan dan noindex
+data/                          ISI SITUS: satu berkas per menu, ini yang rutin diubah
+  pengaturan.js                Pengaturan umum situs
+  beranda.js                   Pengumuman, poster, galeri
+  dokumen-daftar-induk.js      Daftar induk dokumen
+  agenda-tim.js                Sumber data Agenda Tim
+  roster-cuti.js               Sumber data Roster Cuti
+  tautan.js                    Daftar tautan
+  struktur-organisasi.js       Bagan struktur organisasi
+  daftar-email.js              Daftar email
+dokumen/                       BERKAS DOKUMEN: dinamai sesuai ID, mis. MIP-SOP-PRD-001
+  isi/                         Isi lengkap dokumen (.js)
+  pdf/                         PDF asli (.pdf huruf kecil)
+  gambar/                      Gambar/diagram di dalam isi dokumen
+  struktur-organisasi/         PDF asli bagan organisasi
+gambar/                        GAMBAR SITUS
+  logo.png  favicon.png        (unggah)
+  beranda/                     Poster dan foto galeri Beranda
+sistem/                        MESIN SITUS: sama persis di repo Engineering dan Produksi
+  mesin.js                     Seluruh logika halaman
+  tampilan.css                 Seluruh tampilan
 ```
 
-Berkas yang paling sering diubah adalah `beranda.js`, `tampilan.js`, `links.js`, `register.js`, dan `halaman.js`. `app.js` dan `style.css` hanya perlu disentuh bila ingin mengubah perilaku atau tampilan situs.
+**Aturan nama**
+- Berkas data diberi nama sesuai menunya, dengan huruf kecil dan garis hubung.
+- Berkas dokumen diberi nama sesuai ID dokumen, yaitu nomor dengan garis hubung (`MIP/SOP/PRD/001` → `MIP-SOP-PRD-001`). Situs mencarinya otomatis dengan nama itu.
+- Gambar di dalam isi dokumen: `dokumen/gambar/<ID>-<nomor>.png`, misalnya `MIP-SOP-PRD-001-01.png`.
+
+**Menyamakan dengan situs Engineering:** isi folder `sistem/` tidak memuat teks khas departemen. Perbaikan tampilan cukup disalin antar-repo. Yang berbeda hanya `data/`, `dokumen/`, dan `gambar/`.
 
 ## Menjalankan di komputer sendiri
-
-Karena situs statis, cukup sajikan foldernya dengan server web apa pun, misalnya:
 
 ```
 python -m http.server 8000
 ```
 
-lalu buka http://localhost:8000/. Membuka `index.html` langsung dengan klik ganda (alamat `file://`) tidak disarankan, karena pembacaan data dari Google Sheets bisa diblokir peramban.
+Buka http://localhost:8000/. Jangan membuka `index.html` dengan klik ganda, karena sebagian fitur diblokir peramban.
 
 ## Data pribadi dan keamanan
 
-Situs ini memakai `noindex`, sehingga tidak muncul di mesin pencari, **tetapi tidak dilindungi kata sandi**. Siapa pun yang tahu alamatnya dapat membukanya. Perlakukan semua isi repository dan spreadsheet yang terhubung sebagai informasi yang dapat dilihat orang yang memegang alamatnya.
-
-- Daftar email dan roster cuti memuat nama dan jadwal pribadi. Pertimbangkan dengan sungguh-sungguh sebelum membuka spreadsheet-nya ke publik.
-- Untuk Agenda Tim dan Roster Cuti tersedia opsi yang lebih aman: *Publikasikan ke web* hanya pada tab yang dibutuhkan (format CSV), sehingga spreadsheet utama tetap privat. Langkahnya ada di [PANDUAN-UPDATE.md](PANDUAN-UPDATE.md).
-- Menyembunyikan halaman lewat `tampilan.js` hanya mengubah tampilan. Berkas dan data di belakangnya tetap dapat diambil oleh orang yang tahu alamatnya.
-- Jangan menyimpan kata sandi, token, atau tautan yang memberi akses ubah di repository ini.
+Situs ini memakai `noindex`, sehingga tidak muncul di mesin pencari, **tetapi tidak dilindungi kata sandi**. Siapa pun yang tahu alamatnya dapat membukanya. Daftar email dan roster memuat data pribadi. Mematikan menu hanya menyembunyikan tampilan, sedangkan berkas datanya tetap bisa diambil. Jangan menyimpan kata sandi, token, atau tautan yang memberi akses ubah di repository ini.
 
 ## Teknologi
 
-HTML, CSS, dan JavaScript biasa tanpa framework dan tanpa dependensi, ditambah font Barlow dan Barlow Condensed dari Google Fonts. Dihosting di Vercel.
+HTML, CSS, dan JavaScript biasa, tanpa framework, dependensi, maupun proses build. Dihosting di Vercel: setiap *push* ke `main` langsung terbit.
