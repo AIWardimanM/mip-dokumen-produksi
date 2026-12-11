@@ -9,11 +9,11 @@
      penting : true untuk tampilan merah "Penting"
      link, tombol : tombol opsional. link harus diawali https:// atau #/
 
-   POSTER      foto/gambar poster. File ditaruh di folder gambar/beranda/
+   POSTER      foto/gambar poster. File ditaruh di folder hublink2026/beranda/
      src (wajib), judul, tanggal, sampai, alt, link
    GALERI      foto kegiatan: src (wajib), caption, alt
 
-   Menambah gambar: simpan file di gambar/beranda/ (disarankan JPG/WebP, lebar maks 1600 px,
+   Menambah gambar: simpan file di hublink2026/beranda/ (disarankan JPG/WebP, lebar maks 1600 px,
    di bawah 500 KB per file supaya cepat dibuka), lalu tulis nama file-nya di bawah. */
 window.MIP_BERANDA={
   eyebrow:"Beranda",
@@ -27,10 +27,10 @@ window.MIP_BERANDA={
   ],
 
   poster:[
-    /* {src:"gambar/beranda/poster-k3.jpg", judul:"Poster K3 Oktober", tanggal:"2026-10-01"}, */
+    /* {src:"hublink2026/beranda/poster-k3.jpg", judul:"Poster K3 Oktober", tanggal:"2026-10-01"}, */
   ],
 
   galeri:[
-    /* {src:"gambar/beranda/kegiatan-1.jpg", caption:"Kegiatan produksi di pit"}, */
+    /* {src:"hublink2026/beranda/kegiatan-1.jpg", caption:"Kegiatan produksi di pit"}, */
   ]
 };

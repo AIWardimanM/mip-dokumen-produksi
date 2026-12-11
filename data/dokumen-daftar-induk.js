@@ -7,7 +7,7 @@
    berkas    : nama berkas dokumen, "<jenis>-<dept>-<nnn>" huruf kecil:
                  MIP/SOP/ENG/001 -> sop-eng-001  (Dokumen Engineering MIP)
                  MIP/SOP/PRD/001 -> sop-prd-001  (Dokumen Produksi MIP)
-               Isi lengkap = dokumen/isi/<berkas>.js, PDF asli = dokumen/pdf/<berkas>.pdf.
+               Isi lengkap = dokumen-js/<berkas>.js, PDF asli = dokumen/pdf/<berkas>.pdf.
                Boleh dikosongkan: dibuat otomatis dari "no". Untuk nomor yang tidak berpola baku,
                nomor urut diganti 3 huruf singkatan judul (mis. "Prosedur Tanggap Darurat" -> sop-prd-ptd).
    jenis     : SOP, INK, STD, FRM (atau JSA)
@@ -17,9 +17,9 @@
    rev       : nomor revisi, mis. "00", atau null
    link      : tautan sumber (Bitrix/Drive) atau null
    kelompok  : (opsional) kelompok alur kegiatan; bila kosong diambil dari pengaturan.js
-   hasContent: true bila berkas isi dokumen/isi/<berkas>.js sudah diunggah */
+   hasContent: true bila berkas isi dokumen-js/<berkas>.js sudah diunggah */
 window.MIP_REGISTER={"updated":"2026-12-10","folder":null,"docs":[
-{"no":"MIP/SOP/PRD/001","id":"MIP-SOP-PRD-001","berkas":"sop-prd-001","jenis":"SOP","dept":"PRD","judul":"Land Clearing","seksi":"","efektif":null,"rev":null,"link":null},
+{"no":"MIP/SOP/PRD/001","id":"MIP-SOP-PRD-001","berkas":"sop-prd-001","jenis":"SOP","dept":"PRD","judul":"Land Clearing","seksi":"","efektif":"2026-05-23","rev":"03","link":null,"hasContent":true,"pages":8,"tglDok":"2026-05-16"},
 {"no":"MIP/SOP/PRD/002","id":"MIP-SOP-PRD-002","berkas":"sop-prd-002","jenis":"SOP","dept":"PRD","judul":"Penggalian dan Pengangkutan Soil","seksi":"","efektif":null,"rev":null,"link":null},
 {"no":"MIP/SOP/PRD/003","id":"MIP-SOP-PRD-003","berkas":"sop-prd-003","jenis":"SOP","dept":"PRD","judul":"Penggalian, Pengangkutan, dan Pembuangan Material Overburden","seksi":"","efektif":null,"rev":null,"link":null},
 {"no":"MIP/SOP/PRD/004","id":"MIP-SOP-PRD-004","berkas":"sop-prd-004","jenis":"SOP","dept":"PRD","judul":"Coal Getting dan Hauling","seksi":"","efektif":null,"rev":null,"link":null},

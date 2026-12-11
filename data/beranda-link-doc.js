@@ -2,14 +2,14 @@
    Tampil sebagai bagian "Hub Link DOC" di halaman Beranda, lengkap dengan pencarian, filter perusahaan,
    dan tombol buka/tutup. Untuk menyembunyikan seluruh bagian ini, ubah tampil:true menjadi false.
 
-   perusahaan : logo di gambar/perusahaan/<kode>.webp (mip, mkp, rml, mha). Bila logo tidak ada, tampil kotak singkatan.
+   perusahaan : logo di hublink2026/perusahaan/<kode>.webp (mip, mkp, rml, mha). Bila logo tidak ada, tampil kotak singkatan.
    bagian     : tiap bagian punya id, judul, dan grup tautan.
      grup     : title (judul), sub (keterangan), logos (kode perusahaan pemilik grup), items ([nama, alamat], ...)
                 all:true = grup tetap tampil di semua filter perusahaan
                 zoom:{id, pass} = kotak Meeting ID dan Passcode dengan tombol salin
      items    : ["Nama tautan","https://..."]. Alamat kosong "" tampil sebagai "Belum tersedia".
                 Alamat yang diawali #/ membuka halaman di situs ini (contoh "#/dokumen").
-   ikonKategori: nama tautan (huruf kecil) -> berkas ikon di gambar/kategori/<nama>.webp */
+   ikonKategori: nama tautan (huruf kecil) -> berkas ikon di hublink2026/kategori/<nama>.webp */
 window.MIP_HUB={
   tampil:true,
   judul:"Hub Link DOC",
