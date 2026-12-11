@@ -113,13 +113,29 @@ mip-dokumen-produksi/
 │  └─ tautan.js
 ├─ dokumen/
 │  ├─ pdf/
-│  │  └─ sop-prd-001.pdf
+│  │  ├─ mip-sop-eng-001.pdf
+│  │  ├─ mip-sop-eng-002.pdf
+│  │  ├─ mip-sop-eng-003.PDF
+│  │  ├─ mip-sop-eng-004.PDF
+│  │  ├─ mip-sop-eng-005.pdf
+│  │  ├─ mip-sop-eng-006.pdf
+│  │  ├─ mip-sop-eng-007.pdf
+│  │  ├─ mip-sop-eng-008.pdf
+│  │  └─ … dan 20 berkas lagi
 │  ├─ png/
 │  │  └─ sop-prd-001-diagram-alir.png
 │  └─ struktur-organisasi/
 │     └─ struktur-mip-site-dan-kantor-pusat.pdf
 ├─ dokumen-js/
-│  └─ sop-prd-001.js
+│  ├─ sop-eng-001.js
+│  ├─ sop-eng-002.js
+│  ├─ sop-eng-003.js
+│  ├─ sop-eng-004.js
+│  ├─ sop-eng-005.js
+│  ├─ sop-eng-006.js
+│  ├─ sop-eng-007.js
+│  ├─ sop-eng-008.js
+│  └─ … dan 19 berkas lagi
 ├─ hublink2026/
 │  ├─ kategori/
 │  │  ├─ dewatering.webp
@@ -148,10 +164,59 @@ mip-dokumen-produksi/
 │  └─ tampilan.css
 ├─ index.html
 ├─ PANDUAN-UPDATE.md
+├─ prompt-konversi-dokumen-pdf-ke-js.md
 ├─ README.md
 └─ vercel.json
 ```
 
 ## Pemeriksaan otomatis
 
-Tidak ada masalah ditemukan: semua rujukan berkas dan gambar lengkap.
+- Berkas isi `dokumen-js/sop-eng-001.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-002.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-003.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-004.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-005.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-006.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-007.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-008.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-009.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-010.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-011.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-012.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-013.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-014.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-015.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-016.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-017.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-018.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-019.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-001.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-002.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-003.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-004.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-005.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-006.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-007.js` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-001.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-002.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-005.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-006.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-007.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-008.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-009.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-010.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-011.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-012.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-013.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-014.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-016.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-017.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-019.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-prd-001.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-001.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-002.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-003.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-004.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-005.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-006.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-007.pdf` tidak punya baris di daftar induk.
