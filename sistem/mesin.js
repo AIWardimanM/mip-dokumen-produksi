@@ -510,6 +510,89 @@ function lbOpen(items,i,from){var d=lbEl();LB.items=items;LB.i=i;LB.from=from;lb
 function lbStep(n){LB.i=(LB.i+n+LB.items.length)%LB.items.length;lbShow()}
 function lbClose(){var d=lbEl();d.hidden=true;document.body.classList.remove("lb-open");if(LB.from&&document.body.contains(LB.from))LB.from.focus()}
 
+
+/* Hub Link DOC di Beranda: data di data/beranda-link-doc.js (diambil dari repo linkMIP2026) */
+var HUB_ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+function hubKind(u){
+  if(/^#\//.test(u))return ["k-web","Halaman di situs ini"];
+  if(u.indexOf("meet.google.com")>=0)return ["k-meet","Google Meet"];
+  if(u.indexOf("zoom.us")>=0)return ["k-zoom","Zoom"];
+  if(u.indexOf("docs.google.com/spreadsheets")>=0)return ["k-sheet","Google Sheet"];
+  if(u.indexOf("drive.google.com")>=0)return ["k-drive","Google Drive"];
+  return ["k-web","Tautan web"];
+}
+function hubShort(u){var t=u.replace(/^https?:\/\//,"");return t.length<=40?t:t.split("/")[0]+"/…"}
+function hubLogo(H,k){var c=H.perusahaan[k]||{abbr:k,color:"#555"};
+  return '<img src="gambar/perusahaan/'+esc(k)+'.webp" alt="'+esc(c.abbr)+'" onerror="this.outerHTML=\'<span class=&quot;badge&quot; style=&quot;--c:'+esc(c.color)+'&quot;>'+esc(c.abbr)+'</span>\'">'}
+function hubCard(H,sec,g,it){
+  var name=it[0],url=it[1]||"",s=esc((sec.title+" "+g.title+" "+(g.sub||"")+" "+name).toLowerCase());
+  var ik=(H.ikonKategori||{})[String(name).trim().toLowerCase()];
+  var icon=ik?'<img class="category-logo" src="gambar/kategori/'+esc(ik)+'.webp" alt="" loading="lazy">':"";
+  if(!url)return '<div class="lcard off" data-s="'+s+'" data-has="0">'+icon+'<span class="lk-n">'+esc(name)+'</span><span class="lk-d">Belum tersedia</span></div>';
+  var k=hubKind(url),inner=/^#\//.test(url);
+  var plat=url.indexOf("meet.google.com")>=0?'<img class="platform-logo" src="gambar/meeting/google-meet.svg" alt="Google Meet" loading="lazy">':url.indexOf("zoom.us")>=0?'<img class="platform-logo" src="gambar/meeting/zoom.svg" alt="Zoom" loading="lazy">':"";
+  return '<a class="lcard '+k[0]+'" data-s="'+s+'" data-has="1" href="'+esc(url)+'"'+(inner?"":' target="_blank" rel="noopener"')+'>'+(icon||plat)+'<span class="lk-n">'+esc(name)+'</span>'+HUB_ARROW+
+    '<span class="lk-d">'+k[1]+'</span><span class="lk-h">'+esc(inner?"situs ini":hubShort(url))+'</span></a>';
+}
+function hubHTML(){
+  var H=window.MIP_HUB;if(!H||H.tampil===false||!(H.bagian||[]).length)return "";
+  var CO=H.perusahaan||{},n=function(items){return items.filter(function(i){return i[1]}).length};
+  var total=0,cnt={};Object.keys(CO).forEach(function(k){cnt[k]=0});
+  H.bagian.forEach(function(sec){sec.groups.forEach(function(g){var m=n(g.items);total+=m;(g.logos||[]).forEach(function(k){if(cnt[k]!=null)cnt[k]+=m})})});
+  var h='<section class="hm-s hub" id="hub" aria-labelledby="h-hub"><h2 id="h-hub">'+esc(H.judul||"Hub Link DOC")+'<span>'+esc(H.keterangan||"")+'</span></h2>'+
+    '<div class="brands">'+Object.keys(CO).map(function(k){return '<div class="brand" style="--c:'+esc(CO[k].color)+'"><div class="lgbox">'+hubLogo(H,k)+'</div><small>'+esc(CO[k].name)+'</small></div>'}).join("")+'</div>'+
+    '<div class="tools"><div class="search">'+'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'+
+    '<input id="hq" type="search" placeholder="Cari link… (contoh: Disposal, RML, Overcut)" autocomplete="off" aria-label="Cari link"></div>'+
+    '<div class="row"><span class="lbl">Perusahaan</span><div class="seg" id="hseg" role="group" aria-label="Filter perusahaan">'+
+    '<button class="chip" type="button" data-co="" aria-pressed="true">Semua<span class="n">'+total+'</span></button>'+
+    Object.keys(CO).map(function(k){return '<button class="chip" type="button" data-co="'+esc(k)+'" aria-pressed="false">'+esc(CO[k].abbr)+'<span class="n">'+cnt[k]+'</span></button>'}).join("")+
+    '</div><div class="seg push"><button class="btn primary sm" id="hopen" type="button">Expand semua</button><button class="btn sm" id="hclose" type="button">Minimize semua</button></div></div>'+
+    '<p class="count" id="hcount" aria-live="polite"></p></div><div id="happ">';
+  H.bagian.forEach(function(sec){
+    var t=sec.groups.reduce(function(a,g){return a+n(g.items)},0);
+    h+='<section class="lg open" id="hub-'+esc(sec.id)+'" data-sec><button class="hd" type="button" aria-expanded="true">'+esc(sec.title)+'<span>'+t+' link tersedia</span><i class="chev"></i></button><div class="fold"><div class="in">';
+    sec.groups.forEach(function(g){
+      var c=g.logos&&g.logos.length===1&&CO[g.logos[0]]?CO[g.logos[0]].color:"",co=g.all?"all":(g.logos||[]).join(" ");
+      h+='<div class="grp open" data-grp data-co="'+esc(co)+'"'+(c?' style="--c:'+esc(c)+'"':"")+'><button class="hd" type="button" aria-expanded="true">'+
+        (g.logos?'<span class="pills">'+g.logos.map(function(k){return '<span class="pill">'+hubLogo(H,k)+'</span>'}).join("")+'</span>':"")+
+        '<span class="grp-t">'+esc(g.title)+(g.sub?'<span>'+esc(g.sub)+'</span>':"")+'</span><span class="grp-n">'+n(g.items)+' link</span><i class="chev"></i></button>'+
+        '<div class="fold"><div class="in"><div class="pad"><div class="lc">'+g.items.map(function(it){return hubCard(H,sec,g,it)}).join("")+'</div>'+
+        (g.zoom?'<div class="zbox" data-s="zoom meeting id passcode" data-has="0"><div class="zrow"><span class="zl">Meeting ID</span><b>'+esc(g.zoom.id)+'</b><button class="btn sm copy" type="button" data-copy="'+esc(String(g.zoom.id).replace(/\s/g,""))+'">Salin</button></div>'+
+          '<div class="zrow"><span class="zl">Passcode</span><b>'+esc(g.zoom.pass)+'</b><button class="btn sm copy" type="button" data-copy="'+esc(g.zoom.pass)+'">Salin</button></div></div>':"")+
+        '</div></div></div></div>';
+    });
+    h+='</div></div></section>';
+  });
+  return h+'</div><div class="empty" id="hnone" hidden><b>Tidak ada link yang cocok</b>Coba kata kunci lain atau ubah filter perusahaan.<div><button class="btn" id="hreset" type="button">Reset pencarian</button></div></div></section>';
+}
+function hubSetup(){
+  var box=document.getElementById("hub");if(!box)return;
+  var app=document.getElementById("happ"),q=document.getElementById("hq"),seg=document.getElementById("hseg"),co="";
+  var total=+seg.querySelector(".n").textContent;
+  function setOpen(el,o){el.classList.toggle("open",o);var hd=el.querySelector(":scope > .hd");if(hd)hd.setAttribute("aria-expanded",o)}
+  function apply(){
+    var t=q.value.trim().toLowerCase(),shown=0;
+    [].forEach.call(app.querySelectorAll("[data-grp]"),function(g){
+      var gc=g.dataset.co,ok=!co||gc==="all"||gc.split(" ").indexOf(co)>=0,any=false;
+      [].forEach.call(g.querySelectorAll("[data-s]"),function(el){var hit=ok&&(!t||el.dataset.s.indexOf(t)>=0);el.hidden=!hit;if(hit){any=true;if(el.dataset.has==="1")shown++}});
+      g.hidden=!any;if(t&&any)setOpen(g,true);
+    });
+    [].forEach.call(app.querySelectorAll("[data-sec]"),function(s){var any=[].some.call(s.querySelectorAll("[data-grp]"),function(g){return !g.hidden});s.hidden=!any;if(t&&any)setOpen(s,true)});
+    document.getElementById("hnone").hidden=[].some.call(app.querySelectorAll("[data-grp]"),function(g){return !g.hidden});
+    document.getElementById("hcount").textContent=(!t&&!co)?total+" link tersedia":"Menampilkan "+shown+" dari "+total+" link";
+  }
+  box.addEventListener("click",function(e){
+    var cp=e.target.closest("button.copy");
+    if(cp){var o=cp.textContent;(navigator.clipboard?navigator.clipboard.writeText(cp.dataset.copy):Promise.reject()).then(function(){cp.textContent="Tersalin ✓";setTimeout(function(){cp.textContent=o},1200)}).catch(function(){});return}
+    var hd=e.target.closest("#happ .hd");if(hd){var b=hd.parentElement;setOpen(b,!b.classList.contains("open"));return}
+    var ch=e.target.closest("#hseg .chip");if(ch){co=ch.dataset.co;[].forEach.call(seg.querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c===ch)});apply();return}
+    if(e.target.closest("#hopen"))[].forEach.call(app.querySelectorAll(".lg,.grp"),function(a){setOpen(a,true)});
+    if(e.target.closest("#hclose"))[].forEach.call(app.querySelectorAll(".lg,.grp"),function(a){setOpen(a,false)});
+    if(e.target.closest("#hreset")){q.value="";co="";[].forEach.call(seg.querySelectorAll(".chip"),function(c,i){c.setAttribute("aria-pressed",i===0)});apply()}
+  });
+  q.addEventListener("input",apply);
+  apply();
+}
 function viewHome(){
   document.title="Beranda · "+SITE;
   var B=window.MIP_BERANDA||{},SB=SITUS.beranda||{},td=todayISO();
@@ -531,6 +614,7 @@ function viewHome(){
     });
     h+='</div></section>';
   }
+  h+=hubHTML();
   h+='<section class="hm-s" aria-labelledby="h-qa"><h2 id="h-qa">Akses cepat</h2><ul class="qa">'+
     [["#/dokumen",SITUS.menuDokumen||"Dokumen",ORDER.join(", "),"<b>"+DOCS.length+"</b> dokumen","#3F4FC4"],
      ["#/tautan","Daftar Tautan","Aplikasi dan situs kerja",nl?"<b>"+nl+"</b> tautan":"","#0F8B8D"],
@@ -549,6 +633,7 @@ function viewHome(){
     h+='</ul></section>';
   }
   main.innerHTML=h+'</div>';
+  hubSetup();
   main.querySelector(".hm").addEventListener("click",function(e){
     var b=e.target.closest("[data-lb]");if(!b)return;
     lbOpen(b.dataset.lb==="p"?pos:gal,+b.dataset.i,b);

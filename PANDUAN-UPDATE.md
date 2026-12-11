@@ -9,6 +9,7 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 |---|---|
 | Nama situs, menu tampil/sembunyi, link Zoom, kelompok dokumen | `data/pengaturan.js` |
 | Pengumuman, poster, galeri Beranda | `data/beranda.js` (gambar ke `gambar/beranda/`) |
+| Link meeting, materi, dan data DOC (Hub Link DOC di Beranda) | `data/beranda-link-doc.js` (ikon di `gambar/kategori/`, logo perusahaan di `gambar/perusahaan/`) |
 | Judul, revisi, tanggal dokumen; menambah/menghapus dokumen | `data/dokumen-daftar-induk.js` |
 | PDF asli dokumen | `dokumen/pdf/<ID>.pdf` |
 | Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen/isi/<ID>.js` (+ gambar ke `dokumen/gambar/`) |

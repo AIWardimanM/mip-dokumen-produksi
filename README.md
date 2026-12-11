@@ -15,7 +15,7 @@ Satu menu = satu alamat = satu berkas data. Nama berkas di `data/` sama dengan n
 | Menu | Alamat | Berkas yang diubah |
 |---|---|---|
 | (semua halaman) | | `data/pengaturan.js`: nama situs, menu tampil/sembunyi, Zoom, jenis, kelompok |
-| Beranda | `#/beranda` | `data/beranda.js` + gambar di `gambar/beranda/` |
+| Beranda | `#/beranda` | `data/beranda.js` (pengumuman, poster, galeri) dan `data/beranda-link-doc.js` (Hub Link DOC) |
 | Dokumen PRD MIP | `#/dokumen` | `data/dokumen-daftar-induk.js` |
 | ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen/isi/<ID>.js`, `dokumen/pdf/<ID>.pdf`, `dokumen/gambar/` |
 | Agenda Tim *(nonaktif)* | `#/agenda` | `data/agenda-tim.js` → Google Sheets |
@@ -34,6 +34,7 @@ vercel.json                    Header keamanan dan noindex
 data/                          ISI SITUS: satu berkas per menu, ini yang rutin diubah
   pengaturan.js                Pengaturan umum situs
   beranda.js                   Pengumuman, poster, galeri
+  beranda-link-doc.js          Hub Link DOC di Beranda: link meeting, materi, data DOC
   dokumen-daftar-induk.js      Daftar induk dokumen
   agenda-tim.js                Sumber data Agenda Tim
   roster-cuti.js               Sumber data Roster Cuti
@@ -46,7 +47,9 @@ dokumen/                       BERKAS DOKUMEN: dinamai sesuai ID, mis. MIP-SOP-P
   gambar/                      Gambar/diagram di dalam isi dokumen
   struktur-organisasi/         PDF asli bagan organisasi
 gambar/                        GAMBAR SITUS
-  logo.png  favicon.png        (unggah)
+  logo.png  favicon.png        Logo Mandiri Coal dan ikon tab
+  perusahaan/                  Logo MIP, MKP, RML, MHA (Hub Link DOC)
+  kategori/  meeting/          Ikon kartu Hub Link DOC
   beranda/                     Poster dan foto galeri Beranda
 sistem/                        MESIN SITUS: sama persis di repo Engineering dan Produksi
   mesin.js                     Seluruh logika halaman
