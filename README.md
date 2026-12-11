@@ -3,7 +3,7 @@
 Situs internal Departemen Produksi PT Mandiri Intiperkasa. Isinya daftar induk dan isi dokumen SOP, INK, Standar Parameter, dan Formulir, ditambah tautan kerja, struktur organisasi, dan daftar email.
 
 - Repository: https://github.com/AIWardimanM/mip-dokumen-produksi
-- Situs saudara: Dokumen Engineering, https://dokumen-eng-mip.vercel.app/
+- Web Vercel: Dokumen Engineering: https://dokumen-eng-mip.vercel.app/ ; Dokumen Produksi: https://dokumen-prd-mip.vercel.app/ ; Hublink MIP: https://linkmip2026.vercel.app/
 - Cara memperbarui isi: lihat [PANDUAN-UPDATE.md](PANDUAN-UPDATE.md)
 
 > **Penting.** Salinan dokumen di situs ini hanya untuk referensi. Dokumen yang diakses, disimpan, atau diarsipkan di luar bitrix.mandiricoal.co.id berstatus *Dokumen Tidak Terkendali*. Rujuk Bitrix untuk versi terkendali.
