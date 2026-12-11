@@ -17,7 +17,7 @@
    di bawah 500 KB per file supaya cepat dibuka), lalu tulis nama file-nya di bawah. */
 window.MIP_BERANDA={
   eyebrow:"Beranda",
-  judul:"Dokumen dan informasi Produksi FAKKK JEKI",
+  judul:"Dokumen dan informasi Produksi",
   deskripsi:"Pusat dokumen SOP, instruksi kerja, standar, formulir, tautan kerja, dan kontak Departemen Produksi PT Mandiri Intiperkasa.",
 
   pengumuman:[
