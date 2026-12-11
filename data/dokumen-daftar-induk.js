@@ -18,11 +18,11 @@
    link      : tautan sumber (Bitrix/Drive) atau null
    kelompok  : (opsional) kelompok alur kegiatan; bila kosong diambil dari pengaturan.js
    hasContent: true bila berkas isi dokumen-js/<berkas>.js sudah diunggah */
-window.MIP_REGISTER={"updated":"2026-12-10","folder":null,"docs":[
+window.MIP_REGISTER={"updated":"2026-12-11","folder":null,"docs":[
 {"no":"MIP/SOP/PRD/001","id":"MIP-SOP-PRD-001","berkas":"sop-prd-001","jenis":"SOP","dept":"PRD","judul":"Land Clearing","seksi":"","efektif":"2026-05-23","rev":"03","link":null,"hasContent":true,"pages":8,"tglDok":"2026-05-16"},
-{"no":"MIP/SOP/PRD/002","id":"MIP-SOP-PRD-002","berkas":"sop-prd-002","jenis":"SOP","dept":"PRD","judul":"Penggalian dan Pengangkutan Soil","seksi":"","efektif":null,"rev":null,"link":null},
-{"no":"MIP/SOP/PRD/003","id":"MIP-SOP-PRD-003","berkas":"sop-prd-003","jenis":"SOP","dept":"PRD","judul":"Penggalian, Pengangkutan, dan Pembuangan Material Overburden","seksi":"","efektif":null,"rev":null,"link":null},
-{"no":"MIP/SOP/PRD/004","id":"MIP-SOP-PRD-004","berkas":"sop-prd-004","jenis":"SOP","dept":"PRD","judul":"Coal Getting dan Hauling","seksi":"","efektif":null,"rev":null,"link":null},
+{"no":"MIP/SOP/PRD/002","id":"MIP-SOP-PRD-002","berkas":"sop-prd-002","jenis":"SOP","dept":"PRD","judul":"Penggalian dan Pengangkutan Soil","seksi":"","efektif":"2026-05-14","rev":"02","link":null,"hasContent":true,"pages":7,"tglDok":"2026-05-14"},
+{"no":"MIP/SOP/PRD/003","id":"MIP-SOP-PRD-003","berkas":"sop-prd-003","jenis":"SOP","dept":"PRD","judul":"Penggalian, Pengangkutan dan Pembuangan Material Overburden","seksi":"","efektif":"2026-05-04","rev":"04","link":null,"hasContent":true,"pages":10,"tglDok":"2026-05-04"},
+{"no":"MIP/SOP/PRD/004","id":"MIP-SOP-PRD-004","berkas":"sop-prd-004","jenis":"SOP","dept":"PRD","judul":"Coal Getting dan Hauling","seksi":"","efektif":"2026-05-29","rev":"06","link":null,"hasContent":true,"pages":10,"tglDok":"2026-05-29"},
 {"no":"MIP/SOP/PRD/005","id":"MIP-SOP-PRD-005","berkas":"sop-prd-005","jenis":"SOP","dept":"PRD","judul":"Dewatering","seksi":"","efektif":null,"rev":null,"link":null},
 {"no":"MIP/SOP/PRD/006","id":"MIP-SOP-PRD-006","berkas":"sop-prd-006","jenis":"SOP","dept":"PRD","judul":"Maintenance Hauling Road","seksi":"","efektif":null,"rev":null,"link":null},
 {"no":"MIP/SOP/PRD/007","id":"MIP-SOP-PRD-007","berkas":"sop-prd-007","jenis":"SOP","dept":"PRD","judul":"Pembuatan dan Perawatan Jalan Tambang","seksi":"","efektif":null,"rev":null,"link":null},
