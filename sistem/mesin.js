@@ -7,6 +7,40 @@ var DOCS=REG.docs,main=document.getElementById("main");
 var SITUS=window.MIP_SITUS||{},DEPT=SITUS.dept||"",KODE=SITUS.kode||"",MENU=SITUS.menu||{};
 var SITE=(SITUS.namaSitus||"Dokumen")+" · Mandiri Intiperkasa";
 function on(k){return MENU[k]!==false}
+/* PENAMAAN BERKAS DOKUMEN
+   Nomor baku MIP/<JENIS>/<DEPT>/<NNN> -> berkas "<jenis>-<dept>-<nnn>" (huruf kecil), contoh:
+     MIP/SOP/ENG/001 -> sop-eng-001   (Dokumen Engineering MIP)
+     MIP/SOP/PRD/001 -> sop-prd-001   (Dokumen Produksi MIP)
+     MIP/FRM/PRD/004 -> frm-prd-004
+   Isi dokumen : dokumen/isi/<berkas>.js     PDF asli : dokumen/pdf/<berkas>.pdf
+   Nomor yang tidak berpola baku tetap dikenali:
+     - kode departemen yang tidak ada di nomor diambil dari field "dept" di register, atau kode situs (pengaturan.js);
+     - nomor urut yang tidak ada diganti 3 huruf singkatan nama dokumen,
+       contoh "Prosedur Tanggap Darurat" -> "ptd", jadi berkasnya sop-prd-ptd.
+   Field "berkas" di register selalu didahulukan bila diisi (untuk pengecualian). */
+var STOP={dan:1,di:1,ke:1,dari:1,untuk:1,yang:1,pada:1,dengan:1,atau:1,the:1,of:1,and:1,"&":1};
+function singkat(t){
+  var w=String(t||"").toLowerCase().replace(/[^a-z0-9 ]+/g," ").split(/\s+/).filter(function(x){return x&&!STOP[x]});
+  var a=w.map(function(x){return x.charAt(0)}).join("");
+  if(a.length<3&&w.length){var last=w[w.length-1];a+=last.slice(1,1+3-a.length)}
+  return (a+"xxx").slice(0,3);
+}
+function huruf3(x){x=String(x||"").replace(/[^A-Za-z]/g,"");return x.length===3?x.toLowerCase():singkat(x)}
+var DEPTS=SITUS.departemen||{};
+function pecahNomor(no){
+  var m=String(no||"").trim().match(/^MIP[\s\/.\-]+([A-Za-z]{2,5})[\s\/.\-]+([A-Za-z]{2,5})[\s\/.\-]+(\d{1,4})$/i);
+  return m?{jenis:m[1].toUpperCase(),dept:m[2].toUpperCase(),nn:("00"+m[3]).slice(-3)}:null;
+}
+DOCS.forEach(function(d){
+  var p=pecahNomor(d.no);
+  d.jenis=String(d.jenis||(p&&p.jenis)||"DOK").toUpperCase();
+  d.dept=String(d.dept||(p&&p.dept)||((String(d.no||"").match(/[\/.\-]([A-Z]{3})[\/.\-]/)||[])[1])||KODE||"MIP").toUpperCase();
+  var nn=p?p.nn:(String(d.no||"").match(/(\d{1,4})\s*$/)||[])[1];
+  nn=nn?("00"+nn).slice(-3):singkat(d.judul);
+  if(!d.id)d.id=p?"MIP-"+p.jenis+"-"+p.dept+"-"+p.nn:("MIP-"+d.jenis+"-"+d.dept+"-"+nn).toUpperCase();
+  d.berkas=String(d.berkas||(huruf3(d.jenis)+"-"+huruf3(d.dept)+"-"+nn)).toLowerCase();
+  d.deptNama=DEPTS[d.dept]||d.dept;
+});
 var JS=SITUS.jenis||{},JN={};
 var ORDER=(JS.urutan||["SOP","INK","STD"]).slice();
 DOCS.forEach(function(d){if(ORDER.indexOf(d.jenis)<0)ORDER.push(d.jenis)});
@@ -51,9 +85,9 @@ function hl(txt,toks){if(!toks.length)return esc(txt);var re=new RegExp("("+toks
 
 /* index */
 function buildIndex(){DOCS.forEach(function(d){
-  d.c=CON[d.id]||null;d.tahap=d.kelompok||d.tahap||TMAP[d.id]||"";
+  d.c=CON[d.id]||null;d.tahap=d.kelompok||d.tahap||TMAP[d.id]||TMAP[d.berkas]||"";
   d.body=d.c?strs(d.c.blocks).join(" ").replace(/\*/g,"").replace(/\s+/g," "):"";
-  d.head=(d.no+" "+d.judul+" "+(d.seksi||"")+" "+(TNAMA[d.tahap]||"")+" "+d.jenis+" "+JN[d.jenis].full).toLowerCase();
+  d.head=(d.no+" "+d.judul+" "+d.berkas+" "+d.deptNama+" "+(d.seksi||"")+" "+(TNAMA[d.tahap]||"")+" "+d.jenis+" "+JN[d.jenis].full).toLowerCase();
   d.hay=(d.head+" "+d.body).toLowerCase();
 });}
 var SEKSI=[];DOCS.forEach(function(d){if(d.seksi&&SEKSI.indexOf(d.seksi)<0)SEKSI.push(d.seksi)});SEKSI.sort();
@@ -246,7 +280,7 @@ function viewDetail(id){
   if(!d){main.innerHTML='<div class="wrap" style="padding:48px 24px"><div class="empty"><b>Dokumen tidak ditemukan</b><a class="btn" href="#/dokumen">Kembali ke daftar</a></div></div>';return}
   var c=d.c,jn=JN[d.jenis];
   document.title=d.no+" "+d.judul+" · "+SITE;
-  var meta='<div><dt>Revisi</dt><dd>'+esc(d.rev||"—")+'</dd></div><div><dt>Berlaku</dt><dd>'+fmt(d.efektif)+'</dd></div>'+(d.tglDok&&d.tglDok!==d.efektif?'<div><dt>Tanggal dokumen</dt><dd>'+fmt(d.tglDok)+"</dd></div>":"")+(d.seksi?'<div><dt>Seksi</dt><dd>'+esc(KODE)+' – '+esc(d.seksi)+"</dd></div>":"")+(TNAMA[d.tahap]?'<div><dt>Kelompok</dt><dd>'+esc(TNAMA[d.tahap])+"</dd></div>":"")+(d.pages?'<div><dt>Halaman</dt><dd>'+d.pages+"</dd></div>":"");
+  var meta='<div><dt>Departemen</dt><dd>'+esc(d.deptNama)+'</dd></div><div><dt>Revisi</dt><dd>'+esc(d.rev||"—")+'</dd></div><div><dt>Berlaku</dt><dd>'+fmt(d.efektif)+'</dd></div>'+(d.tglDok&&d.tglDok!==d.efektif?'<div><dt>Tanggal dokumen</dt><dd>'+fmt(d.tglDok)+"</dd></div>":"")+(d.seksi?'<div><dt>Seksi</dt><dd>'+esc(KODE)+' – '+esc(d.seksi)+"</dd></div>":"")+(TNAMA[d.tahap]?'<div><dt>Kelompok</dt><dd>'+esc(TNAMA[d.tahap])+"</dd></div>":"")+(d.pages?'<div><dt>Halaman</dt><dd>'+d.pages+"</dd></div>":"");
   var parent="";
   if(c&&c.parent){var p=DOCS.filter(function(x){return x.id===c.parent})[0];if(p)parent='<p class="parent">Bagian dari <a href="#/dokumen/'+p.id+'">'+esc(p.no)+" "+esc(p.judul)+"</a></p>"}
   var acts='';
@@ -260,9 +294,10 @@ function viewDetail(id){
   if(!c){
     h+='<div class="wrap" style="padding-top:32px;padding-bottom:48px"><div class="nocontent" style="--c:'+jn.c+'"><h2>Isi dokumen belum dimuat</h2><p>'+
       (d.pending?"Dokumen ini belum memiliki nomor di daftar induk. ":"")+"Untuk saat ini, rujuk dokumen terkendali di Bitrix"+(d.link?" atau buka tautan sumber di atas.":".")+
-      '</p><a class="btn" href="https://bitrix.mandiricoal.co.id" target="_blank" rel="noopener">Buka Bitrix</a></div></div>';
+      '</p><a class="btn" href="https://bitrix.mandiricoal.co.id" target="_blank" rel="noopener">Buka Bitrix</a>'+
+      '<p class="fname">Nama berkas untuk dokumen ini: <code>dokumen/pdf/'+esc(d.berkas)+'.pdf</code> (PDF asli) dan <code>dokumen/isi/'+esc(d.berkas)+'.js</code> (isi lengkap).</p></div></div>';
     main.innerHTML=h;
-    fetch(PDFDIR+d.id+".pdf",{method:"HEAD"}).then(function(r){if(r.ok&&/pdf/i.test(r.headers.get("content-type")||"")){var a=document.getElementById("pdf0");if(a){a.href=PDFDIR+d.id+".pdf";a.setAttribute("download",d.id+".pdf");a.hidden=false}}}).catch(function(){});
+    findPdf(d,function(u){var a=document.getElementById("pdf0");if(a){a.href=u;a.setAttribute("download",d.berkas+".pdf");a.hidden=false}});
     return;
   }
   var toc=tocOf(c.blocks);
@@ -290,11 +325,9 @@ function setupToc(){
 }
 function setupPdf(d){
   var btn=document.getElementById("pdf"),hint=document.getElementById("hint");if(!btn)return;
-  var url=PDFDIR+d.id+".pdf",file=false;
+  var file=false;
   hint.textContent="PDF dibuat dari halaman ini lewat dialog cetak peramban. Pilih “Simpan sebagai PDF”.";
-  fetch(url,{method:"HEAD"}).then(function(r){
-    if(r.ok&&/pdf/i.test(r.headers.get("content-type")||"")){file=true;btn.href=url;btn.setAttribute("download",d.id+".pdf");hint.textContent="Unduhan memakai berkas PDF asli yang bertanda tangan."}
-  }).catch(function(){});
+  findPdf(d,function(u){file=true;btn.href=u;btn.setAttribute("download",d.berkas+".pdf");hint.textContent="Unduhan memakai berkas PDF asli yang bertanda tangan."});
   btn.addEventListener("click",function(e){
     if(file)return;e.preventDefault();
     var old=document.title;document.title=d.no.replace(/\//g,"-")+" Rev "+d.rev;
@@ -992,14 +1025,24 @@ window.addEventListener("hashchange",route);
 document.addEventListener("keydown",function(e){
   if(e.key==="/"&&!/input|textarea|select/i.test((e.target.tagName||""))){var q=document.getElementById("q");if(q){e.preventDefault();q.focus()}}
 });
+/* cari PDF asli: nama baku dulu (sop-prd-001.pdf), lalu nama lama (MIP-SOP-PRD-001.pdf) */
+function findPdf(d,cb){
+  var c=[d.berkas,d.id];(function next(i){if(i>=c.length)return;var u=PDFDIR+c[i]+".pdf";
+    fetch(u,{method:"HEAD"}).then(function(r){if(r.ok&&/pdf/i.test(r.headers.get("content-type")||""))cb(u);else next(i+1)}).catch(function(){next(i+1)})})(0);
+}
 function loadContent(cb){
   var need=DOCS.filter(function(d){return d.hasContent&&!CON[d.id]}),left=need.length;
   if(!left)return cb();
+  function done(){if(--left===0)cb()}
   need.forEach(function(d){
-    var sc=document.createElement("script");
-    sc.src=ISIDIR+d.id+".js";
-    sc.onload=sc.onerror=function(){if(--left===0)cb()};
-    document.head.appendChild(sc);
+    /* coba nama baku (sop-prd-001.js); bila tidak ada, coba nama lama (MIP-SOP-PRD-001.js) */
+    var names=[d.berkas,d.id];
+    (function load(i){
+      if(i>=names.length)return done();
+      var sc=document.createElement("script");sc.src=ISIDIR+names[i]+".js";
+      sc.onload=done;sc.onerror=function(){load(i+1)};
+      document.head.appendChild(sc);
+    })(0);
   });
 }
 buildHeader();

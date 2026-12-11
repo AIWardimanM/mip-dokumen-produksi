@@ -17,7 +17,7 @@ Satu menu = satu alamat = satu berkas data. Nama berkas di `data/` sama dengan n
 | (semua halaman) | | `data/pengaturan.js`: nama situs, menu tampil/sembunyi, Zoom, jenis, kelompok |
 | Beranda | `#/beranda` | `data/beranda.js` (pengumuman, poster, galeri) dan `data/beranda-link-doc.js` (Hub Link DOC) |
 | Dokumen PRD MIP | `#/dokumen` | `data/dokumen-daftar-induk.js` |
-| ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen/isi/<ID>.js`, `dokumen/pdf/<ID>.pdf`, `dokumen/gambar/` |
+| ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen/isi/<berkas>.js`, `dokumen/pdf/<berkas>.pdf`, `dokumen/gambar/` |
 | Agenda Tim *(nonaktif)* | `#/agenda` | `data/agenda-tim.js` → Google Sheets |
 | Roster Cuti *(nonaktif)* | `#/cuti` | `data/roster-cuti.js` → Google Sheets |
 | Daftar Tautan | `#/tautan` | `data/tautan.js` |
@@ -41,7 +41,7 @@ data/                          ISI SITUS: satu berkas per menu, ini yang rutin d
   tautan.js                    Daftar tautan
   struktur-organisasi.js       Bagan struktur organisasi
   daftar-email.js              Daftar email
-dokumen/                       BERKAS DOKUMEN: dinamai sesuai ID, mis. MIP-SOP-PRD-001
+dokumen/                       BERKAS DOKUMEN: dinamai <jenis>-<dept>-<nnn>, mis. sop-prd-001
   isi/                         Isi lengkap dokumen (.js)
   pdf/                         PDF asli (.pdf huruf kecil)
   gambar/                      Gambar/diagram di dalam isi dokumen
@@ -58,8 +58,23 @@ sistem/                        MESIN SITUS: sama persis di repo Engineering dan 
 
 **Aturan nama**
 - Berkas data diberi nama sesuai menunya, dengan huruf kecil dan garis hubung.
-- Berkas dokumen diberi nama sesuai ID dokumen, yaitu nomor dengan garis hubung (`MIP/SOP/PRD/001` → `MIP-SOP-PRD-001`). Situs mencarinya otomatis dengan nama itu.
-- Gambar di dalam isi dokumen: `dokumen/gambar/<ID>-<nomor>.png`, misalnya `MIP-SOP-PRD-001-01.png`.
+- Berkas dokumen diberi nama `<jenis>-<dept>-<nnn>` dengan huruf kecil. Bagian ini diambil dari nomor dokumen, dan `nnn` adalah 3 digit nomor urut:
+
+  | Nomor dokumen | Berkas isi | PDF asli |
+  |---|---|---|
+  | MIP/SOP/PRD/001 (Produksi MIP) | `dokumen/isi/sop-prd-001.js` | `dokumen/pdf/sop-prd-001.pdf` |
+  | MIP/FRM/PRD/004 (Produksi MIP) | `dokumen/isi/frm-prd-004.js` | `dokumen/pdf/frm-prd-004.pdf` |
+  | MIP/SOP/ENG/001 (Engineering MIP) | `dokumen/isi/sop-eng-001.js` | `dokumen/pdf/sop-eng-001.pdf` |
+  | Belum bernomor, judul "Prosedur Tanggap Darurat Banjir" | `dokumen/isi/sop-prd-ptd.js` | `dokumen/pdf/sop-prd-ptd.pdf` |
+
+  Untuk nomor yang tidak berpola baku:
+  - Kode departemen diambil dari kolom `dept`, atau dari kode situs bila `dept` kosong.
+  - Nomor urut diganti 3 huruf singkatan judul. Kata sambung (dan, di, ke, dari, untuk, yang, …) dilewati.
+
+  Nama berkas tertulis di kolom `berkas` pada daftar induk dan juga ditampilkan di halaman dokumen yang isinya belum diunggah.
+- Nama lama (`MIP-SOP-PRD-001.js` dan `.pdf`) masih dikenali sebagai cadangan, jadi berkas lama tidak langsung rusak.
+- Kunci internal dokumen tetap ID-nya (`MIP-SOP-PRD-001`). ID inilah yang dipakai di alamat `#/dokumen/<ID>`, peta kelompok di `data/pengaturan.js`, dan baris pembuka berkas isi: `(window.MIP_CONTENT=window.MIP_CONTENT||{})["MIP-SOP-PRD-001"]=`.
+- Gambar di dalam isi dokumen: `dokumen/gambar/<berkas>-<nomor>.png`, misalnya `sop-prd-001-01.png`.
 
 **Menyamakan dengan situs Engineering:** isi folder `sistem/` tidak memuat teks khas departemen. Perbaikan tampilan cukup disalin antar-repo. Yang berbeda hanya `data/`, `dokumen/`, dan `gambar/`.
 

@@ -19,7 +19,14 @@ window.MIP_SITUS={
   namaSitus:"Dokumen Produksi",
   menuDokumen:"Dokumen PRD MIP",
 
-  menu:{
+  /* nama departemen menurut kode pada nomor dokumen (MIP/SOP/<KODE>/001).
+     Kode ini juga menjadi bagian nama berkas: sop-eng-001.js, sop-prd-001.js. */
+  departemen:{
+    ENG:"Engineering MIP",
+    PRD:"Produksi MIP"
+  },
+
+    menu:{
     beranda:true,
     dokumen:true,
     agenda:false,     /* aktifkan setelah data/agenda-tim.js diarahkan ke spreadsheet tim Produksi */

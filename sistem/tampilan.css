@@ -903,3 +903,5 @@ body.lb-open{overflow:hidden}
   .hub .grp>.hd .pills{flex:1 0 100%}
   .hub .grp-t{font-size:19px}
 }
+.nocontent .fname{margin:18px 0 0;font-size:14px;color:var(--ink-3)}
+.nocontent .fname code{font:500 13px ui-monospace,Menlo,Consolas,monospace;background:var(--wash);padding:1px 5px;border-radius:3px;color:var(--ink-2)}

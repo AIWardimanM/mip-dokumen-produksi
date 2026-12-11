@@ -11,8 +11,8 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 | Pengumuman, poster, galeri Beranda | `data/beranda.js` (gambar ke `gambar/beranda/`) |
 | Link meeting, materi, dan data DOC (Hub Link DOC di Beranda) | `data/beranda-link-doc.js` (ikon di `gambar/kategori/`, logo perusahaan di `gambar/perusahaan/`) |
 | Judul, revisi, tanggal dokumen; menambah/menghapus dokumen | `data/dokumen-daftar-induk.js` |
-| PDF asli dokumen | `dokumen/pdf/<ID>.pdf` |
-| Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen/isi/<ID>.js` (+ gambar ke `dokumen/gambar/`) |
+| PDF asli dokumen | `dokumen/pdf/<berkas>.pdf`, mis. `sop-prd-001.pdf` |
+| Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen/isi/<berkas>.js`, mis. `sop-prd-001.js` (+ gambar ke `dokumen/gambar/`) |
 | Agenda Tim | `data/agenda-tim.js` |
 | Roster Cuti | `data/roster-cuti.js` |
 | Daftar tautan | `data/tautan.js` |
@@ -21,7 +21,9 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 | Logo dan ikon tab | `gambar/logo.png`, `gambar/favicon.png` |
 | Tampilan dan perilaku situs (jarang) | `sistem/tampilan.css`, `sistem/mesin.js` |
 
-**ID dokumen** = nomor dokumen dengan garis hubung. `MIP/SOP/PRD/001` → `MIP-SOP-PRD-001`.
+**ID dokumen** = nomor dokumen dengan garis hubung: `MIP/SOP/PRD/001` → `MIP-SOP-PRD-001`. ID dipakai sebagai kunci di dalam situs.
+**Nama berkas** = `<jenis>-<dept>-<nnn>` dengan huruf kecil: `MIP/SOP/PRD/001` → `sop-prd-001`, `MIP/SOP/ENG/001` → `sop-eng-001`.
+Nama berkas tiap dokumen tertulis di kolom `berkas` pada `data/dokumen-daftar-induk.js`.
 
 ## Tugas 1. Mengubah data dokumen (judul, revisi, tanggal)
 
@@ -43,13 +45,15 @@ Arti kolom pada satu baris:
 | `rev`        | `"00"`                          | Nomor revisi                                            |
 | `tglDok`     | `"2024-10-07"`                  | (opsional) tanggal pada header dokumen                  |
 | `id`         | `"MIP-SOP-PRD-001"`             | Jangan diubah                                           |
-| `hasContent` | `true`                          | `true` jika ada berkas isi `dokumen/isi/<ID>.js`          |
+| `berkas`     | `"sop-prd-001"`                 | Nama berkas isi dan PDF. Boleh kosong: dibuat otomatis dari `no` |
+| `dept`       | `"PRD"`                         | Kode departemen (ENG, PRD, ...). Boleh kosong: diambil dari `no` |
+| `hasContent` | `true`                          | `true` jika berkas isi `dokumen/isi/<berkas>.js` sudah diunggah          |
 | `pages`      | `7`                             | (opsional) jumlah halaman                               |
 | `link`       | `"https://..."` atau `null`     | (opsional) tautan sumber (Drive/Bitrix)                 |
 
 ## Tugas 2. Mengganti PDF asli dengan revisi baru
 
-1. Beri nama file PDF baru **persis** seperti ID dokumen, mis. `MIP-SOP-PRD-001.pdf`.
+1. Beri nama file PDF baru **persis** seperti kolom `berkas` dokumen itu, mis. `sop-prd-001.pdf`.
 2. Di GitHub buka folder `dokumen/pdf`, klik **Add file → Upload files**, seret file itu, **Commit changes**.
    Nama yang sama otomatis menimpa file lama.
 3. Ubah `rev` dan `efektif` di `dokumen-daftar-induk.js` (Tugas 1).
@@ -60,12 +64,12 @@ Arti kolom pada satu baris:
 
 1. Di `dokumen-daftar-induk.js`, **salin satu baris dokumen yang sudah ada** (dari `{` sampai `},`), tempel di bawahnya, lalu ubah
    isinya. Pastikan `"hasContent"` dihapus atau diubah menjadi `false` (belum ada berkas isi).
-2. Unggah PDF-nya ke folder `dokumen/pdf/` dengan nama `ID-dokumen.pdf`.
+2. Unggah PDF-nya ke folder `dokumen/pdf/` dengan nama `<berkas>.pdf` (lihat kolom `berkas`).
 3. Commit. Dokumen muncul di daftar dengan tombol **Unduh PDF asli**.
 
 ## Tugas 4. Menambah / memperbarui isi dokumen lengkap (bisa dicari dan dibaca di web)
 
-Isi dokumen disimpan sebagai berkas `dokumen/isi/MIP-SOP-PRD-001.js` (format khusus). Cara paling mudah:
+Isi dokumen disimpan sebagai berkas `dokumen/isi/sop-prd-001.js` (format khusus; nama mengikuti kolom `berkas`). Cara paling mudah:
 
 1. Kirim PDF-nya ke Claude di chat dan minta: *"tambahkan dokumen ini ke website"* (atau *"perbarui isi SOP-PRD-001 dengan revisi baru"*).
 2. Claude memberi berkas hasil. Unggah ke GitHub: berkas isi ke folder `dokumen/isi`, gambar ke `dokumen/gambar`,
