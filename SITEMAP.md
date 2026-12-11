@@ -115,13 +115,13 @@ mip-dokumen-produksi/
 │  ├─ pdf/
 │  │  ├─ mip-sop-eng-001.pdf
 │  │  ├─ mip-sop-eng-002.pdf
+│  │  ├─ mip-sop-eng-003.pdf
 │  │  ├─ mip-sop-eng-003.PDF
+│  │  ├─ mip-sop-eng-004.pdf
 │  │  ├─ mip-sop-eng-004.PDF
 │  │  ├─ mip-sop-eng-005.pdf
 │  │  ├─ mip-sop-eng-006.pdf
-│  │  ├─ mip-sop-eng-007.pdf
-│  │  ├─ mip-sop-eng-008.pdf
-│  │  └─ … dan 20 berkas lagi
+│  │  └─ … dan 24 berkas lagi
 │  ├─ png/
 │  │  └─ sop-prd-001-diagram-alir.png
 │  └─ struktur-organisasi/
@@ -199,6 +199,8 @@ mip-dokumen-produksi/
 - Berkas isi `dokumen-js/std-eng-007.js` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-001.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-002.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-003.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-004.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-005.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-006.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-007.pdf` tidak punya baris di daftar induk.
@@ -209,8 +211,10 @@ mip-dokumen-produksi/
 - PDF `dokumen/pdf/mip-sop-eng-012.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-013.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-014.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-015.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-016.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-017.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-018.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-019.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-prd-001.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-std-eng-001.pdf` tidak punya baris di daftar induk.
