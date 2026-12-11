@@ -8,17 +8,17 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 | Yang ingin diubah | Buka berkas / folder |
 |---|---|
 | Nama situs, menu tampil/sembunyi, link Zoom, kelompok dokumen | `data/pengaturan.js` |
-| Pengumuman, poster, galeri Beranda | `data/beranda.js` (gambar ke `gambar/beranda/`) |
-| Link meeting, materi, dan data DOC (Hub Link DOC di Beranda) | `data/beranda-link-doc.js` (ikon di `gambar/kategori/`, logo perusahaan di `gambar/perusahaan/`) |
+| Pengumuman, poster, galeri Beranda | `data/beranda.js` (gambar ke `hublink2026/beranda/`) |
+| Link meeting, materi, dan data DOC (Hub Link DOC di Beranda) | `data/beranda-link-doc.js` (ikon di `hublink2026/kategori/`, logo perusahaan di `hublink2026/perusahaan/`) |
 | Judul, revisi, tanggal dokumen; menambah/menghapus dokumen | `data/dokumen-daftar-induk.js` |
 | PDF asli dokumen | `dokumen/pdf/<berkas>.pdf`, mis. `sop-prd-001.pdf` |
-| Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen/isi/<berkas>.js`, mis. `sop-prd-001.js` (+ gambar ke `dokumen/gambar/`) |
+| Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen-js/<berkas>.js`, mis. `sop-prd-001.js` (+ gambar ke `dokumen/png/`) |
 | Agenda Tim | `data/agenda-tim.js` |
 | Roster Cuti | `data/roster-cuti.js` |
 | Daftar tautan | `data/tautan.js` |
 | Bagan struktur organisasi | `data/struktur-organisasi.js` (PDF ke `dokumen/struktur-organisasi/`) |
 | Daftar email | `data/daftar-email.js` |
-| Logo dan ikon tab | `gambar/logo.png`, `gambar/favicon.png` |
+| Logo dan ikon tab | `hublink2026/logo.png`, `hublink2026/favicon.png` |
 | Tampilan dan perilaku situs (jarang) | `sistem/tampilan.css`, `sistem/mesin.js` |
 
 **ID dokumen** = nomor dokumen dengan garis hubung: `MIP/SOP/PRD/001` → `MIP-SOP-PRD-001`. ID dipakai sebagai kunci di dalam situs.
@@ -47,7 +47,7 @@ Arti kolom pada satu baris:
 | `id`         | `"MIP-SOP-PRD-001"`             | Jangan diubah                                           |
 | `berkas`     | `"sop-prd-001"`                 | Nama berkas isi dan PDF. Boleh kosong: dibuat otomatis dari `no` |
 | `dept`       | `"PRD"`                         | Kode departemen (ENG, PRD, ...). Boleh kosong: diambil dari `no` |
-| `hasContent` | `true`                          | `true` jika berkas isi `dokumen/isi/<berkas>.js` sudah diunggah          |
+| `hasContent` | `true`                          | `true` jika berkas isi `dokumen-js/<berkas>.js` sudah diunggah          |
 | `pages`      | `7`                             | (opsional) jumlah halaman                               |
 | `link`       | `"https://..."` atau `null`     | (opsional) tautan sumber (Drive/Bitrix)                 |
 
@@ -69,10 +69,10 @@ Arti kolom pada satu baris:
 
 ## Tugas 4. Menambah / memperbarui isi dokumen lengkap (bisa dicari dan dibaca di web)
 
-Isi dokumen disimpan sebagai berkas `dokumen/isi/sop-prd-001.js` (format khusus; nama mengikuti kolom `berkas`). Cara paling mudah:
+Isi dokumen disimpan sebagai berkas `dokumen-js/sop-prd-001.js` (format khusus; nama mengikuti kolom `berkas`). Cara paling mudah:
 
 1. Kirim PDF-nya ke Claude di chat dan minta: *"tambahkan dokumen ini ke website"* (atau *"perbarui isi SOP-PRD-001 dengan revisi baru"*).
-2. Claude memberi berkas hasil. Unggah ke GitHub: berkas isi ke folder `dokumen/isi`, gambar ke `dokumen/gambar`,
+2. Claude memberi berkas hasil. Unggah ke GitHub: berkas isi ke folder `dokumen-js`, gambar ke `dokumen/png`,
    PDF ke `dokumen/pdf`, lalu Commit. Baris di `dokumen-daftar-induk.js` diberi `"hasContent": true`.
 
 Memuat berkas isi **tidak** butuh mengubah `index.html`: website membacanya otomatis dari `dokumen-daftar-induk.js`.
@@ -98,6 +98,6 @@ Hapus barisnya di `dokumen-daftar-induk.js` (dari `{` sampai `},`), lalu Commit.
 ## Catatan
 
 - Selalu edit lewat GitHub (web); jangan mengunggah ulang seluruh paket kecuali untuk pertama kali.
-- Unggahan lewat browser GitHub dibatasi ±100 berkas sekali jalan. Unggah folder `dokumen/isi`, `dokumen/gambar`, dan `dokumen/pdf` terpisah.
+- Unggahan lewat browser GitHub dibatasi ±100 berkas sekali jalan. Unggah folder `dokumen-js`, `dokumen/png`, dan `dokumen/pdf` terpisah.
 - PDF asli menyatakan bahwa salinan di luar bitrix.mandiricoal.co.id berstatus Dokumen Tidak Terkendali.
   Bila kebijakan perusahaan tidak mengizinkan, kosongkan folder `dokumen/pdf` (tombol Unduh PDF lalu memakai cetak ke PDF).

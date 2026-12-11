@@ -12,7 +12,7 @@ function on(k){return MENU[k]!==false}
      MIP/SOP/ENG/001 -> sop-eng-001   (Dokumen Engineering MIP)
      MIP/SOP/PRD/001 -> sop-prd-001   (Dokumen Produksi MIP)
      MIP/FRM/PRD/004 -> frm-prd-004
-   Isi dokumen : dokumen/isi/<berkas>.js     PDF asli : dokumen/pdf/<berkas>.pdf
+   Isi dokumen : dokumen-js/<berkas>.js     PDF asli : dokumen/pdf/<berkas>.pdf
    Nomor yang tidak berpola baku tetap dikenali:
      - kode departemen yang tidak ada di nomor diambil dari field "dept" di register, atau kode situs (pengaturan.js);
      - nomor urut yang tidak ada diganti 3 huruf singkatan nama dokumen,
@@ -52,7 +52,7 @@ var S={q:"",jenis:"all",seksi:"all",tahap:"all",only:false};
 var KLP=SITUS.kelompok||{},TAHAP=KLP.daftar||[],TMAP=KLP.peta||{};
 var TNAMA={};TAHAP.forEach(function(x){TNAMA[x.k]=x.n});
 
-var PDFDIR="dokumen/pdf/",ISIDIR="dokumen/isi/";  /* lokasi PDF asli dan berkas isi dokumen */
+var PDFDIR="dokumen/pdf/",ISIDIR="dokumen-js/";  /* lokasi PDF asli dan berkas isi dokumen */
 /* kepala halaman: nama situs, tautan rapat, dan menu dari data/pengaturan.js */
 function buildHeader(){
   var nm=document.querySelector(".top .name");
@@ -295,7 +295,7 @@ function viewDetail(id){
     h+='<div class="wrap" style="padding-top:32px;padding-bottom:48px"><div class="nocontent" style="--c:'+jn.c+'"><h2>Isi dokumen belum dimuat</h2><p>'+
       (d.pending?"Dokumen ini belum memiliki nomor di daftar induk. ":"")+"Untuk saat ini, rujuk dokumen terkendali di Bitrix"+(d.link?" atau buka tautan sumber di atas.":".")+
       '</p><a class="btn" href="https://bitrix.mandiricoal.co.id" target="_blank" rel="noopener">Buka Bitrix</a>'+
-      '<p class="fname">Nama berkas untuk dokumen ini: <code>dokumen/pdf/'+esc(d.berkas)+'.pdf</code> (PDF asli) dan <code>dokumen/isi/'+esc(d.berkas)+'.js</code> (isi lengkap).</p></div></div>';
+      '<p class="fname">Nama berkas untuk dokumen ini: <code>dokumen/pdf/'+esc(d.berkas)+'.pdf</code> (PDF asli) dan <code>dokumen-js/'+esc(d.berkas)+'.js</code> (isi lengkap).</p></div></div>';
     main.innerHTML=h;
     findPdf(d,function(u){var a=document.getElementById("pdf0");if(a){a.href=u;a.setAttribute("download",d.berkas+".pdf");a.hidden=false}});
     return;
@@ -556,14 +556,14 @@ function hubKind(u){
 }
 function hubShort(u){var t=u.replace(/^https?:\/\//,"");return t.length<=40?t:t.split("/")[0]+"/…"}
 function hubLogo(H,k){var c=H.perusahaan[k]||{abbr:k,color:"#555"};
-  return '<img src="gambar/perusahaan/'+esc(k)+'.webp" alt="'+esc(c.abbr)+'" onerror="this.outerHTML=\'<span class=&quot;badge&quot; style=&quot;--c:'+esc(c.color)+'&quot;>'+esc(c.abbr)+'</span>\'">'}
+  return '<img src="hublink2026/perusahaan/'+esc(k)+'.webp" alt="'+esc(c.abbr)+'" onerror="this.outerHTML=\'<span class=&quot;badge&quot; style=&quot;--c:'+esc(c.color)+'&quot;>'+esc(c.abbr)+'</span>\'">'}
 function hubCard(H,sec,g,it){
   var name=it[0],url=it[1]||"",s=esc((sec.title+" "+g.title+" "+(g.sub||"")+" "+name).toLowerCase());
   var ik=(H.ikonKategori||{})[String(name).trim().toLowerCase()];
-  var icon=ik?'<img class="category-logo" src="gambar/kategori/'+esc(ik)+'.webp" alt="" loading="lazy">':"";
+  var icon=ik?'<img class="category-logo" src="hublink2026/kategori/'+esc(ik)+'.webp" alt="" loading="lazy">':"";
   if(!url)return '<div class="lcard off" data-s="'+s+'" data-has="0">'+icon+'<span class="lk-n">'+esc(name)+'</span><span class="lk-d">Belum tersedia</span></div>';
   var k=hubKind(url),inner=/^#\//.test(url);
-  var plat=url.indexOf("meet.google.com")>=0?'<img class="platform-logo" src="gambar/meeting/google-meet.svg" alt="Google Meet" loading="lazy">':url.indexOf("zoom.us")>=0?'<img class="platform-logo" src="gambar/meeting/zoom.svg" alt="Zoom" loading="lazy">':"";
+  var plat=url.indexOf("meet.google.com")>=0?'<img class="platform-logo" src="hublink2026/meeting/google-meet.svg" alt="Google Meet" loading="lazy">':url.indexOf("zoom.us")>=0?'<img class="platform-logo" src="hublink2026/meeting/zoom.svg" alt="Zoom" loading="lazy">':"";
   return '<a class="lcard '+k[0]+'" data-s="'+s+'" data-has="1" href="'+esc(url)+'"'+(inner?"":' target="_blank" rel="noopener"')+'>'+(icon||plat)+'<span class="lk-n">'+esc(name)+'</span>'+HUB_ARROW+
     '<span class="lk-d">'+k[1]+'</span><span class="lk-h">'+esc(inner?"situs ini":hubShort(url))+'</span></a>';
 }

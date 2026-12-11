@@ -17,7 +17,7 @@ Satu menu = satu alamat = satu berkas data. Nama berkas di `data/` sama dengan n
 | (semua halaman) | | `data/pengaturan.js`: nama situs, menu tampil/sembunyi, Zoom, jenis, kelompok |
 | Beranda | `#/beranda` | `data/beranda.js` (pengumuman, poster, galeri) dan `data/beranda-link-doc.js` (Hub Link DOC) |
 | Dokumen PRD MIP | `#/dokumen` | `data/dokumen-daftar-induk.js` |
-| ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen/isi/<berkas>.js`, `dokumen/pdf/<berkas>.pdf`, `dokumen/gambar/` |
+| ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen-js/<berkas>.js`, `dokumen/pdf/<berkas>.pdf`, `dokumen/png/` |
 | Agenda Tim *(nonaktif)* | `#/agenda` | `data/agenda-tim.js` → Google Sheets |
 | Roster Cuti *(nonaktif)* | `#/cuti` | `data/roster-cuti.js` → Google Sheets |
 | Daftar Tautan | `#/tautan` | `data/tautan.js` |
@@ -42,11 +42,11 @@ data/                          ISI SITUS: satu berkas per menu, ini yang rutin d
   struktur-organisasi.js       Bagan struktur organisasi
   daftar-email.js              Daftar email
 dokumen/                       BERKAS DOKUMEN: dinamai <jenis>-<dept>-<nnn>, mis. sop-prd-001
-  isi/                         Isi lengkap dokumen (.js)
   pdf/                         PDF asli (.pdf huruf kecil)
-  gambar/                      Gambar/diagram di dalam isi dokumen
+  png/                         Gambar/diagram di dalam isi dokumen (.png)
   struktur-organisasi/         PDF asli bagan organisasi
-gambar/                        GAMBAR SITUS
+dokumen-js/                    Isi lengkap dokumen (.js), satu berkas per dokumen
+hublink2026/                   GAMBAR SITUS
   logo.png  favicon.png        Logo Mandiri Coal dan ikon tab
   perusahaan/                  Logo MIP, MKP, RML, MHA (Hub Link DOC)
   kategori/  meeting/          Ikon kartu Hub Link DOC
@@ -62,10 +62,10 @@ sistem/                        MESIN SITUS: sama persis di repo Engineering dan 
 
   | Nomor dokumen | Berkas isi | PDF asli |
   |---|---|---|
-  | MIP/SOP/PRD/001 (Produksi MIP) | `dokumen/isi/sop-prd-001.js` | `dokumen/pdf/sop-prd-001.pdf` |
-  | MIP/FRM/PRD/004 (Produksi MIP) | `dokumen/isi/frm-prd-004.js` | `dokumen/pdf/frm-prd-004.pdf` |
-  | MIP/SOP/ENG/001 (Engineering MIP) | `dokumen/isi/sop-eng-001.js` | `dokumen/pdf/sop-eng-001.pdf` |
-  | Belum bernomor, judul "Prosedur Tanggap Darurat Banjir" | `dokumen/isi/sop-prd-ptd.js` | `dokumen/pdf/sop-prd-ptd.pdf` |
+  | MIP/SOP/PRD/001 (Produksi MIP) | `dokumen-js/sop-prd-001.js` | `dokumen/pdf/sop-prd-001.pdf` |
+  | MIP/FRM/PRD/004 (Produksi MIP) | `dokumen-js/frm-prd-004.js` | `dokumen/pdf/frm-prd-004.pdf` |
+  | MIP/SOP/ENG/001 (Engineering MIP) | `dokumen-js/sop-eng-001.js` | `dokumen/pdf/sop-eng-001.pdf` |
+  | Belum bernomor, judul "Prosedur Tanggap Darurat Banjir" | `dokumen-js/sop-prd-ptd.js` | `dokumen/pdf/sop-prd-ptd.pdf` |
 
   Untuk nomor yang tidak berpola baku:
   - Kode departemen diambil dari kolom `dept`, atau dari kode situs bila `dept` kosong.
@@ -74,9 +74,9 @@ sistem/                        MESIN SITUS: sama persis di repo Engineering dan 
   Nama berkas tertulis di kolom `berkas` pada daftar induk dan juga ditampilkan di halaman dokumen yang isinya belum diunggah.
 - Nama lama (`MIP-SOP-PRD-001.js` dan `.pdf`) masih dikenali sebagai cadangan, jadi berkas lama tidak langsung rusak.
 - Kunci internal dokumen tetap ID-nya (`MIP-SOP-PRD-001`). ID inilah yang dipakai di alamat `#/dokumen/<ID>`, peta kelompok di `data/pengaturan.js`, dan baris pembuka berkas isi: `(window.MIP_CONTENT=window.MIP_CONTENT||{})["MIP-SOP-PRD-001"]=`.
-- Gambar di dalam isi dokumen: `dokumen/gambar/<berkas>-<nomor>.png`, misalnya `sop-prd-001-01.png`.
+- Gambar di dalam isi dokumen: `dokumen/png/<berkas>-<nomor>.png`, misalnya `sop-prd-001-01.png`.
 
-**Menyamakan dengan situs Engineering:** isi folder `sistem/` tidak memuat teks khas departemen. Perbaikan tampilan cukup disalin antar-repo. Yang berbeda hanya `data/`, `dokumen/`, dan `gambar/`.
+**Menyamakan dengan situs Engineering:** isi folder `sistem/` tidak memuat teks khas departemen. Perbaikan tampilan cukup disalin antar-repo. Yang berbeda hanya `data/`, `dokumen/`, `dokumen-js/`, dan `hublink2026/`.
 
 ## Menjalankan di komputer sendiri
 
