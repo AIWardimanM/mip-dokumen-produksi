@@ -1,0 +1,157 @@
+# Sitemap Dokumen Produksi
+
+> Dibuat otomatis oleh `.github/scripts/buat-sitemap.js` setiap ada commit ke `main`. **Jangan diedit manual**, perubahan akan tertimpa. Daftar induk terakhir diperbarui: 2026-12-10.
+
+## Halaman situs
+
+| Halaman | Alamat | Tampil di menu | Berkas data | Folder terkait |
+|---|---|---|---|---|
+| Beranda | `#/beranda` | ya | `data/beranda.js`<br>`data/beranda-link-doc.js` | `hublink2026/` |
+| Dokumen PRD MIP | `#/dokumen` | ya | `data/dokumen-daftar-induk.js` | - |
+| Isi satu dokumen | `#/dokumen/[ID]` | ya | - | `dokumen-js/`<br>`dokumen/pdf/`<br>`dokumen/png/` |
+| Agenda Tim | `#/agenda` | disembunyikan | `data/agenda-tim.js` | - |
+| Roster Cuti | `#/cuti` | disembunyikan | `data/roster-cuti.js` | - |
+| Daftar Tautan | `#/tautan` | ya | `data/tautan.js` | - |
+| Struktur Organisasi | `#/struktur` | ya | `data/struktur-organisasi.js` | `dokumen/struktur-organisasi/` |
+| Daftar Email | `#/email` | ya | `data/daftar-email.js` | - |
+
+```mermaid
+flowchart LR
+  h0["Beranda<br/>#35;/beranda"]
+  d0(["data/beranda.js"])
+  h0 --> d0
+  d1(["data/beranda-link-doc.js"])
+  h0 --> d1
+  f0[/"hublink2026/"/]
+  h0 --> f0
+  h1["Dokumen PRD MIP<br/>#35;/dokumen<br/>29 dokumen"]
+  d2(["data/dokumen-daftar-induk.js"])
+  h1 --> d2
+  h2["Isi satu dokumen<br/>#35;/dokumen/[ID]"]
+  f1[/"dokumen-js/"/]
+  h2 --> f1
+  f2[/"dokumen/pdf/"/]
+  h2 --> f2
+  f3[/"dokumen/png/"/]
+  h2 --> f3
+  h3["Agenda Tim<br/>#35;/agenda<br/>(disembunyikan)"]
+  d3(["data/agenda-tim.js"])
+  h3 --> d3
+  h4["Roster Cuti<br/>#35;/cuti<br/>(disembunyikan)"]
+  d4(["data/roster-cuti.js"])
+  h4 --> d4
+  h5["Daftar Tautan<br/>#35;/tautan"]
+  d5(["data/tautan.js"])
+  h5 --> d5
+  h6["Struktur Organisasi<br/>#35;/struktur"]
+  d6(["data/struktur-organisasi.js"])
+  h6 --> d6
+  f4[/"dokumen/struktur-organisasi/"/]
+  h6 --> f4
+  h7["Daftar Email<br/>#35;/email"]
+  d7(["data/daftar-email.js"])
+  h7 --> d7
+  style h3 stroke-dasharray: 5 5
+  style h4 stroke-dasharray: 5 5
+```
+
+## Dokumen
+
+| Jenis | Jumlah | Isi lengkap | PDF |
+|---|---|---|---|
+| Standar Operasional Prosedur (SOP) | 8 | 1 | 1 |
+| Instruksi Kerja (INK) | 1 | 0 | 0 |
+| Standar Parameter (STD) | 3 | 0 | 0 |
+| Formulir (FRM) | 17 | 0 | 0 |
+| **Total** | **29** | **1** | **1** |
+
+| Nomor | Judul | Rev | Berlaku | Kelompok | Isi | PDF | Alamat |
+|---|---|---|---|---|---|---|---|
+| MIP/SOP/PRD/001 | Land Clearing | 03 | 2026-05-23 | Land Clearing dan Soil | ya | ya | `#/dokumen/MIP-SOP-PRD-001` |
+| MIP/SOP/PRD/002 | Penggalian dan Pengangkutan Soil | - | - | Land Clearing dan Soil | - | - | `#/dokumen/MIP-SOP-PRD-002` |
+| MIP/SOP/PRD/003 | Penggalian, Pengangkutan, dan Pembuangan Material Overburden | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-SOP-PRD-003` |
+| MIP/SOP/PRD/004 | Coal Getting dan Hauling | - | - | Batubara | - | - | `#/dokumen/MIP-SOP-PRD-004` |
+| MIP/SOP/PRD/005 | Dewatering | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-SOP-PRD-005` |
+| MIP/SOP/PRD/006 | Maintenance Hauling Road | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-SOP-PRD-006` |
+| MIP/SOP/PRD/007 | Pembuatan dan Perawatan Jalan Tambang | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-SOP-PRD-007` |
+| MIP/SOP/PRD/008 | Drainase Tambang | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-SOP-PRD-008` |
+| MIP/INK/PRD/001 | Pengoperasian Timbangan | - | - | Batubara | - | - | `#/dokumen/MIP-INK-PRD-001` |
+| MIP/STD/PRD/001 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-001` |
+| MIP/STD/PRD/002 | Dumping Material PAF dan NAF | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-STD-PRD-002` |
+| MIP/STD/PRD/003 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-003` |
+| MIP/FRM/PRD/001 | Land Clearing | - | - | Land Clearing dan Soil | - | - | `#/dokumen/MIP-FRM-PRD-001` |
+| MIP/FRM/PRD/002 | Pengelolaan Soil | - | - | Land Clearing dan Soil | - | - | `#/dokumen/MIP-FRM-PRD-002` |
+| MIP/FRM/PRD/003 | Penggalian, Pengangkutan, dan Pembuangan Material OB | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-FRM-PRD-003` |
+| MIP/FRM/PRD/004 | Form Condition Monitoring Pompa | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-004` |
+| MIP/FRM/PRD/005 | Form Condition Monitoring Pengelasan Pipa HDPE | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-005` |
+| MIP/FRM/PRD/006 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-006` |
+| MIP/FRM/PRD/007 | Form Inventarisasi Pompa, HDPE dan Aksesorisnya | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-007` |
+| MIP/FRM/PRD/008 | DOC - Produksi | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-008` |
+| MIP/FRM/PRD/009 | DOC - Hauling | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-FRM-PRD-009` |
+| MIP/FRM/PRD/010 | DOC - Mainroad & Pit Services | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-FRM-PRD-010` |
+| MIP/FRM/PRD/011 | DOC - Dewatering | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-011` |
+| MIP/FRM/PRD/012 | DOC - MAP | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-012` |
+| MIP/FRM/PRD/013 | GMP - Disposal | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-FRM-PRD-013` |
+| MIP/FRM/PRD/014 | GMP - Dewatering | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-014` |
+| MIP/FRM/PRD/015 | GMP - Front OB | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-FRM-PRD-015` |
+| MIP/FRM/PRD/016 | GMP - Front Batubara | - | - | Batubara | - | - | `#/dokumen/MIP-FRM-PRD-016` |
+| MIP/FRM/PRD/017 | GMP - Haul Road | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-FRM-PRD-017` |
+
+## Pohon berkas
+
+```
+mip-dokumen-produksi/
+├─ data/
+│  ├─ agenda-tim.js
+│  ├─ beranda-link-doc.js
+│  ├─ beranda.js
+│  ├─ daftar-email.js
+│  ├─ dokumen-daftar-induk.js
+│  ├─ pengaturan.js
+│  ├─ roster-cuti.js
+│  ├─ struktur-organisasi.js
+│  └─ tautan.js
+├─ dokumen/
+│  ├─ pdf/
+│  │  └─ sop-prd-001.pdf
+│  ├─ png/
+│  │  └─ sop-prd-001-diagram-alir.png
+│  └─ struktur-organisasi/
+│     └─ struktur-mip-site-dan-kantor-pusat.pdf
+├─ dokumen-js/
+│  └─ sop-prd-001.js
+├─ hublink2026/
+│  ├─ kategori/
+│  │  ├─ dewatering.webp
+│  │  ├─ disposal.webp
+│  │  ├─ front-staging-pit.webp
+│  │  ├─ geotek.webp
+│  │  ├─ overcut.webp
+│  │  ├─ overstrip.webp
+│  │  ├─ pit-service.webp
+│  │  ├─ reklamasi.webp
+│  │  └─ sop-std.webp
+│  ├─ meeting/
+│  │  ├─ google-meet.svg
+│  │  └─ zoom.svg
+│  ├─ perusahaan/
+│  │  ├─ mha.webp
+│  │  ├─ mip.webp
+│  │  ├─ mkp.webp
+│  │  └─ rml.webp
+│  ├─ favicon.png
+│  └─ logo.png
+├─ Mockup/
+│  └─ mockup_261211_1_beranda-full.png
+├─ sistem/
+│  ├─ mesin.js
+│  └─ tampilan.css
+├─ index.html
+├─ PANDUAN-UPDATE.md
+├─ README.md
+└─ vercel.json
+```
+
+## Pemeriksaan otomatis
+
+Tidak ada masalah ditemukan: semua rujukan berkas dan gambar lengkap.
