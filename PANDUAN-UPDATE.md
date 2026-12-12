@@ -12,7 +12,7 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 | Link meeting, materi, dan data DOC (Hub Link DOC di Beranda) | `data/beranda-link-doc.js` (ikon di `hublink2026/kategori/`, logo perusahaan di `hublink2026/perusahaan/`) |
 | Judul, revisi, tanggal dokumen; menambah/menghapus dokumen | `data/daftar-dokumen-prd.js` (Produksi) atau `data/daftar-dokumen-eng.js` (Engineering) |
 | PDF asli dokumen | `dokumen/pdf/mip-<berkas>.pdf`, mis. `mip-sop-prd-001.pdf` (ekstensi `.pdf` huruf kecil) |
-| Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen-js/<berkas>.js`, mis. `sop-prd-001.js` (+ gambar ke `dokumen/png/`) |
+| Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen-js/<berkas>.js`, mis. `sop-prd-001.js` (+ gambar ke `dokumen/png/<berkas>-<slug>.png`) |
 | Agenda Tim | `data/agenda-tim.js` |
 | Roster Cuti | `data/roster-cuti.js` |
 | Daftar tautan | `data/tautan.js` |
@@ -20,6 +20,7 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 | Daftar email | `data/daftar-email.js` |
 | Logo dan ikon tab | `hublink2026/logo.png`, `hublink2026/favicon.png` |
 | Tampilan dan perilaku situs (jarang) | `sistem/tampilan.css`, `sistem/mesin.js` |
+| Melihat status semua dokumen dan temuan berkas yang salah | `SITEMAP.md` (hanya dibaca; dibuat otomatis, jangan diedit) |
 
 **ID dokumen** = nomor dokumen dengan garis hubung: `MIP/SOP/PRD/001` → `MIP-SOP-PRD-001`. ID dipakai sebagai kunci di dalam situs.
 **Nama berkas** = `<jenis>-<dept>-<nnn>` dengan huruf kecil: `MIP/SOP/PRD/001` → `sop-prd-001`, `MIP/SOP/ENG/001` → `sop-eng-001`.
@@ -62,7 +63,9 @@ Arti kolom pada satu baris:
 
 ## Tugas 3. Menambah dokumen baru (hanya data + PDF)
 
-1. Di berkas daftar departemennya, **salin satu baris dokumen yang sudah ada** (dari `{` sampai `},`), tempel di bawahnya, lalu ubah
+Cek dulu apakah nomor dokumennya sudah punya baris di daftar (Ctrl+F). Banyak baris sudah ada sebagai kerangka dengan `"efektif": null` dan `"rev": null`. Bila sudah ada, **ubah baris itu** (isi `efektif`, `rev`, judul bila perlu), jangan membuat baris kedua dengan nomor yang sama.
+
+1. Bila belum ada, di berkas daftar departemennya **salin satu baris dokumen yang sudah ada** (dari `{` sampai `},`), tempel di bawahnya, lalu ubah
    isinya. Pastikan `"hasContent"` dihapus atau diubah menjadi `false` (belum ada berkas isi).
 2. Unggah PDF-nya ke folder `dokumen/pdf/` dengan nama `mip-<berkas>.pdf` (lihat kolom `berkas`).
 3. Commit. Dokumen muncul di daftar dengan tombol **Unduh PDF asli**.
@@ -73,7 +76,9 @@ Isi dokumen disimpan sebagai berkas `dokumen-js/sop-prd-001.js` (format khusus; 
 
 1. Kirim PDF-nya ke Claude di chat dan minta: *"tambahkan dokumen ini ke website"* (atau *"perbarui isi SOP-PRD-001 dengan revisi baru"*).
 2. Claude memberi berkas hasil. Unggah ke GitHub: berkas isi ke folder `dokumen-js`, gambar ke `dokumen/png`,
-   PDF ke `dokumen/pdf`, lalu Commit. Baris di berkas daftar departemennya diberi `"hasContent": true`.
+   PDF ke `dokumen/pdf` (namanya `mip-<berkas>.pdf`), lalu Commit.
+3. Ganti baris dokumen itu di berkas daftar departemennya dengan baris dari Claude (berisi `"hasContent": true`, `pages`, `tglDok`, `efektif`, dan `rev`). Bila dokumennya belum punya kelompok, tambahkan satu baris di `kelompok.peta` pada `data/pengaturan.js` (lihat Tugas 5). Commit lagi.
+4. Tunggu ±1 menit, buka `SITEMAP.md` dan pastikan bagian **Pemeriksaan otomatis** tidak memuat temuan baru untuk dokumen itu (lihat Tugas 7).
 
 Memuat berkas isi **tidak** butuh mengubah `index.html`: website membacanya otomatis dari berkas daftar departemen.
 
@@ -86,6 +91,20 @@ Agenda Tim dan Roster Cuti baru boleh dinyalakan setelah `data/agenda-tim.js` da
 
 Hapus barisnya di berkas daftar departemennya (dari `{` sampai `},`), lalu Commit. Berkas lain boleh dibiarkan.
 
+## Tugas 7. Membaca SITEMAP.md dan pemeriksaan otomatis
+
+`SITEMAP.md` dibuat ulang oleh GitHub Actions **Perbarui SITEMAP** setiap ada commit ke `main` (±1 menit). Jangan diedit; perubahan manual akan tertimpa. Isinya: daftar halaman, jumlah dokumen per tab dan jenis, status **Isi** dan **PDF** tiap dokumen, pohon berkas, dan **Pemeriksaan otomatis**. Arti temuan yang sering muncul:
+
+| Temuan | Artinya | Perbaikan |
+|---|---|---|
+| Gambar `...` dipakai `<berkas>.js` tetapi tidak ditemukan | Jalur gambar di berkas isi salah atau PNG belum diunggah | Unggah PNG ke `dokumen/png/` dengan nama persis, atau perbaiki jalur di berkas isi (`["img","dokumen/png/<nama>.png",...]`) |
+| Berkas isi / PDF / Gambar `...` tidak punya baris di daftar induk | Berkasnya ada, tetapi nomornya belum terdaftar | Tambahkan atau ubah baris di `data/daftar-dokumen-<dept>.js` (Tugas 3) |
+| `...` ditandai `hasContent` tetapi berkas isi tidak ada | `hasContent` bernilai `true` padahal berkasnya belum diunggah | Unggah `dokumen-js/<berkas>.js` atau ubah menjadi `false` |
+| PDF memakai ekstensi huruf besar | Vercel membedakan `.PDF` dan `.pdf` | Ganti nama menjadi `.pdf` huruf kecil |
+| Berkas `data/...` tidak dimuat oleh `index.html` | Sisa versi lama | Aman diarsipkan atau dihapus |
+
+Bisa juga dijalankan sendiri di komputer: `node .github/scripts/buat-sitemap.js` dari akar repo. Di GitHub: tab **Actions → Perbarui SITEMAP → Run workflow**.
+
 ## Memeriksa hasil dan mengembalikan bila salah
 
 - **Cek deploy:** buka vercel.com → proyekmu → **Deployments**. Status **Ready** = sukses; **Error** = gagal.
@@ -94,10 +113,12 @@ Hapus barisnya di berkas daftar departemennya (dari `{` sampai `},`), lalu Commi
 - **Kembali ke versi sebelumnya segera:** di Vercel → Deployments → pilih deployment lama yang baik →
   titik tiga → **Promote to Production** (atau **Instant Rollback**).
 - **Perubahan belum tampak:** tekan Ctrl+F5 untuk memuat ulang tanpa cache.
+- **Gambar di halaman dokumen tidak muncul:** buka `SITEMAP.md` → **Pemeriksaan otomatis**. Hampir selalu jalur gambar di berkas isi tidak cocok dengan nama berkas di `dokumen/png/`.
 
 ## Catatan
 
 - Selalu edit lewat GitHub (web); jangan mengunggah ulang seluruh paket kecuali untuk pertama kali.
+- Setelah commit, Actions akan menambah satu commit otomatis untuk `SITEMAP.md`. Bila mengedit lewat komputer (bukan web), jalankan `git pull` dulu agar tidak bentrok.
 - Unggahan lewat browser GitHub dibatasi ±100 berkas sekali jalan. Unggah folder `dokumen-js`, `dokumen/png`, dan `dokumen/pdf` terpisah.
 - PDF asli menyatakan bahwa salinan di luar bitrix.mandiricoal.co.id berstatus Dokumen Tidak Terkendali.
   Bila kebijakan perusahaan tidak mengizinkan, kosongkan folder `dokumen/pdf` (tombol Unduh PDF lalu memakai cetak ke PDF).
