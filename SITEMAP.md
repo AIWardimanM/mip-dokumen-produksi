@@ -1,13 +1,13 @@
 # Sitemap Dokumen Produksi
 
-> Dibuat otomatis oleh `.github/scripts/buat-sitemap.js` setiap ada commit ke `main`. **Jangan diedit manual**, perubahan akan tertimpa. Daftar induk terakhir diperbarui: 2026-12-10.
+> Dibuat otomatis oleh `.github/scripts/buat-sitemap.js` setiap ada commit ke `main`. **Jangan diedit manual**, perubahan akan tertimpa. Daftar induk terakhir diperbarui: 2026-12-11.
 
 ## Halaman situs
 
 | Halaman | Alamat | Tampil di menu | Berkas data | Folder terkait |
 |---|---|---|---|---|
 | Beranda | `#/beranda` | ya | `data/beranda.js`<br>`data/beranda-link-doc.js` | `hublink2026/` |
-| Dokumen PRD MIP | `#/dokumen` | ya | `data/dokumen-daftar-induk.js` | - |
+| Dokumen | `#/dokumen` | ya | `data/dokumen-daftar-induk.js` | - |
 | Isi satu dokumen | `#/dokumen/[ID]` | ya | - | `dokumen-js/`<br>`dokumen/pdf/`<br>`dokumen/png/` |
 | Agenda Tim | `#/agenda` | disembunyikan | `data/agenda-tim.js` | - |
 | Roster Cuti | `#/cuti` | disembunyikan | `data/roster-cuti.js` | - |
@@ -24,7 +24,7 @@ flowchart LR
   h0 --> d1
   f0[/"hublink2026/"/]
   h0 --> f0
-  h1["Dokumen PRD MIP<br/>#35;/dokumen<br/>29 dokumen"]
+  h1["Dokumen<br/>#35;/dokumen<br/>29 dokumen"]
   d2(["data/dokumen-daftar-induk.js"])
   h1 --> d2
   h2["Isi satu dokumen<br/>#35;/dokumen/[ID]"]
@@ -59,18 +59,18 @@ flowchart LR
 
 | Jenis | Jumlah | Isi lengkap | PDF |
 |---|---|---|---|
-| Standar Operasional Prosedur (SOP) | 8 | 1 | 1 |
+| Standar Operasional Prosedur (SOP) | 8 | 4 | 4 |
 | Instruksi Kerja (INK) | 1 | 0 | 0 |
 | Standar Parameter (STD) | 3 | 0 | 0 |
 | Formulir (FRM) | 17 | 0 | 0 |
-| **Total** | **29** | **1** | **1** |
+| **Total** | **29** | **4** | **4** |
 
 | Nomor | Judul | Rev | Berlaku | Kelompok | Isi | PDF | Alamat |
 |---|---|---|---|---|---|---|---|
 | MIP/SOP/PRD/001 | Land Clearing | 03 | 2026-05-23 | Land Clearing dan Soil | ya | ya | `#/dokumen/MIP-SOP-PRD-001` |
-| MIP/SOP/PRD/002 | Penggalian dan Pengangkutan Soil | - | - | Land Clearing dan Soil | - | - | `#/dokumen/MIP-SOP-PRD-002` |
-| MIP/SOP/PRD/003 | Penggalian, Pengangkutan, dan Pembuangan Material Overburden | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-SOP-PRD-003` |
-| MIP/SOP/PRD/004 | Coal Getting dan Hauling | - | - | Batubara | - | - | `#/dokumen/MIP-SOP-PRD-004` |
+| MIP/SOP/PRD/002 | Penggalian dan Pengangkutan Soil | 02 | 2026-05-14 | Land Clearing dan Soil | ya | ya | `#/dokumen/MIP-SOP-PRD-002` |
+| MIP/SOP/PRD/003 | Penggalian, Pengangkutan dan Pembuangan Material Overburden | 04 | 2026-05-04 | Overburden dan Disposal | ya | ya | `#/dokumen/MIP-SOP-PRD-003` |
+| MIP/SOP/PRD/004 | Coal Getting dan Hauling | 06 | 2026-05-29 | Batubara | ya | ya | `#/dokumen/MIP-SOP-PRD-004` |
 | MIP/SOP/PRD/005 | Dewatering | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-SOP-PRD-005` |
 | MIP/SOP/PRD/006 | Maintenance Hauling Road | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-SOP-PRD-006` |
 | MIP/SOP/PRD/007 | Pembuatan dan Perawatan Jalan Tambang | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-SOP-PRD-007` |
@@ -105,6 +105,9 @@ mip-dokumen-produksi/
 │  ├─ agenda-tim.js
 │  ├─ beranda-link-doc.js
 │  ├─ beranda.js
+│  ├─ daftar-dokumen-eng.js
+│  ├─ daftar-dokumen-prd_v0.js
+│  ├─ daftar-dokumen-prd.js
 │  ├─ daftar-email.js
 │  ├─ dokumen-daftar-induk.js
 │  ├─ pengaturan.js
@@ -113,13 +116,33 @@ mip-dokumen-produksi/
 │  └─ tautan.js
 ├─ dokumen/
 │  ├─ pdf/
-│  │  └─ sop-prd-001.pdf
+│  │  ├─ mip-sop-eng-001.pdf
+│  │  ├─ mip-sop-eng-002.pdf
+│  │  ├─ mip-sop-eng-003.pdf
+│  │  ├─ mip-sop-eng-003.PDF
+│  │  ├─ mip-sop-eng-004.pdf
+│  │  ├─ mip-sop-eng-004.PDF
+│  │  ├─ mip-sop-eng-005.pdf
+│  │  ├─ mip-sop-eng-006.pdf
+│  │  └─ … dan 27 berkas lagi
 │  ├─ png/
-│  │  └─ sop-prd-001-diagram-alir.png
+│  │  ├─ sop-prd-001-diagram-alir.png
+│  │  ├─ sop-prd-002-diagram-alir.png
+│  │  ├─ sop-prd-003-diagram-alir.png
+│  │  ├─ sop-prd-004-diagram-alir-1.png
+│  │  └─ sop-prd-004-diagram-alir-2.png
 │  └─ struktur-organisasi/
 │     └─ struktur-mip-site-dan-kantor-pusat.pdf
 ├─ dokumen-js/
-│  └─ sop-prd-001.js
+│  ├─ sop-eng-001.js
+│  ├─ sop-eng-002.js
+│  ├─ sop-eng-003.js
+│  ├─ sop-eng-004.js
+│  ├─ sop-eng-005.js
+│  ├─ sop-eng-006.js
+│  ├─ sop-eng-007.js
+│  ├─ sop-eng-008.js
+│  └─ … dan 22 berkas lagi
 ├─ hublink2026/
 │  ├─ kategori/
 │  │  ├─ dewatering.webp
@@ -148,10 +171,64 @@ mip-dokumen-produksi/
 │  └─ tampilan.css
 ├─ index.html
 ├─ PANDUAN-UPDATE.md
+├─ prompt-konversi-dokumen-pdf-ke-js.md
 ├─ README.md
 └─ vercel.json
 ```
 
 ## Pemeriksaan otomatis
 
-Tidak ada masalah ditemukan: semua rujukan berkas dan gambar lengkap.
+- Gambar `dokumen/gambar/sop-prd-001-diagram-alir.png` dipakai `sop-prd-001.js` tetapi tidak ditemukan.
+- Berkas isi `dokumen-js/sop-eng-001.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-002.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-003.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-004.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-005.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-006.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-007.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-008.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-009.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-010.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-011.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-012.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-013.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-014.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-015.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-016.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-017.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-018.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/sop-eng-019.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-001.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-002.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-003.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-004.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-005.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-006.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/std-eng-007.js` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-001.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-002.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-003.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-004.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-005.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-006.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-007.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-008.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-009.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-010.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-011.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-012.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-013.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-014.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-015.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-016.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-017.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-018.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-eng-019.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-prd-001.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-001.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-002.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-003.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-004.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-005.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-006.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-std-eng-007.pdf` tidak punya baris di daftar induk.
