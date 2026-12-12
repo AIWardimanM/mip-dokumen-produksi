@@ -10,8 +10,8 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 | Nama situs, menu tampil/sembunyi, link Zoom, kelompok dokumen | `data/pengaturan.js` |
 | Pengumuman, poster, galeri Beranda | `data/beranda.js` (gambar ke `hublink2026/beranda/`) |
 | Link meeting, materi, dan data DOC (Hub Link DOC di Beranda) | `data/beranda-link-doc.js` (ikon di `hublink2026/kategori/`, logo perusahaan di `hublink2026/perusahaan/`) |
-| Judul, revisi, tanggal dokumen; menambah/menghapus dokumen | `data/dokumen-daftar-induk.js` |
-| PDF asli dokumen | `dokumen/pdf/<berkas>.pdf`, mis. `sop-prd-001.pdf` |
+| Judul, revisi, tanggal dokumen; menambah/menghapus dokumen | `data/daftar-dokumen-prd.js` (Produksi) atau `data/daftar-dokumen-eng.js` (Engineering) |
+| PDF asli dokumen | `dokumen/pdf/mip-<berkas>.pdf`, mis. `mip-sop-prd-001.pdf` (ekstensi `.pdf` huruf kecil) |
 | Isi lengkap dokumen (bisa dibaca dan dicari di web) | `dokumen-js/<berkas>.js`, mis. `sop-prd-001.js` (+ gambar ke `dokumen/png/`) |
 | Agenda Tim | `data/agenda-tim.js` |
 | Roster Cuti | `data/roster-cuti.js` |
@@ -23,11 +23,11 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 
 **ID dokumen** = nomor dokumen dengan garis hubung: `MIP/SOP/PRD/001` → `MIP-SOP-PRD-001`. ID dipakai sebagai kunci di dalam situs.
 **Nama berkas** = `<jenis>-<dept>-<nnn>` dengan huruf kecil: `MIP/SOP/PRD/001` → `sop-prd-001`, `MIP/SOP/ENG/001` → `sop-eng-001`.
-Nama berkas tiap dokumen tertulis di kolom `berkas` pada `data/dokumen-daftar-induk.js`.
+Nama berkas tiap dokumen tertulis di kolom `berkas` pada berkas daftar departemennya. **Nama PDF = `mip-` + nama berkas + `.pdf`**, dan nama itu juga menjadi nama unduhan di situs.
 
 ## Tugas 1. Mengubah data dokumen (judul, revisi, tanggal)
 
-1. Di GitHub, buka `data/dokumen-daftar-induk.js`, klik ikon **pensil** (Edit this file).
+1. Di GitHub, buka berkas daftar departemen dokumen itu (`data/daftar-dokumen-prd.js` atau `data/daftar-dokumen-eng.js`), klik ikon **pensil** (Edit this file).
 2. Tekan Ctrl+F, cari nomor dokumen (mis. `MIP/SOP/PRD/001`).
 3. Ubah nilainya, **jangan menghapus tanda kutip `"`, koma `,`, atau kurung `{ }`**.
 4. Klik **Commit changes** (kanan atas) → **Commit changes**. Tunggu ±1 menit, lalu buka website (tekan Ctrl+F5).
@@ -53,18 +53,18 @@ Arti kolom pada satu baris:
 
 ## Tugas 2. Mengganti PDF asli dengan revisi baru
 
-1. Beri nama file PDF baru **persis** seperti kolom `berkas` dokumen itu, mis. `sop-prd-001.pdf`.
+1. Beri nama file PDF baru **persis** `mip-` + kolom `berkas` dokumen itu, mis. `mip-sop-prd-001.pdf`, dengan ekstensi `.pdf` huruf kecil.
 2. Di GitHub buka folder `dokumen/pdf`, klik **Add file → Upload files**, seret file itu, **Commit changes**.
    Nama yang sama otomatis menimpa file lama.
-3. Ubah `rev` dan `efektif` di `dokumen-daftar-induk.js` (Tugas 1).
+3. Ubah `rev` dan `efektif` di berkas daftar departemennya (Tugas 1).
 
 > Isi teks di halaman web tidak ikut berubah dari PDF. Untuk memperbarui teksnya, lihat Tugas 4.
 
 ## Tugas 3. Menambah dokumen baru (hanya data + PDF)
 
-1. Di `dokumen-daftar-induk.js`, **salin satu baris dokumen yang sudah ada** (dari `{` sampai `},`), tempel di bawahnya, lalu ubah
+1. Di berkas daftar departemennya, **salin satu baris dokumen yang sudah ada** (dari `{` sampai `},`), tempel di bawahnya, lalu ubah
    isinya. Pastikan `"hasContent"` dihapus atau diubah menjadi `false` (belum ada berkas isi).
-2. Unggah PDF-nya ke folder `dokumen/pdf/` dengan nama `<berkas>.pdf` (lihat kolom `berkas`).
+2. Unggah PDF-nya ke folder `dokumen/pdf/` dengan nama `mip-<berkas>.pdf` (lihat kolom `berkas`).
 3. Commit. Dokumen muncul di daftar dengan tombol **Unduh PDF asli**.
 
 ## Tugas 4. Menambah / memperbarui isi dokumen lengkap (bisa dicari dan dibaca di web)
@@ -73,9 +73,9 @@ Isi dokumen disimpan sebagai berkas `dokumen-js/sop-prd-001.js` (format khusus; 
 
 1. Kirim PDF-nya ke Claude di chat dan minta: *"tambahkan dokumen ini ke website"* (atau *"perbarui isi SOP-PRD-001 dengan revisi baru"*).
 2. Claude memberi berkas hasil. Unggah ke GitHub: berkas isi ke folder `dokumen-js`, gambar ke `dokumen/png`,
-   PDF ke `dokumen/pdf`, lalu Commit. Baris di `dokumen-daftar-induk.js` diberi `"hasContent": true`.
+   PDF ke `dokumen/pdf`, lalu Commit. Baris di berkas daftar departemennya diberi `"hasContent": true`.
 
-Memuat berkas isi **tidak** butuh mengubah `index.html`: website membacanya otomatis dari `dokumen-daftar-induk.js`.
+Memuat berkas isi **tidak** butuh mengubah `index.html`: website membacanya otomatis dari berkas daftar departemen.
 
 ## Tugas 5. Menyalakan/mematikan menu atau mengganti kelompok
 
@@ -84,12 +84,12 @@ Agenda Tim dan Roster Cuti baru boleh dinyalakan setelah `data/agenda-tim.js` da
 
 ## Tugas 6. Menghapus dokumen
 
-Hapus barisnya di `dokumen-daftar-induk.js` (dari `{` sampai `},`), lalu Commit. Berkas lain boleh dibiarkan.
+Hapus barisnya di berkas daftar departemennya (dari `{` sampai `},`), lalu Commit. Berkas lain boleh dibiarkan.
 
 ## Memeriksa hasil dan mengembalikan bila salah
 
 - **Cek deploy:** buka vercel.com → proyekmu → **Deployments**. Status **Ready** = sukses; **Error** = gagal.
-- **Halaman putih / daftar kosong:** hampir pasti ada tanda kutip, koma, atau kurung yang terhapus di `dokumen-daftar-induk.js`.
+- **Halaman putih / daftar kosong:** hampir pasti ada tanda kutip, koma, atau kurung yang terhapus di berkas `data/daftar-dokumen-*.js`.
   Perbaiki, atau batalkan perubahan: di GitHub buka **Commits**, pilih commit terakhir, klik **Revert**.
 - **Kembali ke versi sebelumnya segera:** di Vercel → Deployments → pilih deployment lama yang baik →
   titik tiga → **Promote to Production** (atau **Instant Rollback**).

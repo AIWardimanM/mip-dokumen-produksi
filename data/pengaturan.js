@@ -1,23 +1,25 @@
-/* PENGATURAN SITUS (data/pengaturan.js) — satu-satunya berkas yang membedakan situs Produksi dari situs Engineering.
-   sistem/mesin.js dan sistem/tampilan.css sengaja dibuat sama di kedua repo, jadi semua teks dan
-   pilihan khas departemen diatur di sini.
+/* PENGATURAN SITUS (data/pengaturan.js) — semua teks dan pilihan khas departemen diatur di sini.
+   sistem/mesin.js dan sistem/tampilan.css dipakai bersama oleh semua departemen.
 
    dept        : nama departemen, dipakai di judul halaman dan teks.
    kode        : kode departemen pada nomor dokumen (MIP/SOP/PRD/001 -> "PRD").
    menu        : true = halaman tampil di menu, false = disembunyikan (alamatnya diarahkan ke Beranda).
+                 Tab daftar dokumen tiap departemen memakai kunci "dokumen-prd", "dokumen-eng", dst.
                  Catatan: menyembunyikan hanya mengubah tampilan, berkas datanya tetap bisa dibuka.
+   daftar      : satu tab Dokumen per departemen. Urutan tab, nama tab, alamat (#/dokumen-prd), teks halaman,
+                 dan apakah filter "kelompok alur kegiatan" dipakai. Datanya ada di data/daftar-dokumen-<dept>.js.
    zoom        : tautan rapat di kanan atas. Kosongkan [] bila tidak perlu.
    jenis       : jenis dokumen, urutan tampil, dan warnanya.
    kelompok    : pengelompokan dokumen menurut alur kegiatan (filter berwarna di atas daftar dokumen).
                  Dokumen dimasukkan ke kelompok lewat "peta" di bawah, atau dengan mengisi field
-                 "kelompok" langsung pada baris dokumen di data/dokumen-daftar-induk.js.
+                 "kelompok" langsung pada baris dokumen di data/daftar-dokumen-prd.js.
+                 Filter kelompok hanya tampil di tab yang mengaktifkannya (daftar -> kelompok:true).
                  Ikon: isi SVG 24x24 (garis), boleh dibiarkan seperti contoh. */
 window.MIP_SITUS={
   dept:"Produksi",
   kode:"PRD",
   perusahaan:"PT Mandiri Intiperkasa",
   namaSitus:"Dokumen Produksi",
-  menuDokumen:"Dokumen PRD MIP",
 
   /* nama departemen menurut kode pada nomor dokumen (MIP/SOP/<KODE>/001).
      Kode ini juga menjadi bagian nama berkas: sop-eng-001.js, sop-prd-001.js. */
@@ -28,7 +30,8 @@ window.MIP_SITUS={
 
     menu:{
     beranda:true,
-    dokumen:true,
+    "dokumen-prd":true,
+    "dokumen-eng":true,
     agenda:false,     /* aktifkan setelah data/agenda-tim.js diarahkan ke spreadsheet tim Produksi */
     cuti:false,       /* aktifkan setelah data/roster-cuti.js diarahkan ke roster tim Produksi */
     tautan:true,
@@ -75,9 +78,19 @@ window.MIP_SITUS={
     judul:"Dokumen dan informasi Produksi",
     deskripsi:"Pusat dokumen SOP, instruksi kerja, standar, formulir, tautan kerja, dan kontak Departemen Produksi PT Mandiri Intiperkasa."
   },
-  dokumen:{
-    eyebrow:"Kaidah Pertambangan yang Baik",
-    judul:"SOP, INK, standar, dan formulir Produksi",
-    deskripsi:"Daftar induk dokumen Departemen Produksi. Dokumen yang isinya sudah dimuat bisa dibaca langsung di sini, dicari per kata, dan diunduh sebagai PDF."
+  daftar:{
+    urutan:["PRD","ENG"],
+    PRD:{
+      tab:"Dokumen PRD MIP", alamat:"dokumen-prd", kelompok:true,
+      eyebrow:"Kaidah Pertambangan yang Baik",
+      judul:"SOP, INK, standar, dan formulir Produksi",
+      deskripsi:"Daftar induk dokumen Departemen Produksi. Dokumen yang isinya sudah dimuat bisa dibaca langsung di sini, dicari per kata, dan diunduh sebagai PDF."
+    },
+    ENG:{
+      tab:"Dokumen ENG MIP", alamat:"dokumen-eng", kelompok:false,
+      eyebrow:"Kaidah Pertambangan yang Baik",
+      judul:"SOP, INK, dan standar Engineering",
+      deskripsi:"Daftar induk dokumen Departemen Engineering. Dokumen yang isinya sudah dimuat bisa dibaca langsung di sini, dicari per kata, dan diunduh sebagai PDF."
+    }
   }
 };

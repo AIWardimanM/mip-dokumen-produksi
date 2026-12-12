@@ -206,7 +206,7 @@ function update(){
   if(!list.length){
     res.innerHTML='<div class="empty"><b>Tidak ada dokumen yang cocok</b>Coba kata kunci lain, atau tampilkan semua jenis dan kelompok.<br><button class="btn" type="button" data-reset>Hapus pencarian dan filter</button></div>';return;
   }
-  h='<table class="reg"><thead><tr><th scope="col">Nomor</th><th scope="col">Judul</th><th scope="col">'+(SEKSI.length?"Seksi":"Kelompok")+'</th><th scope="col">Berlaku</th><th scope="col">Rev</th></tr></thead><tbody>';
+  h='<table class="reg"><thead><tr><th scope="col">Nomor</th><th scope="col">Judul</th><th scope="col">'+(SEKSI.length?"Seksi / Kelompok":"Kelompok")+'</th><th scope="col">Berlaku</th><th scope="col">Rev</th></tr></thead><tbody>';
   var last="";
   list.forEach(function(d){
     if(S.jenis==="all"&&d.jenis!==last){last=d.jenis;var n=list.filter(function(x){return x.jenis===last}).length;
@@ -216,7 +216,7 @@ function update(){
     '<td class="ti"><a href="#/dokumen/'+d.id+'">'+hl(d.judul,t)+"</a>"+
     (d.c?'<span class="badge">Isi tersedia</span>':d.pending?'<span class="badge mute">Belum bernomor</span>':"")+
     snippet(d,t)+"</td>"+
-    '<td class="se'+(SEKSI.length?"":" kl")+'">'+esc(SEKSI.length?d.seksi:(TNAMA[d.tahap]||"—"))+'</td><td class="ef">'+fmt(d.efektif,true)+'</td><td class="rv">'+esc(d.rev||"—")+"</td></tr>";
+    '<td class="se'+(d.seksi?"":" kl")+'">'+esc(d.seksi||TNAMA[d.tahap]||"—")+'</td><td class="ef">'+fmt(d.efektif,true)+'</td><td class="rv">'+esc(d.rev||"—")+"</td></tr>";
   });
   res.innerHTML=h+"</tbody></table>";
 }
@@ -280,7 +280,7 @@ function viewDetail(id){
   if(!d){main.innerHTML='<div class="wrap" style="padding:48px 24px"><div class="empty"><b>Dokumen tidak ditemukan</b><a class="btn" href="#/dokumen">Kembali ke daftar</a></div></div>';return}
   var c=d.c,jn=JN[d.jenis];
   document.title=d.no+" "+d.judul+" · "+SITE;
-  var meta='<div><dt>Departemen</dt><dd>'+esc(d.deptNama)+'</dd></div><div><dt>Revisi</dt><dd>'+esc(d.rev||"—")+'</dd></div><div><dt>Berlaku</dt><dd>'+fmt(d.efektif)+'</dd></div>'+(d.tglDok&&d.tglDok!==d.efektif?'<div><dt>Tanggal dokumen</dt><dd>'+fmt(d.tglDok)+"</dd></div>":"")+(d.seksi?'<div><dt>Seksi</dt><dd>'+esc(KODE)+' – '+esc(d.seksi)+"</dd></div>":"")+(TNAMA[d.tahap]?'<div><dt>Kelompok</dt><dd>'+esc(TNAMA[d.tahap])+"</dd></div>":"")+(d.pages?'<div><dt>Halaman</dt><dd>'+d.pages+"</dd></div>":"");
+  var meta='<div><dt>Departemen</dt><dd>'+esc(d.deptNama)+'</dd></div><div><dt>Revisi</dt><dd>'+esc(d.rev||"—")+'</dd></div><div><dt>Berlaku</dt><dd>'+fmt(d.efektif)+'</dd></div>'+(d.tglDok&&d.tglDok!==d.efektif?'<div><dt>Tanggal dokumen</dt><dd>'+fmt(d.tglDok)+"</dd></div>":"")+(d.seksi?'<div><dt>Seksi</dt><dd>'+esc(d.dept)+' – '+esc(d.seksi)+"</dd></div>":"")+(TNAMA[d.tahap]?'<div><dt>Kelompok</dt><dd>'+esc(TNAMA[d.tahap])+"</dd></div>":"")+(d.pages?'<div><dt>Halaman</dt><dd>'+d.pages+"</dd></div>":"");
   var parent="";
   if(c&&c.parent){var p=DOCS.filter(function(x){return x.id===c.parent})[0];if(p)parent='<p class="parent">Bagian dari <a href="#/dokumen/'+p.id+'">'+esc(p.no)+" "+esc(p.judul)+"</a></p>"}
   var acts='';
@@ -1027,7 +1027,7 @@ document.addEventListener("keydown",function(e){
 });
 /* cari PDF asli: nama baku dulu (sop-prd-001.pdf), lalu nama lama (MIP-SOP-PRD-001.pdf) */
 function findPdf(d,cb){
-  var c=[d.berkas,d.id];(function next(i){if(i>=c.length)return;var u=PDFDIR+c[i]+".pdf";
+  var c=[d.berkas,d.id,d.id.toLowerCase()];(function next(i){if(i>=c.length)return;var u=PDFDIR+c[i]+".pdf";
     fetch(u,{method:"HEAD"}).then(function(r){if(r.ok&&/pdf/i.test(r.headers.get("content-type")||""))cb(u);else next(i+1)}).catch(function(){next(i+1)})})(0);
 }
 function loadContent(cb){

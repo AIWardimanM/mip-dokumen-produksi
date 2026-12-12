@@ -16,15 +16,16 @@ Satu menu = satu alamat = satu berkas data. Nama berkas di `data/` sama dengan n
 |---|---|---|
 | (semua halaman) | | `data/pengaturan.js`: nama situs, menu tampil/sembunyi, Zoom, jenis, kelompok |
 | Beranda | `#/beranda` | `data/beranda.js` (pengumuman, poster, galeri) dan `data/beranda-link-doc.js` (Hub Link DOC) |
-| Dokumen PRD MIP | `#/dokumen` | `data/dokumen-daftar-induk.js` |
-| ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen-js/<berkas>.js`, `dokumen/pdf/<berkas>.pdf`, `dokumen/png/` |
+| Dokumen PRD MIP | `#/dokumen-prd` | `data/daftar-dokumen-prd.js` |
+| Dokumen ENG MIP | `#/dokumen-eng` | `data/daftar-dokumen-eng.js` |
+| ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen-js/<berkas>.js`, `dokumen/pdf/mip-<berkas>.pdf`, `dokumen/png/` |
 | Agenda Tim *(nonaktif)* | `#/agenda` | `data/agenda-tim.js` → Google Sheets |
 | Roster Cuti *(nonaktif)* | `#/cuti` | `data/roster-cuti.js` → Google Sheets |
 | Daftar Tautan | `#/tautan` | `data/tautan.js` |
 | Struktur Organisasi MIP | `#/struktur` | `data/struktur-organisasi.js` + PDF di `dokumen/struktur-organisasi/` |
 | Daftar Email MIP | `#/email` | `data/daftar-email.js` |
 
-Alamat lama tetap berfungsi: `#/d/<ID>` diarahkan ke `#/dokumen/<ID>`, dan `#/kontak` diarahkan ke `#/email`. Menu yang dimatikan di `data/pengaturan.js` diarahkan ke Beranda.
+Alamat lama tetap berfungsi: `#/dokumen` diarahkan ke tab Dokumen PRD, `#/d/<ID>` diarahkan ke `#/dokumen/<ID>`, dan `#/kontak` diarahkan ke `#/email`. Menu yang dimatikan di `data/pengaturan.js` diarahkan ke Beranda.
 
 ## Struktur berkas
 
@@ -35,14 +36,15 @@ data/                          ISI SITUS: satu berkas per menu, ini yang rutin d
   pengaturan.js                Pengaturan umum situs
   beranda.js                   Pengumuman, poster, galeri
   beranda-link-doc.js          Hub Link DOC di Beranda: link meeting, materi, data DOC
-  dokumen-daftar-induk.js      Daftar induk dokumen
+  daftar-dokumen-prd.js        Daftar induk dokumen Produksi (tab Dokumen PRD MIP)
+  daftar-dokumen-eng.js        Daftar induk dokumen Engineering (tab Dokumen ENG MIP)
   agenda-tim.js                Sumber data Agenda Tim
   roster-cuti.js               Sumber data Roster Cuti
   tautan.js                    Daftar tautan
   struktur-organisasi.js       Bagan struktur organisasi
   daftar-email.js              Daftar email
 dokumen/                       BERKAS DOKUMEN: dinamai <jenis>-<dept>-<nnn>, mis. sop-prd-001
-  pdf/                         PDF asli (.pdf huruf kecil)
+  pdf/                         PDF asli, dinamai mip-<jenis>-<dept>-<nnn>.pdf (.pdf huruf kecil)
   png/                         Gambar/diagram di dalam isi dokumen (.png)
   struktur-organisasi/         PDF asli bagan organisasi
 dokumen-js/                    Isi lengkap dokumen (.js), satu berkas per dokumen
@@ -51,7 +53,7 @@ hublink2026/                   GAMBAR SITUS
   perusahaan/                  Logo MIP, MKP, RML, MHA (Hub Link DOC)
   kategori/  meeting/          Ikon kartu Hub Link DOC
   beranda/                     Poster dan foto galeri Beranda
-sistem/                        MESIN SITUS: sama persis di repo Engineering dan Produksi
+sistem/                        MESIN SITUS: dipakai bersama oleh semua departemen
   mesin.js                     Seluruh logika halaman
   tampilan.css                 Seluruh tampilan
 ```
@@ -60,23 +62,23 @@ sistem/                        MESIN SITUS: sama persis di repo Engineering dan 
 - Berkas data diberi nama sesuai menunya, dengan huruf kecil dan garis hubung.
 - Berkas dokumen diberi nama `<jenis>-<dept>-<nnn>` dengan huruf kecil. Bagian ini diambil dari nomor dokumen, dan `nnn` adalah 3 digit nomor urut:
 
-  | Nomor dokumen | Berkas isi | PDF asli |
+  | Nomor dokumen | Berkas isi | PDF asli (awalan `mip-`) |
   |---|---|---|
-  | MIP/SOP/PRD/001 (Produksi MIP) | `dokumen-js/sop-prd-001.js` | `dokumen/pdf/sop-prd-001.pdf` |
-  | MIP/FRM/PRD/004 (Produksi MIP) | `dokumen-js/frm-prd-004.js` | `dokumen/pdf/frm-prd-004.pdf` |
-  | MIP/SOP/ENG/001 (Engineering MIP) | `dokumen-js/sop-eng-001.js` | `dokumen/pdf/sop-eng-001.pdf` |
-  | Belum bernomor, judul "Prosedur Tanggap Darurat Banjir" | `dokumen-js/sop-prd-ptd.js` | `dokumen/pdf/sop-prd-ptd.pdf` |
+  | MIP/SOP/PRD/001 (Produksi MIP) | `dokumen-js/sop-prd-001.js` | `dokumen/pdf/mip-sop-prd-001.pdf` |
+  | MIP/FRM/PRD/004 (Produksi MIP) | `dokumen-js/frm-prd-004.js` | `dokumen/pdf/mip-frm-prd-004.pdf` |
+  | MIP/SOP/ENG/001 (Engineering MIP) | `dokumen-js/sop-eng-001.js` | `dokumen/pdf/mip-sop-eng-001.pdf` |
+  | Belum bernomor, judul "Prosedur Tanggap Darurat Banjir" | `dokumen-js/sop-prd-ptd.js` | `dokumen/pdf/mip-sop-prd-ptd.pdf` |
 
   Untuk nomor yang tidak berpola baku:
   - Kode departemen diambil dari kolom `dept`, atau dari kode situs bila `dept` kosong.
   - Nomor urut diganti 3 huruf singkatan judul. Kata sambung (dan, di, ke, dari, untuk, yang, …) dilewati.
 
   Nama berkas tertulis di kolom `berkas` pada daftar induk dan juga ditampilkan di halaman dokumen yang isinya belum diunggah.
-- Nama lama (`MIP-SOP-PRD-001.js` dan `.pdf`) masih dikenali sebagai cadangan, jadi berkas lama tidak langsung rusak.
+- Nama unduhan PDF di situs sama dengan nama berkas PDF-nya (mis. `mip-sop-prd-001.pdf`). Situs juga masih mengenali nama tanpa awalan `mip-` dan nama lama huruf besar sebagai cadangan; ekstensi `.PDF` huruf besar hanya dikenali sebagai cadangan terakhir, sebaiknya selalu `.pdf`.
 - Kunci internal dokumen tetap ID-nya (`MIP-SOP-PRD-001`). ID inilah yang dipakai di alamat `#/dokumen/<ID>`, peta kelompok di `data/pengaturan.js`, dan baris pembuka berkas isi: `(window.MIP_CONTENT=window.MIP_CONTENT||{})["MIP-SOP-PRD-001"]=`.
 - Gambar di dalam isi dokumen: `dokumen/png/<berkas>-<nomor>.png`, misalnya `sop-prd-001-01.png`.
 
-**Menyamakan dengan situs Engineering:** isi folder `sistem/` tidak memuat teks khas departemen. Perbaikan tampilan cukup disalin antar-repo. Yang berbeda hanya `data/`, `dokumen/`, `dokumen-js/`, dan `hublink2026/`.
+**Beberapa departemen dalam satu situs:** setiap departemen punya satu berkas `data/daftar-dokumen-<dept>.js` (didaftarkan ke `window.MIP_DAFTAR.<DEPT>`) dan satu tab. Nama tab, alamat, teks halaman, dan pemakaian filter kelompok diatur di `data/pengaturan.js` pada bagian `daftar`. Menambah departemen baru: buat berkas daftarnya, tambah satu `<script>` dan satu tab di `index.html`, lalu isi `daftar` dan `menu` di `pengaturan.js`.
 
 ## Menjalankan di komputer sendiri
 

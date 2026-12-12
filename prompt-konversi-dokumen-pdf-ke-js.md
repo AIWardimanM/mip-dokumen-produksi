@@ -1,6 +1,6 @@
 # Prompt Shortcut v2: PDF Dokumen MIP → berkas isi `.js` website
 
-**Cara pakai:** buka chat baru, unggah PDF dokumen (SOP / INK / STD / FRM dari departemen mana pun), lalu tempel seluruh isi di bawah garis ini. Agar hasilnya mengikuti kode departemen dan kelompok terbaru, lampirkan juga `data/pengaturan.js` dan `data/dokumen-daftar-induk.js` dari repo (boleh dilewati; prompt tetap jalan memakai aturan di bawah).
+**Cara pakai:** buka chat baru, unggah PDF dokumen (SOP / INK / STD / FRM dari departemen mana pun), lalu tempel seluruh isi di bawah garis ini. Agar hasilnya mengikuti kode departemen dan kelompok terbaru, lampirkan juga `data/pengaturan.js` dan `data/daftar-dokumen-<dept>.js` dari repo (boleh dilewati; prompt tetap jalan memakai aturan di bawah).
 Versi singkat: simpan prompt ini di Project Instructions, lalu cukup ketik `konversi dokumen ini` setelah mengunggah PDF.
 
 ---
@@ -27,8 +27,8 @@ Nomor yang tidak berpola baku: kode departemen diambil dari field `dept`, dan no
 |---|---|
 | isi dokumen | `dokumen-js/<berkas>.js` |
 | gambar | `dokumen/png/<berkas>-<slug>.png` |
-| PDF asli | `dokumen/pdf/<berkas>.pdf` (salin PDF yang saya unggah, namanya diganti) |
-| baris daftar induk | `data/dokumen-daftar-induk.js` |
+| PDF asli | `dokumen/pdf/mip-<berkas>.pdf` (salin PDF yang saya unggah, namanya diganti; ekstensi `.pdf` huruf kecil) |
+| baris daftar induk | `data/daftar-dokumen-<dept>.js` (huruf kecil: `daftar-dokumen-prd.js`, `daftar-dokumen-eng.js`) |
 
 ## 4. Format berkas isi
 Baris pertama dan bentuk keseluruhan (JSON ketat, satu blok per baris):
@@ -70,7 +70,7 @@ Buat ulang sebagai teks apa pun yang bisa dibuat ulang (tabel, daftar, rumus sed
 - Blok `img` ditaruh di posisi yang sama dengan di PDF.
 
 ## 6. Baris daftar induk
-Satu objek untuk array `docs` di `data/dokumen-daftar-induk.js`:
+Satu objek untuk array `docs` di `data/daftar-dokumen-<dept>.js` (pilih berkas menurut kode departemen pada nomor dokumen; tiap berkas berbentuk `(window.MIP_DAFTAR=window.MIP_DAFTAR||{}).<DEPT>={"updated":...,"folder":...,"docs":[...]}`):
 ```
 {"no":"MIP/SOP/PRD/001","id":"MIP-SOP-PRD-001","berkas":"sop-prd-001","jenis":"SOP","dept":"PRD","judul":"Land Clearing","seksi":"","efektif":"2026-05-23","rev":"03","link":null,"hasContent":true,"pages":8,"tglDok":"2026-05-16"}
 ```
@@ -79,7 +79,7 @@ Satu objek untuk array `docs` di `data/dokumen-daftar-induk.js`:
 - `efektif`: `YYYY-MM-DD`; pakai tanggal "berlaku/efektif" bila tertulis, bila tidak pakai tanggal persetujuan terakhir (Kepala Teknik Tambang). `tglDok`: tanggal pada kop dokumen, `YYYY-MM-DD`.
 - `rev`: dua digit. `pages`: total halaman sesuai kop ("Page 1 of N"). `link`: `null`. `hasContent`: `true`.
 - Kelompok alur kegiatan (`kelompok`) normalnya diambil dari `peta` di `data/pengaturan.js`. Jika id dokumen belum ada di `peta`, usulkan satu baris untuk ditambahkan (`"MIP-SOP-PRD-009":"lahan"`) dan tulis di "Perlu konfirmasi"; jangan mengisi `kelompok` pada baris kecuali diminta.
-- Jika dokumen sudah punya baris di daftar (hanya `efektif`/`rev` null), **ganti baris itu**, jangan menambah baris baru. Bila saya melampirkan `dokumen-daftar-induk.js`, kembalikan berkas utuhnya dengan baris diganti dan `"updated"` diisi tanggal hari ini; bila tidak, cukup beri satu baris dalam blok kode. Jika dokumen merevisi dokumen lain di daftar dan saya menyebut revisi lamanya, tambahkan `listRev` dan `listEfektif`.
+- Jika dokumen sudah punya baris di daftar (hanya `efektif`/`rev` null), **ganti baris itu**, jangan menambah baris baru. Bila saya melampirkan berkas daftar departemennya, kembalikan berkas utuhnya dengan baris diganti dan `"updated"` diisi tanggal hari ini; bila tidak, cukup beri satu baris dalam blok kode. Jika dokumen merevisi dokumen lain di daftar dan saya menyebut revisi lamanya, tambahkan `listRev` dan `listEfektif`.
 
 ## 7. Kapan boleh bertanya sebelum mengerjakan
 Hanya bila: PDF tidak terbaca sama sekali, atau nomor dokumen sama sekali tidak berpola dan kode departemennya tidak bisa ditebak dari isi. Selain itu langsung kerjakan.
@@ -88,7 +88,7 @@ Hanya bila: PDF tidak terbaca sama sekali, atau nomor dokumen sama sekali tidak 
 Jalankan dengan `node`: muat berkas isi pada stub `window`; pastikan terbaca tanpa error, semua `blocks[i][0]` ada di tabel bagian 4, semua jalur `img` ada, nomor `h` berurutan, dan jumlah bab sama dengan PDF. Bandingkan kata di `.js` dengan lapisan teks PDF (hitung kata, abaikan nomor butir dan kop); selisih selain nomor harus nol. Perbaiki sendiri bila ada.
 
 ## 9. Keluaran
-1. Dalam `/mnt/user-data/outputs/` dengan struktur sama seperti repo: `dokumen-js/<berkas>.js`, `dokumen/png/*.png`, `dokumen/pdf/<berkas>.pdf`, dan `data/dokumen-daftar-induk.js` bila dilampirkan. Serahkan dengan `present_files`.
+1. Dalam `/mnt/user-data/outputs/` dengan struktur sama seperti repo: `dokumen-js/<berkas>.js`, `dokumen/png/*.png`, `dokumen/pdf/mip-<berkas>.pdf`, dan `data/daftar-dokumen-<dept>.js` bila dilampirkan. Serahkan dengan `present_files`.
 2. Baris daftar induk dalam blok kode (bila berkas daftar tidak dilampirkan).
 3. **Perlu konfirmasi**: tulisan tangan/OCR yang ragu, penomoran janggal yang dipertahankan, tebakan `seksi`/`efektif`/kelompok, gambar yang diekstrak. Kosongkan bila tidak ada.
 4. Satu kalimat langkah unggah: `dokumen-js`, `dokumen/png`, dan `dokumen/pdf` diunggah terpisah ke repo, ganti baris di daftar induk, commit, tunggu deploy Vercel.
