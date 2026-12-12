@@ -59,11 +59,11 @@ flowchart LR
 
 | Jenis | Jumlah | Isi lengkap | PDF |
 |---|---|---|---|
-| Standar Operasional Prosedur (SOP) | 8 | 4 | 4 |
+| Standar Operasional Prosedur (SOP) | 8 | 7 | 4 |
 | Instruksi Kerja (INK) | 1 | 0 | 0 |
 | Standar Parameter (STD) | 3 | 0 | 0 |
 | Formulir (FRM) | 17 | 0 | 0 |
-| **Total** | **29** | **4** | **4** |
+| **Total** | **29** | **7** | **4** |
 
 | Nomor | Judul | Rev | Berlaku | Kelompok | Isi | PDF | Alamat |
 |---|---|---|---|---|---|---|---|
@@ -71,10 +71,10 @@ flowchart LR
 | MIP/SOP/PRD/002 | Penggalian dan Pengangkutan Soil | 02 | 2026-05-14 | Land Clearing dan Soil | ya | ya | `#/dokumen/MIP-SOP-PRD-002` |
 | MIP/SOP/PRD/003 | Penggalian, Pengangkutan dan Pembuangan Material Overburden | 04 | 2026-05-04 | Overburden dan Disposal | ya | ya | `#/dokumen/MIP-SOP-PRD-003` |
 | MIP/SOP/PRD/004 | Coal Getting dan Hauling | 06 | 2026-05-29 | Batubara | ya | ya | `#/dokumen/MIP-SOP-PRD-004` |
-| MIP/SOP/PRD/005 | Dewatering | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-SOP-PRD-005` |
-| MIP/SOP/PRD/006 | Maintenance Hauling Road | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-SOP-PRD-006` |
+| MIP/SOP/PRD/005 | Dewatering | - | - | Dewatering dan Drainase | ya | - | `#/dokumen/MIP-SOP-PRD-005` |
+| MIP/SOP/PRD/006 | Maintenance Hauling Road | - | - | Jalan dan Hauling | ya | - | `#/dokumen/MIP-SOP-PRD-006` |
 | MIP/SOP/PRD/007 | Pembuatan dan Perawatan Jalan Tambang | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-SOP-PRD-007` |
-| MIP/SOP/PRD/008 | Drainase Tambang | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-SOP-PRD-008` |
+| MIP/SOP/PRD/008 | Drainase Tambang | - | - | Dewatering dan Drainase | ya | - | `#/dokumen/MIP-SOP-PRD-008` |
 | MIP/INK/PRD/001 | Pengoperasian Timbangan | - | - | Batubara | - | - | `#/dokumen/MIP-INK-PRD-001` |
 | MIP/STD/PRD/001 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-001` |
 | MIP/STD/PRD/002 | Dumping Material PAF dan NAF | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-STD-PRD-002` |
@@ -124,13 +124,18 @@ mip-dokumen-produksi/
 │  │  ├─ mip-sop-eng-004.PDF
 │  │  ├─ mip-sop-eng-005.pdf
 │  │  ├─ mip-sop-eng-006.pdf
-│  │  └─ … dan 27 berkas lagi
+│  │  └─ … dan 30 berkas lagi
 │  ├─ png/
 │  │  ├─ sop-prd-001-diagram-alir.png
 │  │  ├─ sop-prd-002-diagram-alir.png
 │  │  ├─ sop-prd-003-diagram-alir.png
 │  │  ├─ sop-prd-004-diagram-alir-1.png
-│  │  └─ sop-prd-004-diagram-alir-2.png
+│  │  ├─ sop-prd-004-diagram-alir-2.png
+│  │  ├─ sop-prd-005-diagram-alir.png
+│  │  ├─ sop-prd-006-diagram-alir.png
+│  │  ├─ sop-prd-008-diagram-alir.png
+│  │  ├─ sop-prd-008-gambar-1-profil-saluran-persegi.png
+│  │  └─ sop-prd-008-gambar-2-profil-saluran-trapezium.png
 │  └─ struktur-organisasi/
 │     └─ struktur-mip-site-dan-kantor-pusat.pdf
 ├─ dokumen-js/
@@ -142,7 +147,7 @@ mip-dokumen-produksi/
 │  ├─ sop-eng-006.js
 │  ├─ sop-eng-007.js
 │  ├─ sop-eng-008.js
-│  └─ … dan 22 berkas lagi
+│  └─ … dan 25 berkas lagi
 ├─ hublink2026/
 │  ├─ kategori/
 │  │  ├─ dewatering.webp
@@ -181,6 +186,12 @@ mip-dokumen-produksi/
 ## Pemeriksaan otomatis
 
 - Gambar `dokumen/gambar/sop-prd-001-diagram-alir.png` dipakai `sop-prd-001.js` tetapi tidak ditemukan.
+- `dokumen-js/sop-prd-005.js` ada, tetapi baris `MIP/SOP/PRD/005` belum memakai `"hasContent":true`.
+- `MIP/SOP/PRD/005` punya isi, tetapi PDF `dokumen/pdf/sop-prd-005.pdf` tidak ada.
+- `dokumen-js/sop-prd-006.js` ada, tetapi baris `MIP/SOP/PRD/006` belum memakai `"hasContent":true`.
+- `MIP/SOP/PRD/006` punya isi, tetapi PDF `dokumen/pdf/sop-prd-006.pdf` tidak ada.
+- `dokumen-js/sop-prd-008.js` ada, tetapi baris `MIP/SOP/PRD/008` belum memakai `"hasContent":true`.
+- `MIP/SOP/PRD/008` punya isi, tetapi PDF `dokumen/pdf/sop-prd-008.pdf` tidak ada.
 - Berkas isi `dokumen-js/sop-eng-001.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/sop-eng-002.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/sop-eng-003.js` tidak punya baris di daftar induk.
@@ -227,6 +238,9 @@ mip-dokumen-produksi/
 - PDF `dokumen/pdf/mip-sop-eng-018.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-019.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-prd-001.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-prd-005.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-prd-006.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-sop-prd-008.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-std-eng-001.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-std-eng-002.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-std-eng-003.pdf` tidak punya baris di daftar induk.
