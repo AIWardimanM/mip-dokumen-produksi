@@ -1,13 +1,9 @@
 /* DAFTAR DOKUMEN PRODUKSI (PRD)
    Satu baris {...} = satu dokumen. Arti kolom ada di PANDUAN-UPDATE.md (sama seperti daftar induk sebelumnya).
-   Berkas ini dan satu berkas daftar lainnya (data/daftar-dokumen-prd.js, data/daftar-dokumen-eng.js) digabung otomatis
-   oleh website, jadi urutan pemuatan di index.html tidak penting dan satu berkas bisa diubah tanpa menyentuh yang lain.
-   Jangan memuat dokumen yang sama di kedua berkas (nomor ganda akan tampil dua kali).
+   Berkas ini mendaftarkan diri ke window.MIP_DAFTAR.PRD; website menampilkannya di tab sendiri (lihat data/pengaturan.js -> daftar).
    seksi     : selalu "" untuk Produksi. Kelompok alur kegiatan diambil dari pengaturan.js -> kelompok.peta
    hasContent: true bila dokumen-js/<berkas>.js sudah diunggah */
-window.MIP_REGISTER=window.MIP_REGISTER||{"updated":null,"folder":null,"docs":[]};
-window.MIP_REGISTER.updated=window.MIP_REGISTER.updated&&window.MIP_REGISTER.updated>"2026-12-11"?window.MIP_REGISTER.updated:"2026-12-11";
-window.MIP_REGISTER.docs=window.MIP_REGISTER.docs.concat([
+(window.MIP_DAFTAR=window.MIP_DAFTAR||{}).PRD={"updated":"2026-12-11","folder":null,"docs":[
 {"no":"MIP/SOP/PRD/001","id":"MIP-SOP-PRD-001","berkas":"sop-prd-001","jenis":"SOP","dept":"PRD","judul":"Land Clearing","seksi":"","efektif":"2026-05-23","rev":"03","link":null,"hasContent":true,"pages":8,"tglDok":"2026-05-16"},
 {"no":"MIP/SOP/PRD/002","id":"MIP-SOP-PRD-002","berkas":"sop-prd-002","jenis":"SOP","dept":"PRD","judul":"Penggalian dan Pengangkutan Soil","seksi":"","efektif":"2026-05-14","rev":"02","link":null,"hasContent":true,"pages":7,"tglDok":"2026-05-14"},
 {"no":"MIP/SOP/PRD/003","id":"MIP-SOP-PRD-003","berkas":"sop-prd-003","jenis":"SOP","dept":"PRD","judul":"Penggalian, Pengangkutan dan Pembuangan Material Overburden","seksi":"","efektif":"2026-05-04","rev":"04","link":null,"hasContent":true,"pages":10,"tglDok":"2026-05-04"},
@@ -37,4 +33,4 @@ window.MIP_REGISTER.docs=window.MIP_REGISTER.docs.concat([
 {"no":"MIP/FRM/PRD/015","id":"MIP-FRM-PRD-015","berkas":"frm-prd-015","jenis":"FRM","dept":"PRD","judul":"GMP - Front OB","seksi":"","efektif":null,"rev":null,"link":null},
 {"no":"MIP/FRM/PRD/016","id":"MIP-FRM-PRD-016","berkas":"frm-prd-016","jenis":"FRM","dept":"PRD","judul":"GMP - Front Batubara","seksi":"","efektif":null,"rev":null,"link":null},
 {"no":"MIP/FRM/PRD/017","id":"MIP-FRM-PRD-017","berkas":"frm-prd-017","jenis":"FRM","dept":"PRD","judul":"GMP - Haul Road","seksi":"","efektif":null,"rev":null,"link":null}
-]);
+]};

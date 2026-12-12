@@ -1,14 +1,10 @@
 /* DAFTAR DOKUMEN ENGINEERING (ENG)
    Satu baris {...} = satu dokumen. Arti kolom ada di PANDUAN-UPDATE.md (sama seperti daftar induk sebelumnya).
-   Berkas ini dan satu berkas daftar lainnya (data/daftar-dokumen-prd.js, data/daftar-dokumen-eng.js) digabung otomatis
-   oleh website, jadi urutan pemuatan di index.html tidak penting dan satu berkas bisa diubah tanpa menyentuh yang lain.
-   Jangan memuat dokumen yang sama di kedua berkas (nomor ganda akan tampil dua kali).
+   Berkas ini mendaftarkan diri ke window.MIP_DAFTAR.ENG; website menampilkannya di tab sendiri (lihat data/pengaturan.js -> daftar).
    seksi     : MPE, SVY, MDV, atau MSV
    listRev / listEfektif : revisi dan tanggal lama yang masih tercatat di daftar induk Engineering (Drive: https://drive.google.com/drive/folders/1IY3wRHnRORNcxlS8tJYI-W0nujfps4ox)
    hasContent: true bila dokumen-js/<berkas>.js sudah diunggah */
-window.MIP_REGISTER=window.MIP_REGISTER||{"updated":null,"folder":null,"docs":[]};
-window.MIP_REGISTER.updated=window.MIP_REGISTER.updated&&window.MIP_REGISTER.updated>"2026-10-29"?window.MIP_REGISTER.updated:"2026-10-29";
-window.MIP_REGISTER.docs=window.MIP_REGISTER.docs.concat([
+(window.MIP_DAFTAR=window.MIP_DAFTAR||{}).ENG={"updated":"2026-10-29","folder":"https://drive.google.com/drive/folders/1IY3wRHnRORNcxlS8tJYI-W0nujfps4ox","docs":[
 {"no":"MIP/SOP/ENG/001","id":"MIP-SOP-ENG-001","berkas":"sop-eng-001","jenis":"SOP","dept":"ENG","judul":"Pengoperasian Pesawat Drone Jenis Fixed Wings Model Wingtra V-Tol","seksi":"SVY","efektif":"2022-12-06","rev":"00","link":"https://drive.google.com/drive/folders/1IY3wRHnRORNcxlS8tJYI-W0nujfps4ox","hasContent":true,"pages":15,"tglDok":"2022-11-11"},
 {"no":"MIP/SOP/ENG/002","id":"MIP-SOP-ENG-002","berkas":"sop-eng-002","jenis":"SOP","dept":"ENG","judul":"Perencanaan Tambang Jangka Pendek","seksi":"MPE","efektif":"2024-02-24","rev":"02","link":"https://docs.google.com/document/d/1yFdO6Fg7G97znDqYrVQqWyf3ZBQ_DxjfGWaBgMg_cf4/","hasContent":true,"pages":8,"tglDok":"2024-02-18"},
 {"no":"MIP/SOP/ENG/003","id":"MIP-SOP-ENG-003","berkas":"sop-eng-003","jenis":"SOP","dept":"ENG","judul":"Pengukuran Jarak Angkut","seksi":"SVY","efektif":"2024-03-27","rev":"01","link":"https://bitrix.mandiricoal.co.id/~Zn17v","hasContent":true,"pages":8,"tglDok":"2024-03-27"},
@@ -42,4 +38,4 @@ window.MIP_REGISTER.docs=window.MIP_REGISTER.docs.concat([
 {"no":"MIP/STD/ENG/005","id":"MIP-STD-ENG-005","berkas":"std-eng-005","jenis":"STD","dept":"ENG","judul":"Kriteria Pengajuan Perubahan Desain Tambang","seksi":"MPE","efektif":"2026-06-25","rev":"01","link":null,"hasContent":true,"pages":12,"tglDok":"2026-06-19","listRev":"00","listEfektif":"2024-01-05"},
 {"no":"MIP/STD/ENG/006","id":"MIP-STD-ENG-006","berkas":"std-eng-006","jenis":"STD","dept":"ENG","judul":"Berita Acara Finalisasi Penambangan Batubara","seksi":"MPE","efektif":"2024-07-19","rev":"00","link":null,"hasContent":true,"pages":7,"tglDok":"2024-07-15"},
 {"no":"MIP/STD/ENG/007","id":"MIP-STD-ENG-007","berkas":"std-eng-007","jenis":"STD","dept":"ENG","judul":"Sump Operasional Bersama","seksi":"MPE","efektif":"2025-11-08","rev":"00","link":null,"hasContent":true,"pages":7,"tglDok":"2025-11-02"}
-]);
+]};
