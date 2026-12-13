@@ -67,35 +67,35 @@ flowchart LR
 
 | Nomor | Judul | Rev | Berlaku | Kelompok | Isi | PDF | Alamat |
 |---|---|---|---|---|---|---|---|
-| MIP/SOP/PRD/001 | Land Clearing | 03 | 2026-05-23 | Land Clearing dan Soil | ya | ya | `#/dokumen/MIP-SOP-PRD-001` |
-| MIP/SOP/PRD/002 | Penggalian dan Pengangkutan Soil | 02 | 2026-05-14 | Land Clearing dan Soil | ya | ya | `#/dokumen/MIP-SOP-PRD-002` |
-| MIP/SOP/PRD/003 | Penggalian, Pengangkutan dan Pembuangan Material Overburden | 04 | 2026-05-04 | Overburden dan Disposal | ya | ya | `#/dokumen/MIP-SOP-PRD-003` |
-| MIP/SOP/PRD/004 | Coal Getting dan Hauling | 06 | 2026-05-29 | Batubara | ya | ya | `#/dokumen/MIP-SOP-PRD-004` |
-| MIP/SOP/PRD/005 | Dewatering | - | - | Dewatering dan Drainase | ya | - | `#/dokumen/MIP-SOP-PRD-005` |
-| MIP/SOP/PRD/006 | Maintenance Hauling Road | - | - | Jalan dan Hauling | ya | - | `#/dokumen/MIP-SOP-PRD-006` |
-| MIP/SOP/PRD/007 | Pembuatan dan Perawatan Jalan Tambang | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-SOP-PRD-007` |
-| MIP/SOP/PRD/008 | Drainase Tambang | - | - | Dewatering dan Drainase | ya | - | `#/dokumen/MIP-SOP-PRD-008` |
-| MIP/INK/PRD/001 | Pengoperasian Timbangan | - | - | Batubara | - | - | `#/dokumen/MIP-INK-PRD-001` |
+| MIP/SOP/PRD/001 | Land Clearing | 03 | 2026-05-23 | - | ya | ya | `#/dokumen/MIP-SOP-PRD-001` |
+| MIP/SOP/PRD/002 | Penggalian dan Pengangkutan Soil | 02 | 2026-05-14 | - | ya | ya | `#/dokumen/MIP-SOP-PRD-002` |
+| MIP/SOP/PRD/003 | Penggalian, Pengangkutan dan Pembuangan Material Overburden | 04 | 2026-05-04 | - | ya | ya | `#/dokumen/MIP-SOP-PRD-003` |
+| MIP/SOP/PRD/004 | Coal Getting dan Hauling | 06 | 2026-05-29 | - | ya | ya | `#/dokumen/MIP-SOP-PRD-004` |
+| MIP/SOP/PRD/005 | Dewatering | - | - | - | ya | - | `#/dokumen/MIP-SOP-PRD-005` |
+| MIP/SOP/PRD/006 | Maintenance Hauling Road | - | - | - | ya | - | `#/dokumen/MIP-SOP-PRD-006` |
+| MIP/SOP/PRD/007 | Pembuatan dan Perawatan Jalan Tambang | - | - | - | - | - | `#/dokumen/MIP-SOP-PRD-007` |
+| MIP/SOP/PRD/008 | Drainase Tambang | - | - | - | ya | - | `#/dokumen/MIP-SOP-PRD-008` |
+| MIP/INK/PRD/001 | Pengoperasian Timbangan | - | - | - | - | - | `#/dokumen/MIP-INK-PRD-001` |
 | MIP/STD/PRD/001 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-001` |
-| MIP/STD/PRD/002 | Dumping Material PAF dan NAF | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-STD-PRD-002` |
+| MIP/STD/PRD/002 | Dumping Material PAF dan NAF | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-002` |
 | MIP/STD/PRD/003 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-003` |
-| MIP/FRM/PRD/001 | Land Clearing | - | - | Land Clearing dan Soil | - | - | `#/dokumen/MIP-FRM-PRD-001` |
-| MIP/FRM/PRD/002 | Pengelolaan Soil | - | - | Land Clearing dan Soil | - | - | `#/dokumen/MIP-FRM-PRD-002` |
-| MIP/FRM/PRD/003 | Penggalian, Pengangkutan, dan Pembuangan Material OB | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-FRM-PRD-003` |
-| MIP/FRM/PRD/004 | Form Condition Monitoring Pompa | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-004` |
-| MIP/FRM/PRD/005 | Form Condition Monitoring Pengelasan Pipa HDPE | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-005` |
+| MIP/FRM/PRD/001 | Land Clearing | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-001` |
+| MIP/FRM/PRD/002 | Pengelolaan Soil | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-002` |
+| MIP/FRM/PRD/003 | Penggalian, Pengangkutan, dan Pembuangan Material OB | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-003` |
+| MIP/FRM/PRD/004 | Form Condition Monitoring Pompa | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-004` |
+| MIP/FRM/PRD/005 | Form Condition Monitoring Pengelasan Pipa HDPE | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-005` |
 | MIP/FRM/PRD/006 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-006` |
-| MIP/FRM/PRD/007 | Form Inventarisasi Pompa, HDPE dan Aksesorisnya | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-007` |
+| MIP/FRM/PRD/007 | Form Inventarisasi Pompa, HDPE dan Aksesorisnya | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-007` |
 | MIP/FRM/PRD/008 | DOC - Produksi | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-008` |
-| MIP/FRM/PRD/009 | DOC - Hauling | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-FRM-PRD-009` |
-| MIP/FRM/PRD/010 | DOC - Mainroad & Pit Services | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-FRM-PRD-010` |
-| MIP/FRM/PRD/011 | DOC - Dewatering | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-011` |
+| MIP/FRM/PRD/009 | DOC - Hauling | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-009` |
+| MIP/FRM/PRD/010 | DOC - Mainroad & Pit Services | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-010` |
+| MIP/FRM/PRD/011 | DOC - Dewatering | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-011` |
 | MIP/FRM/PRD/012 | DOC - MAP | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-012` |
-| MIP/FRM/PRD/013 | GMP - Disposal | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-FRM-PRD-013` |
-| MIP/FRM/PRD/014 | GMP - Dewatering | - | - | Dewatering dan Drainase | - | - | `#/dokumen/MIP-FRM-PRD-014` |
-| MIP/FRM/PRD/015 | GMP - Front OB | - | - | Overburden dan Disposal | - | - | `#/dokumen/MIP-FRM-PRD-015` |
-| MIP/FRM/PRD/016 | GMP - Front Batubara | - | - | Batubara | - | - | `#/dokumen/MIP-FRM-PRD-016` |
-| MIP/FRM/PRD/017 | GMP - Haul Road | - | - | Jalan dan Hauling | - | - | `#/dokumen/MIP-FRM-PRD-017` |
+| MIP/FRM/PRD/013 | GMP - Disposal | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-013` |
+| MIP/FRM/PRD/014 | GMP - Dewatering | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-014` |
+| MIP/FRM/PRD/015 | GMP - Front OB | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-015` |
+| MIP/FRM/PRD/016 | GMP - Front Batubara | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-016` |
+| MIP/FRM/PRD/017 | GMP - Haul Road | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-017` |
 
 ## Pohon berkas
 
@@ -116,15 +116,15 @@ mip-dokumen-produksi/
 │  └─ tautan.js
 ├─ dokumen/
 │  ├─ pdf/
+│  │  ├─ mip-ink-eng-009.pdf
+│  │  ├─ mip-ink-eng-010.pdf
 │  │  ├─ mip-sop-eng-001.pdf
 │  │  ├─ mip-sop-eng-002.pdf
 │  │  ├─ mip-sop-eng-003.pdf
 │  │  ├─ mip-sop-eng-003.PDF
 │  │  ├─ mip-sop-eng-004.pdf
 │  │  ├─ mip-sop-eng-004.PDF
-│  │  ├─ mip-sop-eng-005.pdf
-│  │  ├─ mip-sop-eng-006.pdf
-│  │  └─ … dan 30 berkas lagi
+│  │  └─ … dan 32 berkas lagi
 │  ├─ png/
 │  │  ├─ sop-prd-001-diagram-alir.png
 │  │  ├─ sop-prd-002-diagram-alir.png
@@ -139,15 +139,15 @@ mip-dokumen-produksi/
 │  └─ struktur-organisasi/
 │     └─ struktur-mip-site-dan-kantor-pusat.pdf
 ├─ dokumen-js/
+│  ├─ ink-eng-009.js
+│  ├─ ink-eng-010.js
 │  ├─ sop-eng-001.js
 │  ├─ sop-eng-002.js
 │  ├─ sop-eng-003.js
 │  ├─ sop-eng-004.js
 │  ├─ sop-eng-005.js
 │  ├─ sop-eng-006.js
-│  ├─ sop-eng-007.js
-│  ├─ sop-eng-008.js
-│  └─ … dan 25 berkas lagi
+│  └─ … dan 27 berkas lagi
 ├─ hublink2026/
 │  ├─ kategori/
 │  │  ├─ dewatering.webp
@@ -192,6 +192,8 @@ mip-dokumen-produksi/
 - `MIP/SOP/PRD/006` punya isi, tetapi PDF `dokumen/pdf/sop-prd-006.pdf` tidak ada.
 - `dokumen-js/sop-prd-008.js` ada, tetapi baris `MIP/SOP/PRD/008` belum memakai `"hasContent":true`.
 - `MIP/SOP/PRD/008` punya isi, tetapi PDF `dokumen/pdf/sop-prd-008.pdf` tidak ada.
+- Berkas isi `dokumen-js/ink-eng-009.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/ink-eng-010.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/sop-eng-001.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/sop-eng-002.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/sop-eng-003.js` tidak punya baris di daftar induk.
@@ -218,6 +220,8 @@ mip-dokumen-produksi/
 - Berkas isi `dokumen-js/std-eng-005.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/std-eng-006.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/std-eng-007.js` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-ink-eng-009.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-ink-eng-010.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-001.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-002.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-003.pdf` tidak punya baris di daftar induk.
