@@ -11,8 +11,9 @@
    zoom        : tautan rapat di kanan atas. Kosongkan [] bila tidak perlu.
    jenis       : jenis dokumen, urutan tampil, dan warnanya.
    kelompok    : pengelompokan dokumen menurut alur kegiatan (filter berwarna di atas daftar dokumen).
-                 Dokumen dimasukkan ke kelompok lewat "peta" di bawah, atau dengan mengisi field
-                 "kelompok" langsung pada baris dokumen di data/daftar-dokumen-prd.js.
+                 Satu blok per departemen: kelompok:{PRD:{...}, ENG:{...}}. Tiap blok berisi judul, petunjuk,
+                 daftar kelompok, dan "peta" (ID dokumen -> kunci kelompok). Dokumen juga bisa dimasukkan
+                 dengan mengisi field "kelompok" langsung pada barisnya di data/daftar-dokumen-<dept>.js.
                  Filter kelompok hanya tampil di tab yang mengaktifkannya (daftar -> kelompok:true).
                  Ikon: isi SVG 24x24 (garis), boleh dibiarkan seperti contoh. */
 window.MIP_SITUS={
@@ -55,25 +56,49 @@ window.MIP_SITUS={
   },
 
   kelompok:{
-    judul:"Alur kegiatan produksi",
-    petunjuk:"Pilih satu kelompok untuk menyaring dokumen",
-    daftar:[
-      {k:"lahan", n:"Land Clearing dan Soil", s:"Pembukaan lahan",     c:"#2E8B3E", i:'<path d="M12 21v-8M12 13c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5zM12 15c0-3.2 2.4-5.5 6.5-5.5 0 3.5-2.6 5.5-6.5 5.5z"/>'},
-      {k:"ob",    n:"Overburden dan Disposal",s:"Gali, angkut, buang",c:"#B45309", i:'<path d="M3 19h18M5 19l5-9 3 4 2-3 4 8"/>'},
-      {k:"coal",  n:"Batubara",               s:"Coal getting, timbangan",c:"#1B2566", i:'<path d="M5 15l3-6h8l3 6zM4 15h16v4H4z"/>'},
-      {k:"jalan", n:"Jalan dan Hauling",      s:"Jalan tambang",       c:"#D98200", i:'<path d="M8 21L10.5 3M16 21L13.5 3M12 5.5v2.5M12 11v3M12 17v3"/>'},
-      {k:"air",   n:"Dewatering dan Drainase",s:"Air tambang",         c:"#2B7BD6", i:'<path d="M12 3C9 7.5 5.5 11 5.5 15a6.5 6.5 0 0013 0C18.5 11 15 7.5 12 3z"/>'}
-    ],
-    peta:{
-      "MIP-SOP-PRD-001":"lahan","MIP-SOP-PRD-002":"lahan","MIP-FRM-PRD-001":"lahan","MIP-FRM-PRD-002":"lahan",
-      "MIP-SOP-PRD-003":"ob","MIP-STD-PRD-002":"ob","MIP-FRM-PRD-003":"ob","MIP-FRM-PRD-013":"ob","MIP-FRM-PRD-015":"ob",
-      "MIP-SOP-PRD-004":"coal","MIP-INK-PRD-001":"coal","MIP-FRM-PRD-016":"coal",
-      "MIP-SOP-PRD-006":"jalan","MIP-SOP-PRD-007":"jalan","MIP-FRM-PRD-009":"jalan","MIP-FRM-PRD-010":"jalan","MIP-FRM-PRD-017":"jalan",
-      "MIP-SOP-PRD-005":"air","MIP-SOP-PRD-008":"air","MIP-FRM-PRD-004":"air","MIP-FRM-PRD-005":"air","MIP-FRM-PRD-007":"air",
-      "MIP-FRM-PRD-011":"air","MIP-FRM-PRD-014":"air"
+    PRD:{
+      judul:"Kelompok dokumen",
+      petunjuk:"Pilih satu kelompok untuk menyaring dokumen",
+      daftar:[
+        {k:"lahan", n:"Land Clearing dan Soil", s:"Pembukaan lahan",     c:"#2E8B3E", i:'<path d="M12 21v-8M12 13c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5zM12 15c0-3.2 2.4-5.5 6.5-5.5 0 3.5-2.6 5.5-6.5 5.5z"/>'},
+        {k:"ob",    n:"Overburden dan Disposal",s:"Gali, angkut, buang",c:"#B45309", i:'<path d="M3 19h18M5 19l5-9 3 4 2-3 4 8"/>'},
+        {k:"coal",  n:"Batubara",               s:"Coal getting, timbangan",c:"#1B2566", i:'<path d="M5 15l3-6h8l3 6zM4 15h16v4H4z"/>'},
+        {k:"jalan", n:"Jalan dan Hauling",      s:"Jalan tambang",       c:"#D98200", i:'<path d="M8 21L10.5 3M16 21L13.5 3M12 5.5v2.5M12 11v3M12 17v3"/>'},
+        {k:"air",   n:"Dewatering dan Drainase",s:"Air tambang",         c:"#2B7BD6", i:'<path d="M12 3C9 7.5 5.5 11 5.5 15a6.5 6.5 0 0013 0C18.5 11 15 7.5 12 3z"/>'}
+      ],
+      peta:{
+        "MIP-SOP-PRD-001":"lahan","MIP-SOP-PRD-002":"lahan","MIP-FRM-PRD-001":"lahan","MIP-FRM-PRD-002":"lahan",
+        "MIP-SOP-PRD-003":"ob","MIP-STD-PRD-002":"ob","MIP-FRM-PRD-003":"ob","MIP-FRM-PRD-013":"ob","MIP-FRM-PRD-015":"ob",
+        "MIP-SOP-PRD-004":"coal","MIP-INK-PRD-001":"coal","MIP-FRM-PRD-016":"coal",
+        "MIP-SOP-PRD-006":"jalan","MIP-SOP-PRD-007":"jalan","MIP-FRM-PRD-009":"jalan","MIP-FRM-PRD-010":"jalan","MIP-FRM-PRD-017":"jalan",
+        "MIP-SOP-PRD-005":"air","MIP-SOP-PRD-008":"air","MIP-FRM-PRD-004":"air","MIP-FRM-PRD-005":"air","MIP-FRM-PRD-007":"air",
+        "MIP-FRM-PRD-011":"air","MIP-FRM-PRD-014":"air"
+      }
+    },
+
+    ENG:{
+      judul:"Kelompok dokumen",
+      petunjuk:"Pilih satu kelompok untuk menyaring dokumen",
+      daftar:[
+        {k:"plan",  n:"Perencanaan",      s:"Rencana dan desain", c:"#3F4FC4", i:'<ellipse cx="12" cy="12" rx="9" ry="6.5"/><ellipse cx="12.8" cy="12.4" rx="5" ry="3.3"/><ellipse cx="13.4" cy="12.6" rx="1.6" ry="1"/>'},
+        {k:"svy",   n:"Pengukuran",       s:"Survei dan volume",  c:"#0F8B8D", i:'<circle cx="12" cy="6.5" r="3"/><path d="M12 9.5V12M12 12l-5 9M12 12l5 9M12 12v9"/>'},
+        {k:"road",  n:"Jalan dan Hauling",s:"Jalan dan angkut",   c:"#D98200", i:'<path d="M8 21L10.5 3M16 21L13.5 3M12 5.5v2.5M12 11v3M12 17v3"/>'},
+        {k:"drain", n:"Penyaliran",       s:"Air dan lumpur",     c:"#2B7BD6", i:'<path d="M12 3C9 7.5 5.5 11 5.5 15a6.5 6.5 0 0013 0C18.5 11 15 7.5 12 3z"/>'},
+        {k:"rec",   n:"Reklamasi",        s:"Pemulihan lahan",    c:"#2E8B3E", i:'<path d="M12 21v-8M12 13c0-4-3-6.5-7-6.5 0 4 3 6.5 7 6.5zM12 15c0-3.2 2.4-5.5 6.5-5.5 0 3.5-2.6 5.5-6.5 5.5z"/>'}
+      ],
+      peta:{
+        "MIP-SOP-ENG-002":"plan","MIP-SOP-ENG-005":"plan","MIP-SOP-ENG-007":"plan","MIP-SOP-ENG-008":"plan",
+        "MIP-INK-ENG-001":"plan","MIP-STD-ENG-001":"plan","MIP-STD-ENG-002":"plan","MIP-STD-ENG-003":"plan",
+        "MIP-STD-ENG-005":"plan","MIP-STD-ENG-006":"plan",
+        "MIP-SOP-ENG-001":"svy","MIP-SOP-ENG-003":"svy","MIP-SOP-ENG-004":"svy","MIP-SOP-ENG-015":"svy","MIP-SOP-ENG-018":"svy",
+        "MIP-INK-ENG-002":"svy","MIP-INK-ENG-008":"svy","MIP-INK-ENG-009":"svy","MIP-INK-ENG-010":"svy","MIP-STD-ENG-004":"svy",
+        "MIP-SOP-ENG-009":"road","MIP-SOP-ENG-010":"road","MIP-SOP-ENG-016":"road","MIP-SOP-ENG-017":"road","MIP-SOP-ENG-019":"road",
+        "MIP-INK-ENG-004":"road",
+        "MIP-SOP-ENG-011":"drain","MIP-SOP-ENG-013":"drain","MIP-SOP-ENG-014":"drain","MIP-INK-ENG-003":"drain","MIP-STD-ENG-007":"drain",
+        "MIP-SOP-ENG-006":"rec","MIP-SOP-ENG-012":"rec"
+      }
     }
   },
-
   beranda:{
     judul:"Dokumen dan informasi Produksi",
     deskripsi:"Pusat dokumen SOP, instruksi kerja, standar, formulir, tautan kerja, dan kontak Departemen Produksi PT Mandiri Intiperkasa."
@@ -81,16 +106,16 @@ window.MIP_SITUS={
   daftar:{
     urutan:["PRD","ENG"],
     PRD:{
-      tab:"Dokumen PRD MIP", alamat:"dokumen-prd", kelompok:true,
+      tab:"Dokumen Produksi", alamat:"dokumen-prd", kelompok:true,
       eyebrow:"Kaidah Pertambangan yang Baik",
-      judul:"SOP, INK, standar, dan formulir Produksi",
-      deskripsi:"Daftar induk dokumen Departemen Produksi. Dokumen yang isinya sudah dimuat bisa dibaca langsung di sini, dicari per kata, dan diunduh sebagai PDF."
+      judul:"Dokumen Produksi",
+      deskripsi:"Daftar induk SOP, INK, standar, dan formulir Departemen Produksi. Dokumen yang isinya sudah dimuat bisa dibaca langsung di sini, dicari per kata, dan diunduh sebagai PDF."
     },
     ENG:{
-      tab:"Dokumen ENG MIP", alamat:"dokumen-eng", kelompok:false,
+      tab:"Dokumen Engineering", alamat:"dokumen-eng", kelompok:true,
       eyebrow:"Kaidah Pertambangan yang Baik",
-      judul:"SOP, INK, dan standar Engineering",
-      deskripsi:"Daftar induk dokumen Departemen Engineering. Dokumen yang isinya sudah dimuat bisa dibaca langsung di sini, dicari per kata, dan diunduh sebagai PDF."
+      judul:"Dokumen Engineering",
+      deskripsi:"Daftar induk SOP, INK, dan standar Departemen Engineering. Dokumen yang isinya sudah dimuat bisa dibaca langsung di sini, dicari per kata, dan diunduh sebagai PDF."
     }
   }
 };
