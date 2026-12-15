@@ -126,16 +126,15 @@ mip-dokumen-produksi/
 │  │  ├─ mip-sop-eng-001.pdf
 │  │  └─ … dan 40 berkas lagi
 │  ├─ png/
+│  │  ├─ ink-eng-002-diagram-alir.png
+│  │  ├─ ink-eng-003-mesin-penyambung-pipa.png
 │  │  ├─ sop-prd-001-diagram-alir.png
 │  │  ├─ sop-prd-002-diagram-alir.png
 │  │  ├─ sop-prd-003-diagram-alir.png
 │  │  ├─ sop-prd-004-diagram-alir-1.png
 │  │  ├─ sop-prd-004-diagram-alir-2.png
 │  │  ├─ sop-prd-005-diagram-alir.png
-│  │  ├─ sop-prd-006-diagram-alir.png
-│  │  ├─ sop-prd-008-diagram-alir.png
-│  │  ├─ sop-prd-008-gambar-1-profil-saluran-persegi.png
-│  │  └─ sop-prd-008-gambar-2-profil-saluran-trapezium.png
+│  │  └─ … dan 9 berkas lagi
 │  └─ struktur-organisasi/
 │     └─ struktur-mip-site-dan-kantor-pusat.pdf
 ├─ dokumen-js/
@@ -256,3 +255,5 @@ mip-dokumen-produksi/
 - PDF `dokumen/pdf/mip-std-eng-005.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-std-eng-006.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-std-eng-007.pdf` tidak punya baris di daftar induk.
+- Gambar `dokumen/png/ink-eng-002-diagram-alir.png` tidak punya baris di daftar induk.
+- Gambar `dokumen/png/ink-eng-003-mesin-penyambung-pipa.png` tidak punya baris di daftar induk.
