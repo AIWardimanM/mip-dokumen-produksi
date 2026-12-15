@@ -19,6 +19,7 @@ Satu menu = satu alamat = satu berkas data. Nama berkas di `data/` sama dengan n
 | Beranda | `#/beranda` | `data/beranda.js` (pengumuman, poster, galeri) dan `data/beranda-link-doc.js` (Hub Link DOC) |
 | Dokumen PRD MIP | `#/dokumen-prd` | `data/daftar-dokumen-prd.js` |
 | Dokumen ENG MIP | `#/dokumen-eng` | `data/daftar-dokumen-eng.js` |
+| Dokumen MIP Lainnya | `#/dokumen-lain` | `data/daftar-dokumen-lain.js` |
 | ↳ Isi satu dokumen | `#/dokumen/<ID>` | `dokumen-js/<berkas>.js`, `dokumen/pdf/mip-<berkas>.pdf`, `dokumen/png/<berkas>-<slug>.png` |
 | Agenda Tim *(nonaktif)* | `#/agenda` | `data/agenda-tim.js` → Google Sheets |
 | Roster Cuti *(nonaktif)* | `#/cuti` | `data/roster-cuti.js` → Google Sheets |

@@ -14,7 +14,7 @@ if(window.MIP_REGISTER&&!Object.keys(DAFTAR).length)DAFTAR[KODE||"DOK"]=window.M
 var DCFG=SITUS.daftar||{},DKODE=(DCFG.urutan||Object.keys(DAFTAR)).filter(function(k){return DAFTAR[k]});
 Object.keys(DAFTAR).forEach(function(k){if(DKODE.indexOf(k)<0)DKODE.push(k)});
 var DOCS=[];
-DKODE.forEach(function(k){(DAFTAR[k].docs||[]).forEach(function(d){if(!d.dept)d.dept=k;DOCS.push(d)})});
+DKODE.forEach(function(k){(DAFTAR[k].docs||[]).forEach(function(d){if(!d.dept)d.dept=k;d.tab=k;DOCS.push(d)})});
 function dcfg(k){var c=DCFG[k]||{};return {kode:k,tab:c.tab||("Dokumen "+k),alamat:c.alamat||("dokumen-"+String(k).toLowerCase()),
   eyebrow:c.eyebrow,judul:c.judul,deskripsi:c.deskripsi,kelompok:c.kelompok===undefined?DKODE.length===1:!!c.kelompok}}
 /* PENAMAAN BERKAS DOKUMEN
@@ -104,16 +104,16 @@ function hl(txt,toks){if(!toks.length)return esc(txt);var re=new RegExp("("+toks
 
 /* index */
 function buildIndex(){DOCS.forEach(function(d){
-  d.c=CON[d.id]||null;var K=kl(d.dept);d.tahap=d.kelompok||d.tahap||K.peta[d.id]||K.peta[d.berkas]||"";
+  d.c=CON[d.id]||null;var K=kl(d.tab);d.tahap=d.kelompok||d.tahap||K.peta[d.id]||K.peta[d.berkas]||"";
   d.body=d.c?strs(d.c.blocks).join(" ").replace(/\*/g,"").replace(/\s+/g," "):"";
-  d.head=(d.no+" "+d.judul+" "+d.berkas+" "+d.deptNama+" "+(d.seksi||"")+" "+(kl(d.dept).nama[d.tahap]||"")+" "+d.jenis+" "+JN[d.jenis].full).toLowerCase();
+  d.head=(d.no+" "+d.judul+" "+d.berkas+" "+d.deptNama+" "+(d.seksi||"")+" "+(kl(d.tab).nama[d.tahap]||"")+" "+d.jenis+" "+JN[d.jenis].full).toLowerCase();
   d.hay=(d.head+" "+d.body).toLowerCase();
 });}
 var SEKSI=[],CUR="",LIST=DOCS,TAHAPV=[],KLP=kl(DKODE[0]);
 /* pakai(k): pilih daftar departemen k untuk halaman daftar dokumen (saring, seksi, dan kelompok khusus dept itu) */
 function pakai(k){
   if(CUR!==k){S.q="";S.jenis="all";S.seksi="all";S.tahap="all";S.only=false}
-  CUR=k;LIST=DOCS.filter(function(d){return d.dept===k});
+  CUR=k;LIST=DOCS.filter(function(d){return d.tab===k});
   KLP=kl(k);TAHAPV=dcfg(k).kelompok?KLP.daftar:[];
   SEKSI=[];LIST.forEach(function(d){if(d.seksi&&SEKSI.indexOf(d.seksi)<0)SEKSI.push(d.seksi)});SEKSI.sort();
 }
@@ -223,7 +223,7 @@ function update(){
   var tc={},tj={};TAHAPV.forEach(function(x){tc[x.k]=0;tj[x.k]={}});LIST.forEach(function(d){if(d.tahap&&match(d,t,false,true)){tc[d.tahap]++;tj[d.tahap][d.jenis]=(tj[d.tahap][d.jenis]||0)+1}});
   function ringkas(k){var o=tj[k];return Object.keys(o).sort().map(function(j){return j+" "+o[j]}).join(" \u00b7 ")}
   h="";TAHAPV.forEach(function(x,n){h+='<li><button class="cy-b" type="button" data-t="'+x.k+'" style="--t:'+x.c+'" aria-pressed="'+(S.tahap===x.k)+'">'+
-    '<span class="cy-n">0'+(n+1)+'</span><span class="cy-c">'+tc[x.k]+' dok.</span>'+
+    '<span class="cy-n">'+String(n+1).padStart(2,"0")+'</span><span class="cy-c">'+tc[x.k]+' dok.</span>'+
     '<span class="cy-i"><svg viewBox="0 0 24 24" aria-hidden="true">'+x.i+'</svg></span><span class="cy-l">'+x.n+'<small>'+x.s+'</small></span><span class="cy-m">'+esc(ringkas(x.k)||"\u2014")+'</span></button></li>'});
   document.getElementById("cy").innerHTML=h;
 
@@ -243,7 +243,7 @@ function update(){
     '<td class="ti"><a href="#/dokumen/'+d.id+'">'+hl(d.judul,t)+"</a>"+
     (d.c?'<span class="badge">Isi tersedia</span>':d.pending?'<span class="badge mute">Belum bernomor</span>':"")+
     snippet(d,t)+"</td>"+
-    '<td class="se'+(SEKSI.length?"":" kl")+'">'+esc(SEKSI.length?d.seksi:(kl(d.dept).nama[d.tahap]||"—"))+'</td><td class="ef">'+fmt(d.efektif,true)+'</td><td class="rv">'+esc(d.rev||"—")+"</td></tr>";
+    '<td class="se'+(SEKSI.length?"":" kl")+'">'+esc(SEKSI.length?d.seksi:(kl(d.tab).nama[d.tahap]||"—"))+'</td><td class="ef">'+fmt(d.efektif,true)+'</td><td class="rv">'+esc(d.rev||"—")+"</td></tr>";
   });
   res.innerHTML=h+"</tbody></table>";
 }
@@ -307,14 +307,14 @@ function viewDetail(id){
   if(!d){main.innerHTML='<div class="wrap" style="padding:48px 24px"><div class="empty"><b>Dokumen tidak ditemukan</b><a class="btn" href="#/dokumen">Kembali ke daftar</a></div></div>';return}
   var c=d.c,jn=JN[d.jenis];
   document.title=d.no+" "+d.judul+" · "+SITE;
-  var meta='<div><dt>Departemen</dt><dd>'+esc(d.deptNama)+'</dd></div><div><dt>Revisi</dt><dd>'+esc(d.rev||"—")+'</dd></div><div><dt>Berlaku</dt><dd>'+fmt(d.efektif)+'</dd></div>'+(d.tglDok&&d.tglDok!==d.efektif?'<div><dt>Tanggal dokumen</dt><dd>'+fmt(d.tglDok)+"</dd></div>":"")+(d.seksi?'<div><dt>Seksi</dt><dd>'+esc(d.dept)+' – '+esc(d.seksi)+"</dd></div>":"")+(kl(d.dept).nama[d.tahap]?'<div><dt>Kelompok</dt><dd>'+esc(kl(d.dept).nama[d.tahap])+"</dd></div>":"")+(d.pages?'<div><dt>Halaman</dt><dd>'+d.pages+"</dd></div>":"");
+  var meta='<div><dt>Departemen</dt><dd>'+esc(d.deptNama)+'</dd></div><div><dt>Revisi</dt><dd>'+esc(d.rev||"—")+'</dd></div><div><dt>Berlaku</dt><dd>'+fmt(d.efektif)+'</dd></div>'+(d.tglDok&&d.tglDok!==d.efektif?'<div><dt>Tanggal dokumen</dt><dd>'+fmt(d.tglDok)+"</dd></div>":"")+(d.seksi?'<div><dt>Seksi</dt><dd>'+esc(d.dept)+' – '+esc(d.seksi)+"</dd></div>":"")+(kl(d.tab).nama[d.tahap]?'<div><dt>Kelompok</dt><dd>'+esc(kl(d.tab).nama[d.tahap])+"</dd></div>":"")+(d.pages?'<div><dt>Halaman</dt><dd>'+d.pages+"</dd></div>":"");
   var parent="";
   if(c&&c.parent){var p=DOCS.filter(function(x){return x.id===c.parent})[0];if(p)parent='<p class="parent">Bagian dari <a href="#/dokumen/'+p.id+'">'+esc(p.no)+" "+esc(p.judul)+"</a></p>"}
   var acts='';
   if(c)acts+='<a class="btn primary" id="pdf" href="#" role="button">'+ICON_DL+"Unduh PDF</a>";
   else acts+='<a class="btn primary" id="pdf0" href="#" hidden>'+ICON_DL+"Unduh PDF asli</a>";
   if(d.link)acts+='<a class="btn" href="'+esc(d.link)+'" target="_blank" rel="noopener">'+ICON_EXT+"Buka sumber</a>";
-  var h='<div class="dhead" style="--c:'+jn.c+';--c2:'+jn.c2+';--tint:'+jn.t+'">'+docTopo(d.id)+'<div class="wrap"><a class="back" href="#/'+dcfg(d.dept).alamat+'">← Semua dokumen</a>'+
+  var h='<div class="dhead" style="--c:'+jn.c+';--c2:'+jn.c2+';--tint:'+jn.t+'">'+docTopo(d.id)+'<div class="wrap"><a class="back" href="#/'+dcfg(d.tab).alamat+'">← Semua dokumen</a>'+
     '<div class="dno"><span class="tag">'+esc(d.jenis)+"</span>"+esc(d.no)+"</div><h1>"+esc(d.judul)+"</h1>"+parent+
     '<dl class="meta">'+meta+"</dl>"+(acts?'<div class="actions">'+acts+"</div>":"")+'<p class="hint" id="hint"></p>'+
     '<div class="print-note">Salinan cetak dari website. Dokumen yang dicetak atau disimpan di luar bitrix.mandiricoal.co.id berstatus Dokumen Tidak Terkendali.</div></div></div>';
@@ -331,7 +331,7 @@ function viewDetail(id){
   h+='<div class="wrap body"><nav class="toc" aria-label="Daftar isi"><h2>Daftar isi</h2><ol>'+
     toc.map(function(x){return '<li class="'+(x.sb?"sb":"")+'"><a href="#/dokumen/'+d.id+'" data-t="'+x.id+'">'+esc(x.l)+"</a></li>"}).join("")+
     '</ol></nav><article><div class="doc-top">'+
-    (d.listRev&&d.listRev!==d.rev?'<p class="listnote">Daftar induk (diperbarui '+fmt((DAFTAR[d.dept]||{}).updated)+") masih mencatat Rev "+esc(d.listRev)+", berlaku "+fmt(d.listEfektif)+". Halaman ini mengikuti dokumen PDF terbaru.</p>":"")+
+    (d.listRev&&d.listRev!==d.rev?'<p class="listnote">Daftar induk (diperbarui '+fmt((DAFTAR[d.tab]||{}).updated)+") masih mencatat Rev "+esc(d.listRev)+", berlaku "+fmt(d.listEfektif)+". Halaman ini mengikuti dokumen PDF terbaru.</p>":"")+
     front(c)+'</div><div class="doc">'+c.blocks.map(block).join("")+"</div></article></div>";
   main.innerHTML=h;
   setupToc();setupPdf(d);
@@ -654,7 +654,7 @@ function hubSetup(){
   apply();
 }
 function qaDokumen(){
-  return DKODE.map(function(k,i){var c=dcfg(k),L=DOCS.filter(function(d){return d.dept===k}),
+  return DKODE.map(function(k,i){var c=dcfg(k),L=DOCS.filter(function(d){return d.tab===k}),
     js=ORDER.filter(function(j){return L.some(function(d){return d.jenis===j})}).join(", ");
     return ["#/"+c.alamat,c.tab,js,"<b>"+L.length+"</b> dokumen",["#3F4FC4","#0E7C66","#D98200"][i%3]]})
 }
@@ -1046,7 +1046,7 @@ function route(){
   if(dm){DKODE.forEach(function(k){if(dcfg(k).alamat===dm[1])dk=k});if(!dk||!on(dm[1])){history.replaceState(null,"","#/beranda");hs="#/beranda";dk=""}}
   var m=hs.match(/^#\/dokumen\/([\w-]+)/);
   var pk=(hs.match(/^#\/(struktur|email)\/?$/)||[])[1],tab;if(pk==="email")pk="kontak";
-  if(m){viewDetail(m[1]);tab="dok-"+String((DOCS.filter(function(x){return x.id===m[1]})[0]||{dept:DKODE[0]||""}).dept).toLowerCase()}
+  if(m){viewDetail(m[1]);tab="dok-"+String((DOCS.filter(function(x){return x.id===m[1]})[0]||{tab:DKODE[0]||""}).tab).toLowerCase()}
   else if(dk){viewList(dk);tab="dok-"+dk.toLowerCase()}
   else if(/^#\/tautan\/?$/.test(hs)){viewLinks();tab="tautan"}
   else if(pk){viewPage(pk);tab=pk}

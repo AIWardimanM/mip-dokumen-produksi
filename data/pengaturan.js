@@ -26,13 +26,27 @@ window.MIP_SITUS={
      Kode ini juga menjadi bagian nama berkas: sop-eng-001.js, sop-prd-001.js. */
   departemen:{
     ENG:"Engineering MIP",
-    PRD:"Produksi MIP"
+    PRD:"Produksi MIP",
+    CDV:"Community Development",
+    CPP:"Coal Processing Plant",
+    DCO:"Document Control",
+    ENV:"Environment",
+    GAW:"General Affair & Warehouse",
+    GEO:"Geologi & Geoteknik",
+    HRD:"Human Resources",
+    ITE:"Information Technology",
+    KLN:"Klinik",
+    MRE:"Management Representative",
+    OHS:"K3 (OHS)",
+    QCO:"Quality Control",
+    WSP:"Washing Plant"
   },
 
     menu:{
     beranda:true,
     "dokumen-prd":true,
     "dokumen-eng":true,
+    "dokumen-lain":true,
     agenda:false,     /* aktifkan setelah data/agenda-tim.js diarahkan ke spreadsheet tim Produksi */
     cuti:false,       /* aktifkan setelah data/roster-cuti.js diarahkan ke roster tim Produksi */
     tautan:true,
@@ -47,7 +61,8 @@ window.MIP_SITUS={
   ],
 
   jenis:{
-    urutan:["SOP","INK","STD","FRM"],
+    urutan:["MAN","SOP","INK","STD","FRM"],
+    MAN:{nama:"Manual", warna:"#9B1C31", aksen:"#E30613", latar:"#FBEDEF"},
     SOP:{nama:"Standar Operasional Prosedur", warna:"#27348B", aksen:"#E8A317", latar:"#EEF0FA"},
     INK:{nama:"Instruksi Kerja",              warna:"#5F6778", aksen:"#C8702A", latar:"#F1F2F5"},
     STD:{nama:"Standar Parameter",            warna:"#0E7C66", aksen:"#4FB98A", latar:"#E8F5F0"},
@@ -56,6 +71,26 @@ window.MIP_SITUS={
   },
 
   kelompok:{
+    LAIN:{
+      judul:"Departemen",
+      petunjuk:"Pilih satu departemen untuk menyaring dokumen",
+      daftar:[
+        {k:"cdv", n:"CDV", s:"Community Development", c:"#2E8B3E", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"cpp", n:"CPP", s:"Coal Processing Plant", c:"#B45309", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"dco", n:"DCO", s:"Document Control", c:"#3F4FC4", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"env", n:"ENV", s:"Environment", c:"#0F8B8D", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"gaw", n:"GAW", s:"General Affair & Warehouse", c:"#D98200", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"geo", n:"GEO", s:"Geologi & Geoteknik", c:"#2B7BD6", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"hrd", n:"HRD", s:"Human Resources", c:"#7A3E9D", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"ite", n:"ITE", s:"Information Technology", c:"#2E8B3E", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"kln", n:"KLN", s:"Klinik", c:"#B45309", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"mre", n:"MRE", s:"Management Representative", c:"#3F4FC4", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"ohs", n:"OHS", s:"K3 (OHS)", c:"#0F8B8D", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"qco", n:"QCO", s:"Quality Control", c:"#D98200", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'},
+        {k:"wsp", n:"WSP", s:"Washing Plant", c:"#2B7BD6", i:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>'}
+      ],
+      peta:{}
+    },
     PRD:{
       judul:"Kelompok dokumen",
       petunjuk:"Pilih satu kelompok untuk menyaring dokumen",
@@ -104,7 +139,13 @@ window.MIP_SITUS={
     deskripsi:"Pusat dokumen SOP, instruksi kerja, standar, formulir, tautan kerja, dan kontak Departemen Produksi PT Mandiri Intiperkasa."
   },
   daftar:{
-    urutan:["PRD","ENG"],
+    urutan:["PRD","ENG","LAIN"],
+    LAIN:{
+      tab:"Dokumen MIP Lainnya", alamat:"dokumen-lain", kelompok:true,
+      eyebrow:"Daftar Induk Dokumen",
+      judul:"Dokumen MIP Lainnya",
+      deskripsi:"Daftar induk dokumen departemen lain di PT Mandiri Intiperkasa, di luar Produksi dan Engineering."
+    },
     PRD:{
       tab:"Dokumen Produksi", alamat:"dokumen-prd", kelompok:true,
       eyebrow:"Kaidah Pertambangan yang Baik",
