@@ -60,10 +60,10 @@ flowchart LR
 | Jenis | Jumlah | Isi lengkap | PDF |
 |---|---|---|---|
 | Standar Operasional Prosedur (SOP) | 8 | 7 | 4 |
-| Instruksi Kerja (INK) | 1 | 0 | 1 |
-| Standar Parameter (STD) | 3 | 0 | 3 |
+| Instruksi Kerja (INK) | 1 | 1 | 1 |
+| Standar Parameter (STD) | 3 | 3 | 3 |
 | Formulir (FRM) | 17 | 0 | 0 |
-| **Total** | **29** | **7** | **8** |
+| **Total** | **29** | **11** | **8** |
 
 | Nomor | Judul | Rev | Berlaku | Kelompok | Isi | PDF | Alamat |
 |---|---|---|---|---|---|---|---|
@@ -75,10 +75,10 @@ flowchart LR
 | MIP/SOP/PRD/006 | Maintenance Hauling Road | - | - | - | ya | - | `#/dokumen/MIP-SOP-PRD-006` |
 | MIP/SOP/PRD/007 | Pembuatan dan Perawatan Jalan Tambang | - | - | - | - | - | `#/dokumen/MIP-SOP-PRD-007` |
 | MIP/SOP/PRD/008 | Drainase Tambang | - | - | - | ya | - | `#/dokumen/MIP-SOP-PRD-008` |
-| MIP/INK/PRD/001 | Pengoperasian Timbangan | - | - | - | - | ya | `#/dokumen/MIP-INK-PRD-001` |
-| MIP/STD/PRD/001 | (judul belum diisi) | - | - | - | - | ya | `#/dokumen/MIP-STD-PRD-001` |
-| MIP/STD/PRD/002 | Dumping Material PAF dan NAF | - | - | - | - | ya | `#/dokumen/MIP-STD-PRD-002` |
-| MIP/STD/PRD/003 | (judul belum diisi) | - | - | - | - | ya | `#/dokumen/MIP-STD-PRD-003` |
+| MIP/INK/PRD/001 | Pengoperasian Timbangan | - | - | - | ya | ya | `#/dokumen/MIP-INK-PRD-001` |
+| MIP/STD/PRD/001 | (judul belum diisi) | - | - | - | ya | ya | `#/dokumen/MIP-STD-PRD-001` |
+| MIP/STD/PRD/002 | Dumping Material PAF dan NAF | - | - | - | ya | ya | `#/dokumen/MIP-STD-PRD-002` |
+| MIP/STD/PRD/003 | (judul belum diisi) | - | - | - | ya | ya | `#/dokumen/MIP-STD-PRD-003` |
 | MIP/FRM/PRD/001 | Land Clearing | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-001` |
 | MIP/FRM/PRD/002 | Pengelolaan Soil | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-002` |
 | MIP/FRM/PRD/003 | Penggalian, Pengangkutan, dan Pembuangan Material OB | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-003` |
@@ -138,15 +138,15 @@ mip-dokumen-produksi/
 │  └─ struktur-organisasi/
 │     └─ struktur-mip-site-dan-kantor-pusat.pdf
 ├─ dokumen-js/
+│  ├─ ink-eng-002.js
+│  ├─ ink-eng-003.js
+│  ├─ ink-eng-004.js
+│  ├─ ink-eng-008.js
 │  ├─ ink-eng-009.js
 │  ├─ ink-eng-010.js
+│  ├─ ink-prd-001.js
 │  ├─ sop-eng-001.js
-│  ├─ sop-eng-002.js
-│  ├─ sop-eng-003.js
-│  ├─ sop-eng-004.js
-│  ├─ sop-eng-005.js
-│  ├─ sop-eng-006.js
-│  └─ … dan 27 berkas lagi
+│  └─ … dan 35 berkas lagi
 ├─ hublink2026/
 │  ├─ kategori/
 │  │  ├─ dewatering.webp
@@ -191,6 +191,14 @@ mip-dokumen-produksi/
 - `MIP/SOP/PRD/006` punya isi, tetapi PDF `dokumen/pdf/sop-prd-006.pdf` tidak ada.
 - `dokumen-js/sop-prd-008.js` ada, tetapi baris `MIP/SOP/PRD/008` belum memakai `"hasContent":true`.
 - `MIP/SOP/PRD/008` punya isi, tetapi PDF `dokumen/pdf/sop-prd-008.pdf` tidak ada.
+- `dokumen-js/ink-prd-001.js` ada, tetapi baris `MIP/INK/PRD/001` belum memakai `"hasContent":true`.
+- `dokumen-js/std-prd-001.js` ada, tetapi baris `MIP/STD/PRD/001` belum memakai `"hasContent":true`.
+- `dokumen-js/std-prd-002.js` ada, tetapi baris `MIP/STD/PRD/002` belum memakai `"hasContent":true`.
+- `dokumen-js/std-prd-003.js` ada, tetapi baris `MIP/STD/PRD/003` belum memakai `"hasContent":true`.
+- Berkas isi `dokumen-js/ink-eng-002.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/ink-eng-003.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/ink-eng-004.js` tidak punya baris di daftar induk.
+- Berkas isi `dokumen-js/ink-eng-008.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/ink-eng-009.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/ink-eng-010.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/sop-eng-001.js` tidak punya baris di daftar induk.
