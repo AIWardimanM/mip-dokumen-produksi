@@ -60,10 +60,10 @@ flowchart LR
 | Jenis | Jumlah | Isi lengkap | PDF |
 |---|---|---|---|
 | Standar Operasional Prosedur (SOP) | 8 | 7 | 4 |
-| Instruksi Kerja (INK) | 1 | 0 | 0 |
-| Standar Parameter (STD) | 3 | 0 | 0 |
+| Instruksi Kerja (INK) | 1 | 0 | 1 |
+| Standar Parameter (STD) | 3 | 0 | 3 |
 | Formulir (FRM) | 17 | 0 | 0 |
-| **Total** | **29** | **7** | **4** |
+| **Total** | **29** | **7** | **8** |
 
 | Nomor | Judul | Rev | Berlaku | Kelompok | Isi | PDF | Alamat |
 |---|---|---|---|---|---|---|---|
@@ -75,10 +75,10 @@ flowchart LR
 | MIP/SOP/PRD/006 | Maintenance Hauling Road | - | - | - | ya | - | `#/dokumen/MIP-SOP-PRD-006` |
 | MIP/SOP/PRD/007 | Pembuatan dan Perawatan Jalan Tambang | - | - | - | - | - | `#/dokumen/MIP-SOP-PRD-007` |
 | MIP/SOP/PRD/008 | Drainase Tambang | - | - | - | ya | - | `#/dokumen/MIP-SOP-PRD-008` |
-| MIP/INK/PRD/001 | Pengoperasian Timbangan | - | - | - | - | - | `#/dokumen/MIP-INK-PRD-001` |
-| MIP/STD/PRD/001 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-001` |
-| MIP/STD/PRD/002 | Dumping Material PAF dan NAF | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-002` |
-| MIP/STD/PRD/003 | (judul belum diisi) | - | - | - | - | - | `#/dokumen/MIP-STD-PRD-003` |
+| MIP/INK/PRD/001 | Pengoperasian Timbangan | - | - | - | - | ya | `#/dokumen/MIP-INK-PRD-001` |
+| MIP/STD/PRD/001 | (judul belum diisi) | - | - | - | - | ya | `#/dokumen/MIP-STD-PRD-001` |
+| MIP/STD/PRD/002 | Dumping Material PAF dan NAF | - | - | - | - | ya | `#/dokumen/MIP-STD-PRD-002` |
+| MIP/STD/PRD/003 | (judul belum diisi) | - | - | - | - | ya | `#/dokumen/MIP-STD-PRD-003` |
 | MIP/FRM/PRD/001 | Land Clearing | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-001` |
 | MIP/FRM/PRD/002 | Pengelolaan Soil | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-002` |
 | MIP/FRM/PRD/003 | Penggalian, Pengangkutan, dan Pembuangan Material OB | - | - | - | - | - | `#/dokumen/MIP-FRM-PRD-003` |
@@ -116,15 +116,15 @@ mip-dokumen-produksi/
 │  └─ tautan.js
 ├─ dokumen/
 │  ├─ pdf/
+│  │  ├─ ink-prd-001.pdf
+│  │  ├─ mip-ink-eng-002.pdf
+│  │  ├─ mip-ink-eng-003.pdf
+│  │  ├─ mip-ink-eng-004.pdf
+│  │  ├─ mip-ink-eng-008.pdf
 │  │  ├─ mip-ink-eng-009.pdf
 │  │  ├─ mip-ink-eng-010.pdf
 │  │  ├─ mip-sop-eng-001.pdf
-│  │  ├─ mip-sop-eng-002.pdf
-│  │  ├─ mip-sop-eng-003.pdf
-│  │  ├─ mip-sop-eng-003.PDF
-│  │  ├─ mip-sop-eng-004.pdf
-│  │  ├─ mip-sop-eng-004.PDF
-│  │  └─ … dan 32 berkas lagi
+│  │  └─ … dan 40 berkas lagi
 │  ├─ png/
 │  │  ├─ sop-prd-001-diagram-alir.png
 │  │  ├─ sop-prd-002-diagram-alir.png
@@ -220,6 +220,10 @@ mip-dokumen-produksi/
 - Berkas isi `dokumen-js/std-eng-005.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/std-eng-006.js` tidak punya baris di daftar induk.
 - Berkas isi `dokumen-js/std-eng-007.js` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-ink-eng-002.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-ink-eng-003.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-ink-eng-004.pdf` tidak punya baris di daftar induk.
+- PDF `dokumen/pdf/mip-ink-eng-008.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-ink-eng-009.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-ink-eng-010.pdf` tidak punya baris di daftar induk.
 - PDF `dokumen/pdf/mip-sop-eng-001.pdf` tidak punya baris di daftar induk.
