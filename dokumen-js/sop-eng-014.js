@@ -109,7 +109,7 @@
 ["p","6.9.1","Penimbunan lumpur dengan metode mudcell harus berdasarkan desain yang telah dibuat dan telah dilakukan kajian geoteknik."],
 ["p","6.9.2","Aktivitas penimbunan lumpur tanpa mudcell mengacu pada **MIP.SOP.PROD.003 Rev. 01 - Penggalian, Pengangkutan, dan Pembuangan Material OB**."],
 ["h","7","Diagram Alir"],
-["img","assets/fig/sop-014-fig1.png","Diagram alir Pengelolaan Lumpur Tambang",""],
+["img","dokumen/png/sop-eng-014-gambar-1.png","Diagram alir Pengelolaan Lumpur Tambang",""],
 ["h","8","Dokumen Terkait"],
 ["p","8.1","MIP/INK/ENG/005 Kajian Kestabilan Lereng"],
 ["p","8.2","MIP/SOP/ENG/004 Pengukuran Kemajuan Tambang dan Perhitungan Volume"],

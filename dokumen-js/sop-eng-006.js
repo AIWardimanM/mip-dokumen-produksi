@@ -71,7 +71,7 @@
 ["p","c.","Biaya Administrasi & Keuntungan kontraktor 3-14% dari biaya langsung"],
 ["p","d.","Biaya Supervisi 2-7% dari biaya langsung"],
 ["h","7","Diagram Alir Perhitungan Biaya Reklamasi"],
-["img","assets/fig/sop-006-fig1.png","Diagram alir Perencanaan Reklamasi dan Biaya Reklamasi",""],
+["img","dokumen/png/sop-eng-006-gambar-1.png","Diagram alir Perencanaan Reklamasi dan Biaya Reklamasi",""],
 ["h","8","Dokumen Terkait"],
 ["p","8.1","MIP/SOP/ENV/006 - Reklamasi"],
 ["p","8.2","MIP/STD/ENG/001 - STD Parameter Desain Tambang"]]};

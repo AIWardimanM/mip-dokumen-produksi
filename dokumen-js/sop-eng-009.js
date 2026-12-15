@@ -92,8 +92,8 @@
 ["p","6.2.3","Segera kembalikan ke tengah badan jalan kembali material bekas striping/scrapan yang ada dipinggir jalan sesaat setelah material mengering dan kondisi cuaca memungkinkan"],
 ["p","6.2.4","Jika memungkinkan hindari menggunakan dozer besar untuk penyecrapan jalan, karena traksi track dan ketebalan pemotongan dari dozer tersebut akan berakibat buruk terhadap kondisi jalan"],
 ["h3","6.3","Index Penilaian Hauling Road"],
-["img","assets/fig/sop-009-fig1.png","Gambar pada halaman 7 dokumen asli",""],
+["img","dokumen/png/sop-eng-009-gambar-1.png","Gambar pada halaman 7 dokumen asli",""],
 ["h","7","Dokumen Terkait"],
 ["p","7.1","MIP/SOP/ENG/010 Pembuatan dan Perawatan Jalan Tambang"],
 ["h","L","Lampiran 1: Diagram Alir"],
-["img","assets/fig/sop-009-fig2.png","Diagram alir Perawatan Jalan Hauling",""]]};
+["img","dokumen/png/sop-eng-009-gambar-2.png","Diagram alir Perawatan Jalan Hauling",""]]};

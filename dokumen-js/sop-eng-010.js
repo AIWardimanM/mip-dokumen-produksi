@@ -57,7 +57,7 @@
 ["p","6.1.10","Daya dukung jalan pertambangan lebih kuat dari kapasitas terbesar beban kendaraan dan muatan yang melintas pada beban statis dalam kurun waktu tertentu berdasarkan kajian teknis"],
 ["p","6.1.11","Setiap tikungan dan persimpangan jalan tambang/produksi dipasang pemisah jalur (separator) dengan tinggi paling kurang setengah diameter roda kendaraan terbesar dan lebar bagian atas paling kurang sama dengan lebar roda kendaraan terbesar"],
 ["p","6.1.12","Sudut belokan pada pertigaan jalan tidak boleh kurang dari 70⁰ (tujuh puluh derajat)"],
-["img","assets/fig/sop-010-fig1.png","Gambar pada halaman 5 dokumen asli",""],
+["img","dokumen/png/sop-eng-010-gambar-1.png","Gambar pada halaman 5 dokumen asli",""],
 ["h3","6.2","Perawatan Jalan"],
 ["p","6.2.1","Pengawas dan Section Head road maintenance harus melakukan monitoring harian terhadap kondisi jalan yang ada di PIT"],
 ["p","6.2.2","Pengawas dan Section Head road maintenance harus memastikan kondisi jalan baik dan aman untuk dilewati alat angkut"],
@@ -73,4 +73,4 @@
 ["p","7.2","MIP/SOP/PROD/003 OB Removal"],
 ["p","7.3","MIP/SOP/ENG/009 Perawatan Jalan Hauling"],
 ["h","L","Lampiran 1: Diagram Alir"],
-["img","assets/fig/sop-010-fig2.png","Diagram alir Pembuatan dan Perawatan Jalan Tambang",""]]};
+["img","dokumen/png/sop-eng-010-gambar-2.png","Diagram alir Pembuatan dan Perawatan Jalan Tambang",""]]};

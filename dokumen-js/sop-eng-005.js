@@ -55,7 +55,7 @@
 ["p","6.2.3.2","Pastikan bahwa dilakukan pembentukan sump di posisi terendah dari lantai pit untuk pengumpulan air limbah tambang yang kemudian dipompa ke luar pit"],
 ["p","6.2.3.3","Lakukan pemeriksaan serta perhitungan jumlah unit pompa, kapasitas pompa terpasang apakah sudah sesuai dengan kebutuhan dalam perencanaan."],
 ["h","7","Diagram Alir"],
-["img","assets/fig/sop-005-diagram-alir.png","Diagram alir Pengawasan Sekuen Penambangan dengan tiga jalur: Kepala Teknik Tambang, Mining Owner, dan Mining Kontraktor. Mine planner owner melakukan pengawasan bersama mine survey dan operasi kontraktor (patok pit limit, sekuen, crest, disposal; fleet position, road, disposal, dewatering). Jika ada masalah: meeting dan koordinasi, solusi, kesimpulan dan work order, minute of meeting dan rapid memo, lalu selesai; jika tidak, kembali ke Kepala Teknik Tambang.",""],
+["img","dokumen/png/sop-eng-005-diagram-alir.png","Diagram alir Pengawasan Sekuen Penambangan dengan tiga jalur: Kepala Teknik Tambang, Mining Owner, dan Mining Kontraktor. Mine planner owner melakukan pengawasan bersama mine survey dan operasi kontraktor (patok pit limit, sekuen, crest, disposal; fleet position, road, disposal, dewatering). Jika ada masalah: meeting dan koordinasi, solusi, kesimpulan dan work order, minute of meeting dan rapid memo, lalu selesai; jika tidak, kembali ke Kepala Teknik Tambang.",""],
 ["h","8","Dokumen Terkait"],
 ["p","8.1","Peta Desain Rencana Tambang 1 Tahun"],
 ["p","8.2","Peta Desain Rencana Tambang 1 Bulan"],

@@ -59,7 +59,7 @@
 ["p","6.12","Reklamasi kembali area reklamasi yang telah dibuka kembali mengacu pada rencana yang telah disetujui ESDM."],
 ["p","6.13","Pelaporan realisasi kegiatan pembukaan kembali lahan reklamasi."],
 ["h","7","Diagram Alir"],
-["img","assets/fig/sop-012-fig1.png","Diagram alir Pembukaan Kembali Area Reklamasi",""],
+["img","dokumen/png/sop-eng-012-gambar-1.png","Diagram alir Pembukaan Kembali Area Reklamasi",""],
 ["h","8","Dokumen Terkait"],
 ["p","8.1","MIP.SOP.ENG.006 Perencanaan Reklamasi dan Biaya Reklamasi"],
 ["p","8.2","MIP.SOP.PRD.001 Land Clearing Rev 2"],

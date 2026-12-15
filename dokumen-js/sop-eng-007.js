@@ -92,7 +92,7 @@
 ["p","a.","Membuat laporan internal dengan format yang disetujui oleh Top Management. Laporan external dapat menggunakan format yang telah ditetapkan berdasarkan kebijakan dan atau peraturan perundang-undangan ."],
 ["p","","Prosedur Perencanaan Tambang Jangka Pendek secara lebih rinci dapat dilihat pada diagram alir pada halaman 7."],
 ["h","7","Diagram Alir"],
-["img","assets/fig/sop-007-diagram-alir.png","Diagram alir Perencanaan Tambang Jangka Panjang: Mining Konsultan menyusun studi kelayakan dan laporan sumberdaya dan cadangan; Mandiri Intiperkasa meninjau rencana strategis atau studi kelayakan, melakukan optimasi dan analisis sensitivitas, membuat perencanaan tambang terbuka jangka panjang, sarana dan prasarana, rencana reklamasi, rencana anggaran, dan laporan.",""],
+["img","dokumen/png/sop-eng-007-diagram-alir.png","Diagram alir Perencanaan Tambang Jangka Panjang: Mining Konsultan menyusun studi kelayakan dan laporan sumberdaya dan cadangan; Mandiri Intiperkasa meninjau rencana strategis atau studi kelayakan, melakukan optimasi dan analisis sensitivitas, membuat perencanaan tambang terbuka jangka panjang, sarana dan prasarana, rencana reklamasi, rencana anggaran, dan laporan.",""],
 ["h","8","Dokumen Terkait"],
 ["p","8.1","Perhitungan Cadangan Tertambang (MIP/FRM/ENG/003)"],
 ["p","8.2","Standar Paramater Kriteria Kelengkapan Perencanaan dan Desain (MIP/STD/ENG/002)"],

@@ -68,9 +68,9 @@ window.MIP_SITUS={
       ],
       peta:{
         "MIP-SOP-PRD-001":"lahan","MIP-SOP-PRD-002":"lahan","MIP-FRM-PRD-001":"lahan","MIP-FRM-PRD-002":"lahan",
-        "MIP-SOP-PRD-003":"ob","MIP-STD-PRD-002":"ob","MIP-FRM-PRD-003":"ob","MIP-FRM-PRD-013":"ob","MIP-FRM-PRD-015":"ob",
-        "MIP-SOP-PRD-004":"coal","MIP-INK-PRD-001":"coal","MIP-FRM-PRD-016":"coal",
-        "MIP-SOP-PRD-006":"jalan","MIP-SOP-PRD-007":"jalan","MIP-FRM-PRD-009":"jalan","MIP-FRM-PRD-010":"jalan","MIP-FRM-PRD-017":"jalan",
+        "MIP-SOP-PRD-003":"ob","MIP-STD-PRD-002":"ob","MIP-STD-PRD-003":"ob","MIP-FRM-PRD-003":"ob","MIP-FRM-PRD-013":"ob","MIP-FRM-PRD-015":"ob",
+        "MIP-SOP-PRD-004":"coal","MIP-SOP-PRD-006":"coal","MIP-STD-PRD-001":"coal","MIP-INK-PRD-001":"coal","MIP-FRM-PRD-016":"coal",
+        "MIP-SOP-PRD-007":"jalan","MIP-FRM-PRD-009":"jalan","MIP-FRM-PRD-010":"jalan","MIP-FRM-PRD-017":"jalan",
         "MIP-SOP-PRD-005":"air","MIP-SOP-PRD-008":"air","MIP-FRM-PRD-004":"air","MIP-FRM-PRD-005":"air","MIP-FRM-PRD-007":"air",
         "MIP-FRM-PRD-011":"air","MIP-FRM-PRD-014":"air"
       }

@@ -42,7 +42,7 @@
 ["p","6.1.11","Pemasangan rambu khusus DT Hauling dan LV di pasang sebelum masuk jalur Busway"],
 ["p","6.1.12","Jalan busway harus dilengkapi dengan rambu tambang sesuai kebutuhan dan di pasang patok retro."],
 ["h","7","Diagram Alir"],
-["img","assets/fig/sop-019-fig1.png","Diagram alir Pembuatan Jalan Busway",""],
+["img","dokumen/png/sop-eng-019-gambar-1.png","Diagram alir Pembuatan Jalan Busway",""],
 ["h","8","Lampiran"],
 ["p","8.1","MIP/SOP/PROD/004 - Coal Getting dan Hauling"],
 ["p","8.2","MIP/SOP/PROD/003 - OB Removal"],

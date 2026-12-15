@@ -57,7 +57,7 @@
 ["p","e.","Membuat analisis kepekaan (Sensitivity Analisis) dengan mengasumsikan parameter kenaikan dan penurunan harga jual dengan kombinasi kenaikan dan penurunan biaya produksi yang mungkin terjadi"],
 ["p","","Prosedur Pit Optimasi secara lebih rinci dapat dilihat pada diagram alir pada halaman 5."],
 ["h","7","Diagram Alir"],
-["img","assets/fig/sop-008-diagram-alir.png","Diagram alir Optimisasi Penambangan: pemutakhiran model geologi, penentuan pit limit, pit optimasi, pembuatan pit design, lalu financial model (NPV, IRR, PBP, BEP, analisis sensitivitas).",""],
+["img","dokumen/png/sop-eng-008-diagram-alir.png","Diagram alir Optimisasi Penambangan: pemutakhiran model geologi, penentuan pit limit, pit optimasi, pembuatan pit design, lalu financial model (NPV, IRR, PBP, BEP, analisis sensitivitas).",""],
 ["h","8","Dokumen Terkait"],
 ["p","8.1","Perhitungan Cadangan Tertambang (MIP/FRM/ENG/003)"],
 ["p","8.2","Standar Paramater Kriteria Kelengkapan Perencanaan dan Desain (MIP/STD/ENG/002)"],

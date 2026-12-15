@@ -157,7 +157,7 @@
 ["p","b.","Gambar section progress pengambilan lumpur."],
 ["p","c.","Nilai volume estimasi terukur dan volume lumpur terambil serta volume lumpur sisa dalam bentuk table."],
 ["h","7","Diagram Alir"],
-["img","assets/fig/sop-015-fig1.png","Diagram alir pengukuran dan perhitungan volume lumpur oleh survey: persiapan, pengukuran top/base surface, pengukuran elevasi lumpur setelah pemompaan, pengolahan data, perhitungan volume dan peta situasi, laporan, selesai.",""],
+["img","dokumen/png/sop-eng-015-gambar-1.png","Diagram alir pengukuran dan perhitungan volume lumpur oleh survey: persiapan, pengukuran top/base surface, pengukuran elevasi lumpur setelah pemompaan, pengolahan data, perhitungan volume dan peta situasi, laporan, selesai.",""],
 ["h","8","Dokumen Terkait"],
 ["p","8.3","Pengukuran bersama MIP-FRM-ENG-006"],
 ["p","8.4","Sertifikat kalibrasi Total Station dan Laser Scanner"]]};

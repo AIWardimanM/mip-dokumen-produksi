@@ -110,7 +110,7 @@
 ["ul",["Penampang melintang topo situasi awal bulan","penampang melintang topo situasi EOM terakhir","penampang melintang seam Batubara model","penampang melintang seam Batubara actual (roof & floor)","penampang melintang seam desain pit acuan","penampang dibuat berdasarkan line section Blok dan/atau Strip area finalisasi penambangan"]],
 ["h3","6.5","Halaman kelima: dokumentasi lapangan"],
 ["p","","*Peta Ortofoto & Foto Free Flight Drone Finalisasi Area Penambangan Batubara Pit B Rawa Selatan, Batubara Seam A5 Blok 22-24 Strip 73-77.*"],
-["img","assets/fig/std-006-foto-1.jpg","Foto drone area finalisasi Pit B Rawa Selatan seam A5 dengan penanda Blok 22-24 dan Strip 73-77 (tampak atas).",""],
-["img","assets/fig/std-006-foto-2.jpg","Foto drone area finalisasi Pit B Rawa Selatan seam A5 dengan penanda Blok 22-24 dan Strip 73-77 (tampak miring).",""],
+["img","dokumen/png/std-eng-006-foto-1.png","Foto drone area finalisasi Pit B Rawa Selatan seam A5 dengan penanda Blok 22-24 dan Strip 73-77 (tampak atas).",""],
+["img","dokumen/png/std-eng-006-foto-2.png","Foto drone area finalisasi Pit B Rawa Selatan seam A5 dengan penanda Blok 22-24 dan Strip 73-77 (tampak miring).",""],
 ["p","","*Dokumentasi Kegiatan Pengecekkan Mineout Final Seam A5 dengan Metode Test Pit.*"],
-["img","assets/fig/std-006-foto-3.jpg","Dokumentasi pengecekan mineout final seam A5 dengan metode test pit, 26 Juni 2024, Blok 22 Strip 73.",""]]};
+["img","dokumen/png/std-eng-006-foto-3.png","Dokumentasi pengecekan mineout final seam A5 dengan metode test pit, 26 Juni 2024, Blok 22 Strip 73.",""]]};

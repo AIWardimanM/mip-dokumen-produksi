@@ -84,7 +84,7 @@
 ["Parting batubara","Ketebalan parting ≥ 0.1 m maka parting dihitung sebagai waste. Ketebalan parting ≤ 0.1 m maka parting dihitung sebagai cadangan."]]],
 ["p","","Prosedur Perencanaan Tambang Jangka Pendek secara lebih rinci dapat dilihat pada diagram alir pada halaman 7."],
 ["h","7","Diagram Alir"],
-["img","assets/fig/sop-002-diagram-alir.png","Diagram alir Perencanaan Tambang Jangka Pendek: dari strategi penambangan long term, mine planner menyusun rencana tahunan untuk disetujui Kepala Teknik Tambang, lalu manajemen dan mine planner kontraktor menyusun rencana tahunan, triwulan, 3 bulanan, mingguan, dan harian, dengan evaluasi, pengawasan, dan koordinasi oleh MIP.",""],
+["img","dokumen/png/sop-eng-002-diagram-alir.png","Diagram alir Perencanaan Tambang Jangka Pendek: dari strategi penambangan long term, mine planner menyusun rencana tahunan untuk disetujui Kepala Teknik Tambang, lalu manajemen dan mine planner kontraktor menyusun rencana tahunan, triwulan, 3 bulanan, mingguan, dan harian, dengan evaluasi, pengawasan, dan koordinasi oleh MIP.",""],
 ["h","8","Dokumen Terkait"],
 ["p","8.1","Perhitungan Cadangan Tertambang (MIP/FRM/ENG/003)"],
 ["p","8.2","Standar Parameter Kriteria Kelengkapan Perencanaan dan Desain (MIP/STD/ENG/002)"],

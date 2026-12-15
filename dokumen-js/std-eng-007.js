@@ -74,4 +74,4 @@
 ["p","e.","**Catchment Area** (Hanya untuk Rec. Bulanan)"],
 ["p","2.3.3","**Kontraktor 1** dan **Kontraktor 2** wajib membuat **Berita Acara (BA) Realisasi Pemompaan Bulanan**, dan menyampaikan Review PICA jika terdapat ketidaksesuaian realisasi dengan rencana. BA ditandatangani bersama antara kontraktor 1 & 2 dan diketahui oleh Engineering & Produksi PT MIP."],
 ["h3","2.4","Bagan Alir"],
-["img","assets/fig/std-007-bagan-alir.png","Bagan alir Sump Operasional Bersama: PT MIP memberi instruksi perencanaan; Kontraktor 1 dan 2 menyusun plan dewatering bulanan dan berdiskusi sampai disetujui; pasang pompa; operasi dan kontrol harian dengan komunikasi dua arah; rekonsil bersama PT MIP mingguan dan bulanan; evaluasi kinerja pompa, perbaikan, dan sanksi.",""]]};
+["img","dokumen/png/std-eng-007-bagan-alir.png","Bagan alir Sump Operasional Bersama: PT MIP memberi instruksi perencanaan; Kontraktor 1 dan 2 menyusun plan dewatering bulanan dan berdiskusi sampai disetujui; pasang pompa; operasi dan kontrol harian dengan komunikasi dua arah; rekonsil bersama PT MIP mingguan dan bulanan; evaluasi kinerja pompa, perbaikan, dan sanksi.",""]]};

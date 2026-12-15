@@ -33,4 +33,4 @@
 ["Batas Blok",{"x":"Merah","bg":"#D93025","fg":"#fff"},{"x":"Kuning","bg":"#F6D22A","fg":"#1b2230"},{"x":"Pink","bg":"#E6339A","fg":"#fff"}],{"g":"Disposal"},["boundary Dsp",{"x":"Pink","bg":"#E6339A","fg":"#fff"},"",""],
 ["Crest Disposal",{"x":"Pink","bg":"#E6339A","fg":"#fff"},{"x":"Hijau","bg":"#3FA24A","fg":"#fff"},""],
 ["Toe Disposal",{"x":"Kuning","bg":"#F6D22A","fg":"#1b2230"},{"x":"Hijau","bg":"#3FA24A","fg":"#fff"},""]]],
-["img","assets/fig/std-004-daftar-pita.png","Bagan Daftar Pita Survey Site Krassi, Sembakung-Nunukan, Kal-Tara: pasangan warna pita untuk Mine Location, Control Point, dan Disposal.","Bagan asli dari dokumen."]]};
+["img","dokumen/png/std-eng-004-daftar-pita.png","Bagan Daftar Pita Survey Site Krassi, Sembakung-Nunukan, Kal-Tara: pasangan warna pita untuk Mine Location, Control Point, dan Disposal.","Bagan asli dari dokumen."]]};

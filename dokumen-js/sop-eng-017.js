@@ -60,4 +60,4 @@
 ["p","7.3","MIP/SOP/OHS/011 - Rambu Rambu Tambang"],
 ["p","7.4","MIP/SOP/OHS/014 - Keselamatan Unit Operasi Tambang"],
 ["h","8","Lampiran"],
-["img","assets/fig/sop-017-fig1.png","Diagram alir Perbaikan dan Perawatan Jalan Menggunakan Motor Grader",""]]};
+["img","dokumen/png/sop-eng-017-gambar-1.png","Diagram alir Perbaikan dan Perawatan Jalan Menggunakan Motor Grader",""]]};
