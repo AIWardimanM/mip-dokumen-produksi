@@ -18,12 +18,19 @@ function muat(rel) {
   return win;
 }
 const SITUS = muat('data/pengaturan.js').MIP_SITUS || {};
-const REG = muat('data/dokumen-daftar-induk.js').MIP_REGISTER || { docs: [] };
+/* daftar dokumen: satu berkas per departemen, data/daftar-dokumen-<dept>.js */
+const berkasDaftar = fs.readdirSync(path.join(ROOT, 'data')).filter(n => /^daftar-dokumen-[a-z]+\.js$/.test(n)).sort().map(n => 'data/' + n);
+const REG = { updated: '', docs: [] };
+berkasDaftar.forEach(r => Object.values(muat(r).MIP_DAFTAR || {}).forEach(x => {
+  REG.docs.push(...x.docs.map(d => Object.assign({ tab: r.slice(20, -3).toUpperCase() }, d))); if (x.updated > REG.updated) REG.updated = x.updated;
+}));
 const menu = SITUS.menu || {};
 const urutanJenis = (SITUS.jenis && SITUS.jenis.urutan) || ['SOP', 'INK', 'STD', 'FRM'];
 const namaJenis = j => (SITUS.jenis && SITUS.jenis[j] && SITUS.jenis[j].nama) || j;
-const peta = (SITUS.kelompok && SITUS.kelompok.peta) || {};
-const namaKelompok = {}; ((SITUS.kelompok && SITUS.kelompok.daftar) || []).forEach(k => namaKelompok[k.k] = k.n);
+const peta = {}, namaKelompok = {};
+Object.values(SITUS.kelompok || {}).forEach(g => {
+  Object.assign(peta, g.peta || {}); (g.daftar || []).forEach(k => namaKelompok[k.k] = k.n);
+});
 const sel = s => String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 /* ---------- daftar dokumen ---------- */
@@ -34,7 +41,7 @@ const docs = (REG.docs || []).map(d => {
   return Object.assign({}, d, {
     id, berkas,
     isi: ada('dokumen-js/' + berkas + '.js'),
-    pdf: ada('dokumen/pdf/' + berkas + '.pdf'),
+    pdf: ada('dokumen/pdf/mip-' + berkas + '.pdf') || ada('dokumen/pdf/' + berkas + '.pdf'),
     kel: d.kelompok || peta[id] || ''
   });
 });
@@ -46,7 +53,8 @@ docs.sort((a, b) => {
 /* ---------- halaman situs ---------- */
 const HALAMAN = [
   { kunci: 'beranda', nama: 'Beranda', alamat: '#/beranda', data: ['data/beranda.js', 'data/beranda-link-doc.js'], folder: ['hublink2026/'] },
-  { kunci: 'dokumen', nama: SITUS.menuDokumen || 'Dokumen', alamat: '#/dokumen', data: ['data/dokumen-daftar-induk.js'], folder: [] },
+  ...((SITUS.daftar && SITUS.daftar.urutan) || []).map(k => ({ kunci: SITUS.daftar[k].alamat, nama: SITUS.daftar[k].tab, alamat: '#/' + SITUS.daftar[k].alamat,
+    data: ['data/daftar-dokumen-' + k.toLowerCase() + '.js'], folder: [], jumlah: REG.docs.filter(d => d.tab === k).length })),
   { kunci: 'dokumen', nama: 'Isi satu dokumen', alamat: '#/dokumen/[ID]', data: [], folder: ['dokumen-js/', 'dokumen/pdf/', 'dokumen/png/'] },
   { kunci: 'agenda', nama: 'Agenda Tim', alamat: '#/agenda', data: ['data/agenda-tim.js'], folder: [] },
   { kunci: 'cuti', nama: 'Roster Cuti', alamat: '#/cuti', data: ['data/roster-cuti.js'], folder: [] },
@@ -80,7 +88,7 @@ const masalah = [];
 docs.forEach(d => {
   if (d.hasContent && !d.isi) masalah.push('`' + d.no + '` ditandai `hasContent` tetapi `dokumen-js/' + d.berkas + '.js` tidak ada.');
   if (!d.hasContent && d.isi) masalah.push('`dokumen-js/' + d.berkas + '.js` ada, tetapi baris `' + d.no + '` belum memakai `"hasContent":true`.');
-  if (d.isi && !d.pdf) masalah.push('`' + d.no + '` punya isi, tetapi PDF `dokumen/pdf/' + d.berkas + '.pdf` tidak ada.');
+  if (d.isi && !d.pdf) masalah.push('`' + d.no + '` punya isi, tetapi PDF `dokumen/pdf/mip-' + d.berkas + '.pdf` tidak ada.');
   if (d.isi) {
     const src = baca('dokumen-js/' + d.berkas + '.js');
     (src.match(/\["img","[^"]+"/g) || []).forEach(m => {
@@ -91,7 +99,7 @@ docs.forEach(d => {
 const dikenal = new Set(docs.map(d => d.berkas));
 const lepas = (dir, ext, label) => { if (!ada(dir)) return;
   fs.readdirSync(path.join(ROOT, dir)).filter(n => n.endsWith(ext)).forEach(n => {
-    const b = n.slice(0, -ext.length); if (![...dikenal].some(k => b === k || b.startsWith(k + '-'))) masalah.push(label + ' `' + dir + '/' + n + '` tidak punya baris di daftar induk.');
+    const b = n.slice(0, -ext.length).replace(/^mip-/, ''); if (![...dikenal].some(k => b === k || b.startsWith(k + '-'))) masalah.push(label + ' `' + dir + '/' + n + '` tidak punya baris di daftar induk.');
   }); };
 lepas('dokumen-js', '.js', 'Berkas isi'); lepas('dokumen/pdf', '.pdf', 'PDF'); lepas('dokumen/png', '.png', 'Gambar');
 HALAMAN.forEach(h => h.data.concat(h.folder).forEach(r => { if (!ada(r.replace(/\/$/, ''))) masalah.push('`' + r + '` dirujuk halaman "' + h.nama + '" tetapi tidak ditemukan.'); }));
@@ -116,7 +124,7 @@ const id = (p, i) => p + i;
 const idData = {}, idFolder = {};
 HALAMAN.forEach((h, i) => {
   const al = h.alamat.replace('#', '#35;');
-  const ekstra = h.nama === (SITUS.menuDokumen || 'Dokumen') ? '<br/>' + docs.length + ' dokumen' : '';
+  const ekstra = h.jumlah ? '<br/>' + h.jumlah + ' dokumen' : '';
   o.push('  ' + id('h', i) + '["' + h.nama + '<br/>' + al + ekstra + (tampil(h) ? '' : '<br/>(disembunyikan)') + '"]');
   h.data.forEach(x => { if (!idData[x]) { idData[x] = id('d', Object.keys(idData).length); o.push('  ' + idData[x] + '(["' + x + '"])'); } o.push('  ' + id('h', i) + ' --> ' + idData[x]); });
   h.folder.forEach(x => { if (!idFolder[x]) { idFolder[x] = id('f', Object.keys(idFolder).length); o.push('  ' + idFolder[x] + '[/"' + x + '"/]'); } o.push('  ' + id('h', i) + ' --> ' + idFolder[x]); });
