@@ -16,7 +16,7 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 | Agenda Tim | `data/agenda-tim.js` |
 | Roster Cuti | `data/roster-cuti.js` |
 | Daftar tautan | `data/tautan.js` |
-| Bagan struktur organisasi | `data/struktur-organisasi.js` (PDF ke `dokumen/struktur-organisasi/`) |
+| Bagan struktur organisasi (tiap bagan = satu tab) | `data/struktur-organisasi.js` (PDF ke `dokumen/struktur-organisasi/`); cara menambah tab: Tugas 8 |
 | Daftar email | `data/daftar-email.js` |
 | Logo dan ikon tab | `hublink2026/logo.png`, `hublink2026/favicon.png` |
 | Tampilan dan perilaku situs (jarang) | `sistem/tampilan.css`, `sistem/mesin.js` |
@@ -104,6 +104,26 @@ Hapus barisnya di berkas daftar departemennya (dari `{` sampai `},`), lalu Commi
 | Berkas `data/...` tidak dimuat oleh `index.html` | Sisa versi lama | Aman diarsipkan atau dihapus |
 
 Bisa juga dijalankan sendiri di komputer: `node .github/scripts/buat-sitemap.js` dari akar repo. Di GitHub: tab **Actions → Perbarui SITEMAP → Run workflow**.
+
+## Tugas 8. Menambah, mengubah, atau menghapus bagan struktur organisasi
+
+Setiap bagan adalah satu tab di halaman `#/struktur`. Semuanya ada di `data/struktur-organisasi.js`, di dalam daftar `tabs`. Tab pertama tampil lebih dulu. Penjelasan semua kolom ada di komentar bagian atas berkas itu.
+
+**Menambah bagan baru**
+1. Buka `data/struktur-organisasi.js` di GitHub, klik ikon pensil.
+2. Salin satu blok tab utuh, dari `{id:"site-2026",` sampai kurung kurawal penutup `}` tab itu, lalu tempel sebagai blok baru. Blok-blok dipisahkan **koma**.
+3. Ubah `id` (unik, huruf kecil, tanpa spasi), `label` (teks tombol tab), `judul`, dan `berlaku`.
+4. Susun isi `bagan` dengan pola yang sama. Satu jabatan ditulis `{t:"Nama jabatan", p:["Nama pejabat"], lv:"V", c:[ ...bawahan... ]}`. Jabatan kosong: `p:["Vacant"]`. Bawahan yang ingin berjajar sebagai kolom bercabang: beri `kolom:true` pada atasannya. Pengelompokan kolom: beri `g:"Nama kelompok"` pada bawahannya. Kartu di samping atasan (mis. staf atau auditor): `samping:[{t:"..."}]`. Garis koordinasi: `kor:"teks"` pada jabatan yang bersangkutan.
+5. Bagan yang sederhana tidak perlu `kolom`, `g`, atau `samping`: cukup `t`, `p`, `c`.
+6. Klik **Commit changes**, tunggu deploy Vercel, lalu buka `#/struktur` dan periksa tab barunya di HP dan di komputer.
+
+**PDF bagan:** simpan di `dokumen/struktur-organisasi/`, lalu tambahkan baris `pdf:"dokumen/struktur-organisasi/nama-berkas.pdf",` pada tab itu. Tombol "Buka PDF asli" muncul otomatis.
+
+**Mengubah nama atau jabatan:** cari nama itu di `data/struktur-organisasi.js` (Ctrl+F), ubah teksnya, commit. Teks di berkas ini dibatasi tanda kutip ganda, jadi jangan menulis kutip ganda di dalam teks; pakai tanda petik tunggal (') bila perlu.
+
+**Menghapus bagan lama:** hapus seluruh blok tab-nya (dari `{id:` sampai `}` penutupnya) beserta koma pemisahnya. Jangan sampai ada koma ganda atau koma yang tertinggal di ujung daftar.
+
+**Tampilan:** di layar komputer yang lebar (mulai 1200 px) bagan tampil sebagai pohon dengan garis cabang; di HP dan tablet tampil sebagai daftar bertingkat yang bisa dibuka dan ditutup per Superintendent, dengan tombol "Buka semua". Posisi kosong otomatis berwarna merah.
 
 ## Memeriksa hasil dan mengembalikan bila salah
 

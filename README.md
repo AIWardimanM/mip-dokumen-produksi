@@ -24,7 +24,7 @@ Satu menu = satu alamat = satu berkas data. Nama berkas di `data/` sama dengan n
 | Agenda Tim *(nonaktif)* | `#/agenda` | `data/agenda-tim.js` → Google Sheets |
 | Roster Cuti *(nonaktif)* | `#/cuti` | `data/roster-cuti.js` → Google Sheets |
 | Daftar Tautan | `#/tautan` | `data/tautan.js` |
-| Struktur Organisasi MIP | `#/struktur` | `data/struktur-organisasi.js` + PDF di `dokumen/struktur-organisasi/` |
+| Struktur Organisasi MIP (satu tab per bagan) | `#/struktur` | `data/struktur-organisasi.js` + PDF di `dokumen/struktur-organisasi/` |
 | Daftar Email MIP | `#/email` | `data/daftar-email.js` |
 
 Alamat lama tetap berfungsi: `#/dokumen` diarahkan ke tab Dokumen PRD, `#/d/<ID>` diarahkan ke `#/dokumen/<ID>`, dan `#/kontak` diarahkan ke `#/email`. Menu yang dimatikan di `data/pengaturan.js` diarahkan ke Beranda.
@@ -51,7 +51,7 @@ data/                          ISI SITUS: satu berkas per menu, ini yang rutin d
   agenda-tim.js                Sumber data Agenda Tim
   roster-cuti.js               Sumber data Roster Cuti
   tautan.js                    Daftar tautan
-  struktur-organisasi.js       Bagan struktur organisasi
+  struktur-organisasi.js       Bagan struktur organisasi (daftar tab; cara menambah ada di PANDUAN-UPDATE.md, Tugas 8)
   daftar-email.js              Daftar email
 dokumen/                       BERKAS DOKUMEN: dinamai <jenis>-<dept>-<nnn>, mis. sop-prd-001
   pdf/                         PDF asli, dinamai mip-<jenis>-<dept>-<nnn>.pdf (.pdf huruf kecil)
