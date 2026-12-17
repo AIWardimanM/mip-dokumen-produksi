@@ -912,6 +912,8 @@ mip-dokumen-produksi/
 │  │  ├─ sop-eng-007-diagram-alir.png
 │  │  └─ … dan 52 berkas lagi
 │  └─ struktur-organisasi/
+│     ├─ so-site-2025-07.pdf
+│     ├─ so-site-2026-08.pdf
 │     └─ struktur-mip-site-dan-kantor-pusat.pdf
 ├─ dokumen-js/
 │  ├─ ink-eng-002.js
