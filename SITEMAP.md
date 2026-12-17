@@ -874,6 +874,13 @@ flowchart LR
 ```
 mip-dokumen-produksi/
 ├─ data/
+│  ├─ struktur/
+│  │  ├─ _contoh-so-baru.js
+│  │  ├─ so-komite-kp-2026-02.js
+│  │  ├─ so-konservasi-2026-08.js
+│  │  ├─ so-site-2025.js
+│  │  ├─ so-site-2026.js
+│  │  └─ so-tanggap-darurat-2026-10.js
 │  ├─ agenda-tim.js
 │  ├─ beranda-link-doc.js
 │  ├─ beranda.js
