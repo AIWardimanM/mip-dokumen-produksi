@@ -510,11 +510,12 @@ var SO_WIDE=false;
 function soMq(){return window.matchMedia?window.matchMedia("(min-width:1200px)"):null}
 function ocNames(a){return (a||[]).map(function(s){var v=s==="Vacant",pr=/\*\*$/.test(s),n=s.replace(/\s*\*\*$/,"");return '<span class="op'+(v?' vac':'')+'">'+esc(v?"Posisi kosong":n)+(pr?'<em>Plan promosi</em>':"")+'</span>'}).join("")}
 function ocCard(n,cnt){
-  var vk=n.p&&n.p.length===1&&n.p[0]==="Vacant";
-  return '<span class="oc'+(n.gaya?" "+esc(n.gaya):"")+(vk?" vk":"")+(cnt?" has":"")+'">'+(n.lv?'<i class="lv">'+esc(n.lv)+'</i>':"")+'<b>'+esc(n.t)+'</b>'+ocNames(n.p)+(cnt?'<em class="sm" aria-hidden="true">'+cnt+'</em>':"")+'</span>';
+  var vk=n.p&&n.p.length===1&&n.p[0]==="Vacant",nm=ocNames(n.p);
+  if(n.lajur&&n.p&&n.p.length>1)nm='<span class="opw" style="--lj:'+(+n.lajur||1)+'">'+nm+'</span>';   /* daftar nama panjang dibagi beberapa lajur di layar lebar */
+  return '<span class="oc'+(n.gaya?" "+esc(n.gaya):"")+(vk?" vk":"")+(cnt?" has":"")+'">'+(n.lv?'<i class="lv">'+esc(n.lv)+'</i>':"")+'<b>'+esc(n.t)+'</b>'+nm+(cnt?'<em class="sm" aria-hidden="true">'+cnt+'</em>':"")+'</span>';
 }
 /* lebar kolom = jumlah kolom daun di dalamnya (kolom bertingkat: manajer -> superintendent -> supervisor) */
-function ocLeaves(n){var k=n.c||[];return n.kolom&&k.length?k.reduce(function(a,c){return a+ocLeaves(c)},0):1}
+function ocLeaves(n){var k=n.c||[];if(n.w)return +n.w;return n.kolom&&k.length?k.reduce(function(a,c){return a+ocLeaves(c)},0):1}
 function ocCols(kids){
   var g=[];
   kids.forEach(function(k){var L=g[g.length-1],gg=k.g||"";if(!L||L.g!==gg){L={g:gg,k:[]};g.push(L)}L.k.push(k)});
@@ -526,11 +527,13 @@ function ocCols(kids){
 }
 function ocNode(n){
   var k=n.c||[],cnt=k.length;
+  if(n.wadah)return '<div class="on wadah">'+ocCols(k)+'</div>';   /* wadah = hanya kolom bercabang tanpa kartu atasan (mis. daftar zona) */
   var side=(n.samping||[]).map(function(s){return '<span class="on-sl'+(s.gaya==="independen"?' d':'')+'" aria-hidden="true"></span>'+ocCard(s,0)}).join("");
   var h='<div class="on'+(n.kor?' kor':'')+'">';
   if(!cnt)h+='<div class="on-r">'+ocCard(n,0)+side+'</div>';
   else h+='<details class="on-d"'+(SO_WIDE||n.buka?' open':'')+'><summary class="on-r">'+ocCard(n,cnt)+side+'</summary>'+
-    (n.kolom?ocCols(k):'<div class="on-rail">'+k.map(function(c){return '<div class="on-it">'+ocNode(c)+'</div>'}).join("")+'</div>')+'</details>';
+    (n.kolom?ocCols(k):'<div class="on-rail">'+k.map(function(c){return '<div class="on-it">'+ocNode(c)+'</div>'}).join("")+'</div>')+
+    (n.bawah&&n.bawah.length?'<div class="on-bw">'+n.bawah.map(ocNode).join("")+'</div>':"")+'</details>';
   if(n.kor)h+='<div class="on-kor">'+esc(n.kor)+'</div>';
   return h+'</div>';
 }
@@ -538,7 +541,7 @@ function ocBagan(t){
   var h="";
   if(t.legenda!==false){
     var gl=t.golongan?Object.keys(t.golongan).map(function(k){return k+" "+t.golongan[k]}).join(" · "):"";
-    h+='<div class="so-key"><b>Cara membaca</b><span><i class="k-s"></i>garis atasan ke bawahan</span><span><i class="k-d"></i>fungsi independen</span><span><i class="k-o"></i>garis koordinasi</span><span><i class="k-v"></i>merah = posisi kosong</span>'+(gl?'<span>Golongan: '+esc(gl)+'</span>':"")+'<button class="chip on-tg" type="button" data-sotg="1">Buka semua</button></div>';
+    h+='<div class="so-key"><b>Cara membaca</b><span><i class="k-s"></i>garis atasan ke bawahan</span><span><i class="k-d"></i>fungsi independen</span><span><i class="k-o"></i>garis koordinasi</span><span><i class="k-v"></i>merah = posisi kosong</span>'+(gl?'<span>Golongan: '+esc(gl)+'</span>':"")+'<span class="on-tg"><button class="chip" type="button" data-sotg="1">Buka semua</button><button class="chip" type="button" data-sotg="0">Tutup semua</button></span></div>';
   }
   h+='<div class="on-tree">'+t.bagan.map(function(s){
     if(s.pemisah)return '<div class="on-sep"><span>'+esc(s.pemisah)+'</span></div>';
@@ -547,20 +550,49 @@ function ocBagan(t){
   if(t.tanda&&t.tanda.length)h+='<div class="on-sign">'+t.tanda.map(function(x){return '<span class="oc"><span class="op">'+esc(x.peran)+(x.tgl?' · '+esc(x.tgl):"")+'</span><b>'+esc(x.nama)+'</b><span class="op">'+esc(x.jabatan||"")+'</span></span>'}).join("")+'</div>';
   return h;
 }
+var SO_BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+/* kumpulkan bagan dari berkas data/struktur/*.js (window.MIP_SO) dan tab lama di data.tabs, kelompokkan per jenis SO,
+   versi terbaru dulu (tahun-bulan disahkan). Label versi = tahun; bila satu tahun punya dua versi atau lebih = "Bulan Tahun". */
+function soKumpul(P){
+  var all=((P.data&&P.data.tabs)||[]).concat(window.MIP_SO||[]).filter(function(t){return t&&t.aktif!==false&&(t.bagan||t.top)});
+  var G={},urut=[];
+  all.forEach(function(t){
+    var j=t.jenis||t.id;t.jenis=j;t.disahkan=/^\d{4}-\d{2}$/.test(t.disahkan||"")?t.disahkan:"0000-00";
+    if(!G[j]){G[j]={id:j,label:t.jenisLabel||t.label||j,v:[]};urut.push(j)}
+    G[j].v.push(t);
+  });
+  var pr=(P.data&&P.data.urutan)||P.urutan||[];
+  urut=urut.map(function(j,i){return {j:j,o:pr.indexOf(j)<0?99:pr.indexOf(j),i:i}}).sort(function(a,b){return a.o-b.o||a.i-b.i}).map(function(x){return x.j});
+  return urut.map(function(j){
+    var g=G[j];g.v.sort(function(a,b){return a.disahkan<b.disahkan?1:a.disahkan>b.disahkan?-1:0});
+    g.v.forEach(function(t){
+      var y=t.disahkan.slice(0,4),m=+t.disahkan.slice(5),n=g.v.filter(function(x){return x.disahkan.slice(0,4)===y}).length;
+      t.vlabel=y==="0000"?(t.label||t.id):(n>1&&m?SO_BULAN[m-1]+" "+y:y);
+    });
+    return g;
+  });
+}
 function viewStruktur(P,box){
-  var T=(P.data&&P.data.tabs)||[],cur=T[0]?T[0].id:"",mq=soMq();
+  var G=soKumpul(P),mq=soMq();
+  if(!G.length){box.innerHTML='<div class="empty"><b>Segera hadir</b>Belum ada bagan struktur organisasi yang aktif.</div>';return}
+  var cj=G[0].id,cv="",hm=location.hash.match(/^#\/struktur\/([a-z0-9-]+)(?:\/(\d{4}(?:-\d{2})?))?/);
+  if(hm)G.forEach(function(g){if(g.id===hm[1]){cj=g.id;if(hm[2])g.v.forEach(function(t){if(!cv&&t.disahkan.indexOf(hm[2])===0)cv=t.id})}});
+  function grp(){return G.filter(function(g){return g.id===cj})[0]||G[0]}
+  function cur(){var g=grp();return g.v.filter(function(t){return t.id===cv})[0]||g.v[0]}
+  function simpanUrl(){var t=cur();try{history.replaceState(null,"","#/struktur/"+grp().id+(t.disahkan!=="0000-00"?"/"+t.disahkan:""))}catch(e){}}
   function draw(){
-    var t=T.filter(function(x){return x.id===cur})[0]||T[0],h="";
+    var g=grp(),t=cur(),h="";
     SO_WIDE=!!(mq&&mq.matches);
-    h+='<div class="so"><div class="seg" role="group" aria-label="Pilih bagan">'+T.map(function(x){return '<button class="chip" type="button" data-so="'+x.id+'" aria-pressed="'+(x.id===t.id)+'">'+esc(x.label)+'</button>'}).join("")+'</div>';
+    h+='<div class="so"><div class="seg" role="group" aria-label="Pilih jenis bagan">'+G.map(function(x){return '<button class="chip" type="button" data-sj="'+esc(x.id)+'" aria-pressed="'+(x.id===g.id)+'">'+esc(x.label)+(x.v.length>1?'<span class="n">'+x.v.length+'</span>':"")+'</button>'}).join("")+'</div>';
+    if(g.v.length>1)h+='<div class="so-v" role="group" aria-label="Pilih versi"><small>Versi</small>'+g.v.map(function(x,i){return '<button class="so-vb" type="button" data-sv="'+esc(x.id)+'" aria-pressed="'+(x.id===t.id)+'">'+esc(x.vlabel)+(i===0?'<i>terbaru</i>':"")+'</button>'}).join("")+'</div>';
     h+='<div class="so-hd"><div><h2>'+esc(t.judul)+'</h2><p>'+esc(t.berlaku||"")+'</p></div>'+(t.pdf?'<a class="btn" href="'+esc(t.pdf)+'" target="_blank" rel="noopener">'+ICON_EXT+'Buka PDF asli</a>':"")+'</div>';
     if(t.bagan)h+=ocBagan(t);
     else{
       h+='<div class="so-top">'+soUnit(t.top,0)+'<span class="so-stem" aria-hidden="true"></span></div>';
-      (t.groups||[]).forEach(function(g){
-        h+='<section class="so-g"><h3>'+esc(g.title)+(g.sub?'<span>'+esc(g.sub)+'</span>':"")+'</h3>';
-        if(g.chips)h+='<ul class="so-chips">'+g.chips.map(function(c){return "<li>"+esc(c)+"</li>"}).join("")+'</ul>';
-        else h+='<div class="so-grid">'+g.nodes.map(function(n){return soUnit(n,0)}).join("")+'</div>';
+      (t.groups||[]).forEach(function(gg){
+        h+='<section class="so-g"><h3>'+esc(gg.title)+(gg.sub?'<span>'+esc(gg.sub)+'</span>':"")+'</h3>';
+        if(gg.chips)h+='<ul class="so-chips">'+gg.chips.map(function(c){return "<li>"+esc(c)+"</li>"}).join("")+'</ul>';
+        else h+='<div class="so-grid">'+gg.nodes.map(function(n){return soUnit(n,0)}).join("")+'</div>';
         h+='</section>';
       });
     }
@@ -568,9 +600,9 @@ function viewStruktur(P,box){
     box.innerHTML=h+'</div>';
   }
   box.addEventListener("click",function(e){
-    var b=e.target.closest("[data-so]");if(b){cur=b.dataset.so;draw();return}
-    var tg=e.target.closest("[data-sotg]");if(tg){var op=tg.dataset.sotg==="1";box.querySelectorAll(".on-d").forEach(function(d){d.open=op});tg.dataset.sotg=op?"0":"1";tg.textContent=op?"Tutup semua":"Buka semua";return}
-    var sm=e.target.closest(".on-d>summary");if(sm&&mq&&mq.matches)e.preventDefault();   /* di layar lebar semua cabang selalu terbuka */
+    var b=e.target.closest("[data-sj]");if(b){cj=b.dataset.sj;cv="";draw();simpanUrl();return}
+    var v=e.target.closest("[data-sv]");if(v){cv=v.dataset.sv;draw();simpanUrl();return}
+    var tg=e.target.closest("[data-sotg]");if(tg){var op=tg.dataset.sotg==="1";box.querySelectorAll(".on-d").forEach(function(d){d.open=op})}
   });
   if(mq&&mq.addEventListener)mq.addEventListener("change",function(){if(box.isConnected)draw()});
   if(!window.__soPrint){window.__soPrint=1;window.addEventListener("beforeprint",function(){document.querySelectorAll(".on-d").forEach(function(d){d.open=true})})}
@@ -1099,7 +1131,7 @@ function route(){
   if(/^#\/dokumen\/?$/.test(hs)){var f1=DKODE.filter(function(k){return on(dcfg(k).alamat)})[0];if(f1){history.replaceState(null,"","#/"+dcfg(f1).alamat);hs=location.hash;dm=hs.match(/^#\/(dokumen-[a-z]+)\/?$/)}}
   if(dm){DKODE.forEach(function(k){if(dcfg(k).alamat===dm[1])dk=k});if(!dk||!on(dm[1])){history.replaceState(null,"","#/beranda");hs="#/beranda";dk=""}}
   var m=hs.match(/^#\/dokumen\/([\w-]+)/);
-  var pk=(hs.match(/^#\/(struktur|email)\/?$/)||[])[1],tab;if(pk==="email")pk="kontak";
+  var pk=/^#\/struktur(\/|$)/.test(hs)?"struktur":(hs.match(/^#\/(email)\/?$/)||[])[1],tab;if(pk==="email")pk="kontak";
   if(m){viewDetail(m[1]);tab="dok-"+String((DOCS.filter(function(x){return x.id===m[1]})[0]||{tab:DKODE[0]||""}).tab).toLowerCase()}
   else if(dk){viewList(dk);tab="dok-"+dk.toLowerCase()}
   else if(/^#\/tautan\/?$/.test(hs)){viewLinks();tab="tautan"}

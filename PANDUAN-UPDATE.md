@@ -16,7 +16,7 @@ Alur kerjanya: **GitHub (tempat berkas) → Vercel (otomatis deploy)**. Setiap k
 | Agenda Tim | `data/agenda-tim.js` |
 | Roster Cuti | `data/roster-cuti.js` |
 | Daftar tautan | `data/tautan.js` |
-| Bagan struktur organisasi (tiap bagan = satu tab) | `data/struktur-organisasi.js` (PDF ke `dokumen/struktur-organisasi/`); cara menambah tab: Tugas 8 |
+| Bagan struktur organisasi (satu berkas per versi) | `data/struktur/so-<jenis>-<tahun>-<bulan>.js` + baris `<script>` di `index.html` (PDF ke `dokumen/struktur-organisasi/`); caranya: Tugas 8 |
 | Daftar email | `data/daftar-email.js` |
 | Logo dan ikon tab | `hublink2026/logo.png`, `hublink2026/favicon.png` |
 | Tampilan dan perilaku situs (jarang) | `sistem/tampilan.css`, `sistem/mesin.js` |
@@ -105,25 +105,33 @@ Hapus barisnya di berkas daftar departemennya (dari `{` sampai `},`), lalu Commi
 
 Bisa juga dijalankan sendiri di komputer: `node .github/scripts/buat-sitemap.js` dari akar repo. Di GitHub: tab **Actions → Perbarui SITEMAP → Run workflow**.
 
-## Tugas 8. Menambah, mengubah, atau menghapus bagan struktur organisasi
+## Tugas 8. Menambah, mengubah, menyembunyikan, atau menghapus bagan struktur organisasi
 
-Setiap bagan adalah satu tab di halaman `#/struktur`. Semuanya ada di `data/struktur-organisasi.js`, di dalam daftar `tabs`. Tab pertama tampil lebih dulu. Penjelasan semua kolom ada di komentar bagian atas berkas itu.
+Setiap bagan (satu versi SO) punya **berkas sendiri** di `data/struktur/`, dinamai `so-<jenis>-<tahun>-<bulan>.js` (mis. `so-tanggap-darurat-2026-10.js`). Halaman `#/struktur` menyusun tabnya otomatis:
+- **Tab utama** = satu per jenis SO (MIP Site, Tim Konservasi, Komite KP, Tanggap Darurat). Jumlahnya tidak bertambah saat ada versi baru.
+- **Baris "Versi"** muncul di bawahnya bila jenis itu punya lebih dari satu versi. Versi terbaru ada di kiri dan bertanda "terbaru", diurutkan menurut kolom `disahkan`. Bila satu tahun punya dua versi atau lebih, labelnya menjadi "Bulan Tahun" (mis. "Oktober 2026"), diurutkan dari bulan terbaru.
+- Mengklik tab utama langsung menampilkan versi terbaru.
+- Alamat langsung: `#/struktur/<jenis>/<tahun>` atau `#/struktur/<jenis>/<tahun-bulan>`, mis. `#/struktur/tanggap-darurat/2026-10`.
 
-**Menambah bagan baru**
-1. Buka `data/struktur-organisasi.js` di GitHub, klik ikon pensil.
-2. Salin satu blok tab utuh, dari `{id:"site-2026",` sampai kurung kurawal penutup `}` tab itu, lalu tempel sebagai blok baru. Blok-blok dipisahkan **koma**.
-3. Ubah `id` (unik, huruf kecil, tanpa spasi), `label` (teks tombol tab), `judul`, dan `berlaku`.
-4. Susun isi `bagan` dengan pola yang sama. Satu jabatan ditulis `{t:"Nama jabatan", p:["Nama pejabat"], lv:"V", c:[ ...bawahan... ]}`. Jabatan kosong: `p:["Vacant"]`. Bawahan yang ingin berjajar sebagai kolom bercabang: beri `kolom:true` pada atasannya. Pengelompokan kolom: beri `g:"Nama kelompok"` pada bawahannya. Kartu di samping atasan (mis. staf atau auditor): `samping:[{t:"..."}]`. Garis koordinasi: `kor:"teks"` pada jabatan yang bersangkutan.
-5. Bagan yang sederhana tidak perlu `kolom`, `g`, atau `samping`: cukup `t`, `p`, `c`.
-6. Klik **Commit changes**, tunggu deploy Vercel, lalu buka `#/struktur` dan periksa tab barunya di HP dan di komputer.
+**Menambah versi baru dari jenis SO yang sudah ada** (mis. revisi Tanggap Darurat)
+1. Buka `data/struktur/so-tanggap-darurat-2026-10.js` di GitHub, salin seluruh isinya.
+2. Buat berkas baru di folder yang sama dengan nama `so-tanggap-darurat-<tahun>-<bulan>.js` (Add file > Create new file) dan tempel isinya.
+3. Ubah `id` (harus unik, ikuti nama berkas), `disahkan` ("TAHUN-BULAN" pengesahan baru), `judul`, `berlaku`, `pdf`, dan isi `bagan`. Kolom `jenis` dan `jenisLabel` **jangan diubah** supaya masuk ke tab yang sama.
+4. Di `index.html`, tambahkan satu baris `<script src="data/struktur/so-tanggap-darurat-<tahun>-<bulan>.js"></script>` di bawah baris SO lainnya.
+5. Simpan PDF-nya di `dokumen/struktur-organisasi/`, mis. `so-tanggap-darurat-<tahun>-<bulan>.pdf`.
+6. Commit semuanya, tunggu deploy Vercel, lalu periksa `#/struktur` di HP dan di komputer.
 
-**PDF bagan:** simpan di `dokumen/struktur-organisasi/`, lalu tambahkan baris `pdf:"dokumen/struktur-organisasi/nama-berkas.pdf",` pada tab itu. Tombol "Buka PDF asli" muncul otomatis.
+**Menambah jenis SO yang baru:** salin `data/struktur/_contoh-so-baru.js`, beri nama `so-<jenis>-<tahun>-<bulan>.js`, ubah `jenis` (huruf kecil, tanpa spasi), `jenisLabel` (teks tab), `aktif:true`, dan isinya. Tambahkan barisnya di `index.html`. Bila ingin tab utama itu berada di urutan tertentu, tambahkan nilai `jenis`-nya pada daftar `urutan` di `data/struktur-organisasi.js`.
 
-**Mengubah nama atau jabatan:** cari nama itu di `data/struktur-organisasi.js` (Ctrl+F), ubah teksnya, commit. Teks di berkas ini dibatasi tanda kutip ganda, jadi jangan menulis kutip ganda di dalam teks; pakai tanda petik tunggal (') bila perlu.
+**Menyembunyikan satu versi tanpa menghapusnya:** ubah `aktif:true` menjadi `aktif:false` di berkasnya. Untuk menampilkannya lagi, kembalikan ke `true`. Bila semua versi satu jenis disembunyikan, tab utamanya ikut hilang.
 
-**Menghapus bagan lama:** hapus seluruh blok tab-nya (dari `{id:` sampai `}` penutupnya) beserta koma pemisahnya. Jangan sampai ada koma ganda atau koma yang tertinggal di ujung daftar.
+**Mengubah nama atau jabatan:** buka berkas bagan yang bersangkutan, cari nama itu (Ctrl+F), ubah teksnya, commit. Teks dibatasi tanda kutip ganda, jadi jangan menulis kutip ganda di dalam teks; pakai tanda petik tunggal (') bila perlu.
 
-**Tampilan:** di layar komputer yang lebar (mulai 1200 px) bagan tampil sebagai pohon dengan garis cabang; di HP dan tablet tampil sebagai daftar bertingkat yang bisa dibuka dan ditutup per Superintendent, dengan tombol "Buka semua". Posisi kosong otomatis berwarna merah.
+**Menghapus versi:** hapus berkasnya di `data/struktur/` **dan** baris `<script>`-nya di `index.html`. Berkas PDF-nya di `dokumen/struktur-organisasi/` boleh ikut dihapus.
+
+**Membuka dan menutup cabang:** klik kartu yang punya angka kecil di sudutnya (jumlah bawahan) untuk membuka atau menutup cabangnya. Tombol "Buka semua" dan "Tutup semua" ada di atas bagan. Di layar komputer yang lebar (mulai 1200 px) semua cabang terbuka saat halaman dibuka; di HP hanya cabang yang diberi `buka:true` yang terbuka.
+
+Cara menyusun isi `bagan` (jabatan, kolom bercabang, kartu samping, posisi kosong, garis koordinasi) dijelaskan di komentar bagian atas `data/struktur-organisasi.js`.
 
 ## Memeriksa hasil dan mengembalikan bila salah
 
