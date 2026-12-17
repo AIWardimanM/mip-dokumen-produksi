@@ -112,6 +112,7 @@ Setiap bagan (satu versi SO) punya **berkas sendiri** di `data/struktur/`, dinam
 - **Baris "Versi"** muncul di bawahnya bila jenis itu punya lebih dari satu versi. Versi terbaru ada di kiri dan bertanda "terbaru", diurutkan menurut kolom `disahkan`. Bila satu tahun punya dua versi atau lebih, labelnya menjadi "Bulan Tahun" (mis. "Oktober 2026"), diurutkan dari bulan terbaru.
 - Mengklik tab utama langsung menampilkan versi terbaru.
 - Alamat langsung: `#/struktur/<jenis>/<tahun>` atau `#/struktur/<jenis>/<tahun-bulan>`, mis. `#/struktur/tanggap-darurat/2026-10`.
+- **Nama PDF asli** (di `dokumen/struktur-organisasi/`): `so-<jenis>-<tahun>-<bulan>.pdf`, dengan `<jenis>` dan `<tahun>-<bulan>` sama seperti kolom `jenis` dan `disahkan` di berkas SO-nya. Contoh: `so-site-2026-08.pdf`, `so-tanggap-darurat-2026-10.pdf`. Huruf kecil semua, tanpa spasi, ekstensi `.pdf` huruf kecil. Baris `pdf:` di berkas SO harus menulis nama yang sama persis.
 
 **Menambah versi baru dari jenis SO yang sudah ada** (mis. revisi Tanggap Darurat)
 1. Buka `data/struktur/so-tanggap-darurat-2026-10.js` di GitHub, salin seluruh isinya.

@@ -5,7 +5,7 @@
    aktif       : false = bagan ini disembunyikan dari situs (berkas tetap boleh disimpan) */
 (window.MIP_SO=window.MIP_SO||[]).push(
 {id:"site-2025",
-     jenis:"site",jenisLabel:"MIP Site",disahkan:"2025-07",aktif:true,label:"MIP Site 2025",judul:"Struktur Organisasi MIP Site dan Kantor Pusat (2025)",berlaku:"Disahkan 1 Juli 2025",pdf:"dokumen/struktur-organisasi/struktur-mip-site-dan-kantor-pusat.pdf",
+     jenis:"site",jenisLabel:"MIP Site",disahkan:"2025-07",aktif:true,label:"MIP Site 2025",judul:"Struktur Organisasi MIP Site dan Kantor Pusat (2025)",berlaku:"Disahkan 1 Juli 2025",pdf:"dokumen/struktur-organisasi/so-site-2025-07.pdf",
      catatan:"*act. = pelaksana tugas. Tanggal disahkan diambil dari tanda tangan pada bagan.",
      bagan:[
        {judul:"Kantor Pusat",pohon:{t:"Board of Director",gaya:"utama",samping:[{t:"Internal Auditor",gaya:"independen"}],kolom:true,c:[

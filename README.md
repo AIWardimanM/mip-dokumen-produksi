@@ -57,7 +57,7 @@ data/                          ISI SITUS: satu berkas per menu, ini yang rutin d
 dokumen/                       BERKAS DOKUMEN: dinamai <jenis>-<dept>-<nnn>, mis. sop-prd-001
   pdf/                         PDF asli, dinamai mip-<jenis>-<dept>-<nnn>.pdf (.pdf huruf kecil)
   png/                         Gambar/diagram di dalam isi dokumen (.png), dinamai <berkas>-<slug>.png
-  struktur-organisasi/         PDF asli bagan organisasi
+  struktur-organisasi/         PDF asli bagan organisasi, dinamai so-<jenis>-<tahun>-<bulan>.pdf (mis. so-site-2026-08.pdf)
 dokumen-js/                    Isi lengkap dokumen (.js), satu berkas per dokumen
 hublink2026/                   GAMBAR SITUS
   logo.png  favicon.png        Logo Mandiri Coal dan ikon tab

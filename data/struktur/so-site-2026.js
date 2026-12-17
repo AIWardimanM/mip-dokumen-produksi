@@ -6,7 +6,7 @@
 (window.MIP_SO=window.MIP_SO||[]).push(
 {id:"site-2026",
      jenis:"site",jenisLabel:"MIP Site",disahkan:"2026-08",aktif:true,label:"MIP Site 2026",judul:"Struktur Organisasi MIP Site dan Kantor Pusat (2026)",berlaku:"Disahkan 1 Agustus 2026",
-     /* pdf:"dokumen/struktur-organisasi/struktur-mip-site-2026.pdf", */
+     pdf:"dokumen/struktur-organisasi/so-site-2026-08.pdf",
      catatan:"*Staff koordinator khusus Support Office Tarakan.",
      golongan:{VI:"Manager",V:"Superintendent",IV:"Supervisor",III:"Staff"},
      tanda:[{peran:"Prepared by",nama:"Abdul Muid B.R",jabatan:"HR Div. Head",tgl:"01 Agustus 2026"},

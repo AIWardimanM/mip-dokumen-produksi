@@ -3,7 +3,8 @@
 
    A. BAGAN POHON (garis atasan-bawahan; dipakai tab "MIP Site 2026")
       Kolom tab : id (unik, huruf kecil), label (teks tombol tab), judul, berlaku (mis. "Disahkan 1 Agustus 2026"),
-                  pdf (opsional, PDF asli di dokumen/struktur-organisasi/), catatan (opsional),
+                  pdf (opsional) PDF asli di dokumen/struktur-organisasi/, dinamai so-<jenis>-<tahun>-<bulan>.pdf
+                  (jenis dan tahun-bulan sama dengan kolom jenis dan disahkan; huruf kecil, ekstensi .pdf), catatan (opsional),
                   golongan (opsional) {VI:"Manager",...} untuk keterangan golongan di legenda, legenda:false (opsional) untuk
                   menyembunyikan legenda, tanda (opsional) kotak pengesahan [{peran,nama,jabatan,tgl}].
       bagan     : daftar bagian dari atas ke bawah. Tiap bagian berupa
