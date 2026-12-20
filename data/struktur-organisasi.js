@@ -54,6 +54,6 @@
 (window.MIP_PAGES=window.MIP_PAGES||{}).struktur={
   judul:"Struktur Organisasi MIP",
   deskripsi:"Bagan struktur organisasi PT Mandiri Intiperkasa. Pilih jenis bagan, lalu pilih versinya.",
-  urutan:["site","konservasi","komite-kp","tanggap-darurat"],
+  urutan:["site","engineering","konservasi","komite-kp","tanggap-darurat"],
   data:{tabs:[]}
 };
