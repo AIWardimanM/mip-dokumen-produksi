@@ -876,6 +876,7 @@ mip-dokumen-produksi/
 ├─ data/
 │  ├─ struktur/
 │  │  ├─ _contoh-so-baru.js
+│  │  ├─ so-eng-2025.js
 │  │  ├─ so-komite-kp-2026-02.js
 │  │  ├─ so-konservasi-2026-08.js
 │  │  ├─ so-site-2025.js
@@ -912,8 +913,11 @@ mip-dokumen-produksi/
 │  │  ├─ sop-eng-007-diagram-alir.png
 │  │  └─ … dan 52 berkas lagi
 │  └─ struktur-organisasi/
+│     ├─ so-komite-kp-2026-02.pdf
+│     ├─ so-konservasi-2026-08.PDF
 │     ├─ so-site-2025-07.pdf
 │     ├─ so-site-2026-08.pdf
+│     ├─ so-tanggap-darurat-2026-10.pdf
 │     └─ struktur-mip-site-dan-kantor-pusat.pdf
 ├─ dokumen-js/
 │  ├─ ink-eng-002.js
@@ -947,6 +951,8 @@ mip-dokumen-produksi/
 │  ├─ favicon.png
 │  └─ logo.png
 ├─ Mockup/
+│  ├─ 261216_3_Mockup 3 SO Baru MIP 2026_1.html
+│  ├─ 261216_3_Mockup 3 SO Baru MIP 2026_2.html
 │  └─ mockup_261211_1_beranda-full.png
 ├─ sistem/
 │  ├─ mesin.js
