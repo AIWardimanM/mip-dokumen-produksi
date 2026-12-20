@@ -879,6 +879,7 @@ mip-dokumen-produksi/
 │  │  ├─ so-eng-2025.js
 │  │  ├─ so-komite-kp-2026-02.js
 │  │  ├─ so-konservasi-2026-08.js
+│  │  ├─ so-proper-2025.js
 │  │  ├─ so-site-2025.js
 │  │  ├─ so-site-2026.js
 │  │  └─ so-tanggap-darurat-2026-10.js
@@ -915,6 +916,7 @@ mip-dokumen-produksi/
 │  └─ struktur-organisasi/
 │     ├─ so-komite-kp-2026-02.pdf
 │     ├─ so-konservasi-2026-08.PDF
+│     ├─ so-proper-2025-08.pdf
 │     ├─ so-site-2025-07.pdf
 │     ├─ so-site-2026-08.pdf
 │     ├─ so-tanggap-darurat-2026-10.pdf
