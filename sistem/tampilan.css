@@ -504,7 +504,20 @@ footer .ctl{border-left:4px solid var(--red);padding:2px 0 2px 12px;max-width:80
 .so-key .k-s,.so-key .k-d,.so-key .k-o{width:26px;height:0}
 .so-key .k-s{border-top:2px solid #8A93B2}.so-key .k-d{border-top:2px dashed var(--ink)}.so-key .k-o{border-top:2px dotted var(--navy)}
 .so-key .k-v{width:14px;height:14px;margin-top:-2px;background:#FDE7E9;border:1.5px dashed var(--red)}
-.so-key .on-tg{margin-left:auto;min-height:44px}
+.so-key .on-tg{display:flex;gap:8px;margin-left:auto}
+.so-key .on-tg .chip,.so .seg .chip{min-height:44px}
+.so .seg .chip .n{margin-left:8px;padding:0 6px;border-radius:99px;background:var(--wash);color:var(--navy);opacity:1}
+.so .seg .chip[aria-pressed=true] .n{background:#fff}
+.so-v{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0 14px;padding-left:14px;border-left:2px solid #8A93B2}
+.so-v small{font:600 12.5px var(--body);color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+.so-vb{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--navy);background:#fff;border-radius:99px;font:600 15px/1.2 var(--body);color:var(--navy);cursor:pointer}
+.so-vb[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.so-vb i{font:600 11.5px var(--body);font-style:normal;background:var(--navy);color:#fff;border-radius:99px;padding:1px 8px}
+.opw{display:block}.opw .op{break-inside:avoid}
+.on.wadah>.on-cols{margin-left:0}
+.on-bw{margin:8px 0 0 14px;padding-left:12px;border-left:2px solid var(--lk)}
+.on-bw>.on{position:relative}
+.on-bw>.on::before{content:"";position:absolute;left:-12px;top:20px;width:12px;border-top:2px solid var(--lk)}
 .on-tree{--lk:#8A93B2;margin-top:16px}
 .on-sec{margin:0 0 20px;padding:16px;background:#fff;border:1.5px solid var(--line);border-radius:4px}
 .on-st{margin:0 0 12px;font:700 22px/1.05 var(--head);letter-spacing:.02em;color:var(--navy-d)}
@@ -545,11 +558,8 @@ footer .ctl{border-left:4px solid var(--red);padding:2px 0 2px 12px;max-width:80
 .on-sign{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin:6px 0 10px}
 .on-sign .oc{min-width:190px}
 @media (min-width:1200px){
-  .so-key .on-tg{display:none}
   .on-tree{position:relative;left:50%;width:min(1360px,calc(100vw - 48px));transform:translateX(-50%)}
-  .on-d>summary{cursor:default}
-  .oc .sm{display:none}
-  .oc.has{padding-right:10px}
+  .opw{columns:var(--lj,1);column-gap:12px}
   .on-r{flex-direction:row;justify-content:center;align-items:center;gap:0}
   .on-r>.oc{width:200px}
   .on-r>.oc+.oc,.on-r>.on-sl+.oc{margin-left:0}
@@ -571,11 +581,12 @@ footer .ctl{border-left:4px solid var(--red);padding:2px 0 2px 12px;max-width:80
   .on-col::before{left:50%;top:calc(var(--gh) * -1);height:var(--gh);width:0;border-top:0;border-left:2px solid var(--lk)}
   .on-col>.on>.on-r,.on-col>.on>.on-d>.on-r{display:block}
   .on-col .oc{width:auto}
-  .on-col .on-r>.oc{width:auto}
+  .on-col .on-r>.oc{width:auto;flex:1 1 auto;min-width:0}
   .on-col .on-rail{margin:8px 0 0 5px;padding-left:8px}
   .on-col .on-it::before{left:-8px;width:8px}
   .on-cols .on-cols{margin-top:14px}
   .on-col .oc{padding:6px 7px}
+  .on-col .oc.has{padding-right:30px}
   .on-col .oc b{font-size:15px;overflow-wrap:break-word}
   .on-col .oc .op{font-size:14px}
   .on-sec .on-tr>.on>.on-d>.on-r>.oc:first-child{width:240px}
@@ -583,6 +594,12 @@ footer .ctl{border-left:4px solid var(--red);padding:2px 0 2px 12px;max-width:80
   .on-cols.one .on-col>.on>.on-d>.on-r{display:flex;justify-content:center}
   .on-cols.one .on-col>.on>.on-d>.on-r>.oc{width:240px}
   .on-sec>.on-tr>.on>.on-d>.on-r{justify-content:center}
+  .on.wadah>.on-cols{margin-top:0}
+  .on.wadah>.on-cols::before{display:none}
+  .on-bw{position:relative;display:flex;justify-content:center;margin:14px 0 0;padding:0;border:0}
+  .on-bw::before{content:"";position:absolute;left:50%;top:-14px;height:14px;border-left:2px solid var(--lk)}
+  .on-bw .on-r>.oc{width:220px}
+  .on-bw>.on::before{display:none}
 }
 @media print{.so .seg,.so-hd .btn,.so-key .on-tg{display:none!important}.on-sec{break-inside:avoid}}
 
