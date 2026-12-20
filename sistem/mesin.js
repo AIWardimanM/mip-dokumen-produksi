@@ -394,7 +394,7 @@ var PGDEF={
 var _pt={};
 function pageTopo(k){return _pt[k]||(_pt[k]=topo({cls:"topo heroTopo",w:640,h:400,n:21,cx:335,cy:200,rx:250,ry:150,sx:-64,sy:20,ph:(hsh(k)%628)/100,la:-.95,ra:(hsh(k+"r")%628)/100,rl0:100,par:"xMaxYMid meet"}))}
 /* tab Daftar Email: pencarian + filter perusahaan/departemen/jabatan + shortcut topik + salin */
-var EK={q:"",per:{},div:{},jab:{},jen:{},topik:"",off:{},fc:false,rc:false};
+var EK={q:"",per:{},div:{},jab:{},jen:{},topik:"",off:{},fcs:{jab:1,jen:1},gc:{}};
 function initials(n){var p=n.replace(/[^A-Za-z ]/g," ").trim().split(/\s+/);return ((p[0]||"?").charAt(0)+(p.length>1?p[p.length-1].charAt(0):"")).toUpperCase()}
 function copyText(s,btn){
   var o=btn.textContent;
@@ -440,7 +440,9 @@ function viewKontak(P,box){
     if(!el||!el.dataset)return "";
     if(el.dataset.k)return 'input[data-k="'+el.dataset.k+'"][data-v="'+(window.CSS&&CSS.escape?CSS.escape(el.dataset.v):el.dataset.v)+'"]';
     if(el.dataset.tp)return 'button[data-tp="'+el.dataset.tp+'"]';
-    if(el.dataset.col)return 'button[data-col="'+el.dataset.col+'"]';
+    if(el.dataset.fs)return 'button[data-fs="'+el.dataset.fs+'"]';
+    if(el.dataset.gt)return 'button[data-gt="'+el.dataset.gt+'"]';
+    if(el.dataset.dg)return 'input[data-dg="'+el.dataset.dg+'"]';
     if(el.dataset.cg)return 'input[data-cg="'+el.dataset.cg+'"]';
     if(el.dataset.grp)return 'input[data-grp="'+el.dataset.grp+'"]';
     if(el.dataset.row)return 'input[data-row="'+el.dataset.row+'"]';
@@ -452,19 +454,21 @@ function viewKontak(P,box){
     var list=rows.filter(function(r){return ok(r,"",t)});
     var chosen=list.filter(function(r){return !EK.off[r.id]});
     function cnt(skip,f){return rows.filter(function(r){return f(r)&&ok(r,skip,t)}).length}
-    var fh='<div class="ek-fh"><b>Filter</b><span class="ek-fa"><button type="button" class="ek-rs" data-reset>Reset</button><button type="button" class="ek-tg" data-col="f" aria-expanded="'+(EK.fc?"false":"true")+'" title="'+(EK.fc?"Perluas filter":"Ciutkan filter")+'">'+(EK.fc?"Perluas ▾":"Ciutkan ▴")+'</button></span></div>';
-    var h=fh+
-      (PK.length>1?'<section><h3>Perusahaan<span>pilih satu atau lebih</span></h3>'+PK.map(function(c){return cb("per",c,cname(c),cnt("per",function(r){return r.c===c}))}).join("")+'</section>':'')+
-      '<section><h3>Departemen<span>pilih satu atau lebih</span></h3>';
+    var CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    function sec(key,title,body,n){var o=!EK.fcs[key];return '<section class="ek-s"><button type="button" class="ek-sh" data-fs="'+key+'" aria-expanded="'+(o?"true":"false")+'"><span class="ek-st"><b>'+title+'</b>'+(n?'<span class="ek-sel" title="Filter aktif">'+n+'</span>':'')+'</span>'+CHEV+'</button>'+(o?'<div class="ek-sb">'+body+'</div>':'')+'</section>'}
+    var fh='<div class="ek-fh"><b>Filter</b><span class="ek-fa"><button type="button" class="ek-rs" data-reset>Reset</button></span></div><div class="ek-fx"><button type="button" class="ek-rs" data-fa="1">Ciutkan semua</button><button type="button" class="ek-rs" data-fa="0">Perluas semua</button></div>';
+    var dep='';
     KLN.forEach(function(k,ki){
       var ds=(KLC[k]||[]).filter(function(d){return D[d]}),on=ds.filter(function(d){return EK.div[d]}).length,tot=cnt("div",function(r){return r.ki===ki});
-      h+='<div class="ek-g"><label class="ek-cb grp k'+ki+'"><input type="checkbox" data-grp="'+ki+'"'+(on===ds.length&&ds.length?" checked":"")+(on&&on<ds.length?' data-ind="1"':"")+'><span class="ek-bx"></span><span class="ek-tx">'+esc(k)+'</span><span class="ek-n">'+tot+'</span></label><div class="ek-sub">'+
+      dep+='<div class="ek-g"><label class="ek-cb grp k'+ki+'"><input type="checkbox" data-grp="'+ki+'"'+(on===ds.length&&ds.length?" checked":"")+(on&&on<ds.length?' data-ind="1"':"")+'><span class="ek-bx"></span><span class="ek-tx">'+esc(k)+'</span><span class="ek-n">'+tot+'</span></label><div class="ek-sub">'+
         ds.map(function(d){return cb("div",d,dname(d),cnt("div",function(r){return r.d===d}))}).join("")+'</div></div>';
     });
-    if(others.length)h+='<div class="ek-g"><div class="ek-cb grp ot"><span class="ek-tx">Tanpa klasifikasi</span></div><div class="ek-sub">'+others.map(function(d){return cb("div",d,dname(d),cnt("div",function(r){return r.d===d}))}).join("")+'</div></div>';
-    h+='</section><section><h3>Jabatan</h3>'+JB.map(function(j){return cb("jab",j,j,cnt("jab",function(r){return r.j===j}))}).join("")+cb("jab","(kosong)","Tanpa jabatan",cnt("jab",function(r){return !r.j}))+'</section>'+
-      '<section><h3>Jenis email</h3>'+cb("jen","Perusahaan","Email perusahaan",cnt("jen",function(r){return r.p==="Perusahaan"}))+cb("jen","Pribadi","Email pribadi (Gmail/Yahoo)",cnt("jen",function(r){return r.p==="Pribadi"}))+'</section>';
-    fe.innerHTML=EK.fc?fh:h;fe.classList.toggle("col",EK.fc);fe.scrollTop=st;
+    if(others.length)dep+='<div class="ek-g"><div class="ek-cb grp ot"><span class="ek-tx">Tanpa klasifikasi</span></div><div class="ek-sub">'+others.map(function(d){return cb("div",d,dname(d),cnt("div",function(r){return r.d===d}))}).join("")+'</div></div>';
+    var h=fh+(PK.length>1?sec("per","Perusahaan",PK.map(function(c){return cb("per",c,cname(c),cnt("per",function(r){return r.c===c}))}).join(""),Object.keys(EK.per).length):"")+
+      sec("div","Departemen",dep,Object.keys(EK.div).length)+
+      sec("jab","Jabatan",JB.map(function(j){return cb("jab",j,j,cnt("jab",function(r){return r.j===j}))}).join("")+cb("jab","(kosong)","Tanpa jabatan",cnt("jab",function(r){return !r.j})),Object.keys(EK.jab).length)+
+      sec("jen","Jenis email",cb("jen","Perusahaan","Email perusahaan",cnt("jen",function(r){return r.p==="Perusahaan"}))+cb("jen","Pribadi","Email pribadi (Gmail/Yahoo)",cnt("jen",function(r){return r.p==="Pribadi"})),Object.keys(EK.jen).length);
+    fe.innerHTML=h;fe.scrollTop=st;
     Array.prototype.forEach.call(fe.querySelectorAll("input[data-ind]"),function(x){x.indeterminate=true});
     var nf=Object.keys(EK.per).length+Object.keys(EK.div).length+Object.keys(EK.jab).length+Object.keys(EK.jen).length+(EK.topik?1:0);
     document.getElementById("ekfn").textContent=nf?String(nf):"";document.getElementById("ekfn").hidden=!nf;
@@ -482,18 +486,21 @@ function viewKontak(P,box){
     if(tpe)tpe.innerHTML='<div class="ek-tph"><b>Shortcut topik</b><span>Klik untuk memilih otomatis daftar To dan CC topik itu</span></div><div class="ek-tpl">'+TPL.map(function(t){var m=TM[t.id];return '<button type="button" class="ek-tpb'+(EK.topik===t.id?" on":"")+'" data-tp="'+esc(t.id)+'" aria-pressed="'+(EK.topik===t.id?"true":"false")+'">'+esc(t.nama)+'<span class="ek-n">'+(m.to+m.cc)+'</span></button>'}).join("")+'</div>'+
       (tpA?'<p class="ek-tpi"><b>'+esc(tpA.nama)+'</b>: '+tpA.to+' penerima To dan '+tpA.cc+' CC. Hilangkan centang pada email yang tidak perlu, lalu salin To dan CC secara terpisah.</p>':'');
     var out='<div class="ek-chips">'+(chips||'<span class="ek-none">Belum ada filter aktif. Menampilkan semua email.</span>')+'</div>'+
-      '<div class="ek-bar"><div class="count" aria-live="polite">'+list.length+' dari '+rows.length+' email cocok · <b>'+chosen.length+'</b> dipilih untuk disalin</div><div class="ek-btns">'+(tpA?'<button class="btn pri" type="button" id="ekct"'+(nTo?"":" disabled")+'>Salin To ('+nTo+')</button><button class="btn pri" type="button" id="ekcc"'+(nCc?"":" disabled")+'>Salin CC ('+nCc+')</button>':'')+'<button class="btn ek-tg2" type="button" data-col="r" aria-expanded="'+(EK.rc?"false":"true")+'">'+(EK.rc?"Perluas daftar ▾":"Ciutkan daftar ▴")+'</button><button class="btn'+(tpA?"":" pri")+'" type="button" id="ekcp"'+(chosen.length?"":" disabled")+'>Salin '+(tpA?"semua ":"")+chosen.length+' email</button><button class="btn" type="button" id="ekcn"'+(chosen.length?"":" disabled")+'>Salin nama + email</button></div></div>';
-    if(EK.rc)out+='<p class="ek-tpi">Daftar email disembunyikan ('+list.length+' email cocok). Tombol salin tetap bekerja untuk email yang dipilih.</p>';
-    else if(!list.length)out+='<div class="empty"><b>Tidak ada email yang cocok</b>Coba kata kunci lain atau kurangi filter.<br><button class="btn" type="button" data-reset>Hapus pencarian dan filter</button></div>';
+      '<div class="ek-bar"><div class="count" aria-live="polite">'+list.length+' dari '+rows.length+' email cocok · <b>'+chosen.length+'</b> dipilih untuk disalin</div><div class="ek-btns">'+(tpA?'<button class="btn pri" type="button" id="ekct"'+(nTo?"":" disabled")+'>Salin To ('+nTo+')</button><button class="btn pri" type="button" id="ekcc"'+(nCc?"":" disabled")+'>Salin CC ('+nCc+')</button>':'')+'<button class="btn" type="button" data-ga="1">Ciutkan semua</button><button class="btn" type="button" data-ga="0">Perluas semua</button><button class="btn'+(tpA?"":" pri")+'" type="button" id="ekcp"'+(chosen.length?"":" disabled")+'>Salin '+(tpA?"semua ":"")+chosen.length+' email</button><button class="btn" type="button" id="ekcn"'+(chosen.length?"":" disabled")+'>Salin nama + email</button></div></div>';
+    if(!list.length)out+='<div class="empty"><b>Tidak ada email yang cocok</b>Coba kata kunci lain atau kurangi filter.<br><button class="btn" type="button" data-reset>Hapus pencarian dan filter</button></div>';
     else{
-      out+='<div class="ek-tb"><table><thead><tr><th class="ek-ck"><label class="ek-cb one"><input type="checkbox" data-all aria-label="Pilih semua yang tampil"'+(chosen.length===list.length?" checked":"")+'><span class="ek-bx"></span></label></th><th>Nama</th><th>Email</th><th>Departemen</th><th>Jabatan</th></tr></thead><tbody>';
-      var gc={};list.forEach(function(r){var g=gc[r.c]||(gc[r.c]={n:0,on:0});g.n++;if(!EK.off[r.id])g.on++});
-      var pc=null;
-      list.forEach(function(r){var on=!EK.off[r.id],ro=role(r);
-        if(r.c!==pc){pc=r.c;var g=gc[pc];out+='<tr class="ek-gh c'+r.ci+'"><td class="ek-ck"><label class="ek-cb one"><input type="checkbox" data-cg="'+esc(pc)+'" aria-label="Pilih semua email '+esc(cname(pc))+' yang tampil"'+(g.on===g.n?" checked":"")+(g.on&&g.on<g.n?' data-ind="1"':"")+'><span class="ek-bx"></span></label></td><td colspan="4"><b>'+esc(cname(pc))+'</b><span class="ek-n">'+g.n+' email</span></td></tr>'}
+      out+='<div class="ek-tb"><table><thead><tr><th class="ek-ck"><label class="ek-cb one"><input type="checkbox" data-all aria-label="Pilih semua yang tampil"'+(chosen.length===list.length?" checked":"")+'><span class="ek-bx"></span></label></th><th>Nama</th><th>Email</th><th>Jabatan</th></tr></thead><tbody>';
+      var gc={},gd={};
+      list.forEach(function(r){var k2=r.c+"|"+r.d,g=gc[r.c]||(gc[r.c]={n:0,on:0}),g2=gd[k2]||(gd[k2]={n:0,on:0});g.n++;g2.n++;if(!EK.off[r.id]){g.on++;g2.on++}});
+      function cbx(attr,val,lbl,g){return '<td class="ek-ck"><label class="ek-cb one"><input type="checkbox" '+attr+'="'+esc(val)+'" aria-label="'+esc(lbl)+'"'+(g.on===g.n?" checked":"")+(g.on&&g.on<g.n?' data-ind="1"':"")+'><span class="ek-bx"></span></label></td>'}
+      var pc=null,pd=null;
+      list.forEach(function(r){var on=!EK.off[r.id],ro=role(r),k2=r.c+"|"+r.d;
+        if(r.c!==pc){pc=r.c;pd=null;var g=gc[pc];out+='<tr class="ek-gh c'+r.ci+'">'+cbx("data-cg",pc,"Pilih semua email "+cname(pc)+" yang tampil",g)+'<td colspan="3"><button type="button" class="ek-gt" data-gt="'+esc(pc)+'" aria-expanded="'+(EK.gc[pc]?"false":"true")+'">'+CHEV+'<b>'+esc(cname(pc))+'</b><span class="ek-n">'+g.on+' dari '+g.n+' dipilih</span></button></td></tr>'}
+        if(EK.gc[pc])return;
+        if(k2!==pd){pd=k2;var g2=gd[k2];out+='<tr class="ek-gd">'+cbx("data-dg",k2,"Pilih semua "+r.dn+" "+cname(pc),g2)+'<td colspan="3"><button type="button" class="ek-gt" data-gt="'+esc(k2)+'" aria-expanded="'+(EK.gc[k2]?"false":"true")+'">'+CHEV+'<b>'+esc(r.dn)+'</b><span class="ek-n">'+g2.on+' dari '+g2.n+' dipilih</span></button></td></tr>'}
+        if(EK.gc[k2])return;
         out+='<tr'+(on?"":' class="off"')+'><td class="ek-ck"><label class="ek-cb one"><input type="checkbox" data-row="'+r.id+'" aria-label="Pilih '+esc(r.e)+'"'+(on?" checked":"")+'><span class="ek-bx"></span></label></td>'+
           '<td class="ek-nm">'+hl(r.n,t)+'</td><td class="ek-em"><a href="mailto:'+esc(r.e)+'" title="'+esc(r.e)+'">'+hl(r.e,t)+'</a>'+(ro?'<em class="ek-ro '+ro+'">'+(ro==="to"?"To":"CC")+'</em>':"")+(r.p==="Pribadi"?'<em>pribadi</em>':"")+'</td>'+
-          '<td><div class="ek-dv">'+hl(r.dn,t)+'</div>'+(r.ki>=0?'<span class="ek-kb k'+r.ki+'">'+esc(KLN[r.ki])+'</span>':'<span class="ek-nil">tanpa klasifikasi</span>')+'</td>'+
           '<td>'+(r.j?'<span class="ek-jb">'+hl(r.j,t)+'</span>':'<span class="ek-nil">—</span>')+'</td></tr>'});
       out+='</tbody></table></div>';
     }
@@ -510,12 +517,19 @@ function viewKontak(P,box){
     if(el.dataset.k){if(el.checked)EK[el.dataset.k][el.dataset.v]=1;else delete EK[el.dataset.k][el.dataset.v];redraw()}
     else if(el.dataset.grp!=null&&el.dataset.grp!==""){var ds=(KLC[KLN[+el.dataset.grp]]||[]).filter(function(d){return D[d]});ds.forEach(function(d){if(el.checked)EK.div[d]=1;else delete EK.div[d]});redraw()}
     else if(el.dataset.cg){cur.list.forEach(function(r){if(r.c===el.dataset.cg){if(el.checked)delete EK.off[r.id];else EK.off[r.id]=1}});redraw()}
+    else if(el.dataset.dg){cur.list.forEach(function(r){if(r.c+"|"+r.d===el.dataset.dg){if(el.checked)delete EK.off[r.id];else EK.off[r.id]=1}});redraw()}
     else if(el.dataset.row!=null&&el.dataset.row!==""){if(el.checked)delete EK.off[el.dataset.row];else EK.off[el.dataset.row]=1;redraw()}
     else if(el.hasAttribute("data-all")){cur.list.forEach(function(r){if(el.checked)delete EK.off[r.id];else EK.off[r.id]=1});redraw()}
   });
   box.addEventListener("click",function(e){
-    var b=e.target.closest("[data-col]");
-    if(b){var ck=b.dataset.col==="f"?"fc":"rc";EK[ck]=!EK[ck];redraw();return}
+    var b=e.target.closest("[data-fs]");
+    if(b){var fk=b.dataset.fs;if(EK.fcs[fk])delete EK.fcs[fk];else EK.fcs[fk]=1;redraw();return}
+    b=e.target.closest("[data-fa]");
+    if(b){EK.fcs=b.dataset.fa==="1"?{per:1,div:1,jab:1,jen:1}:{};redraw();return}
+    b=e.target.closest("[data-gt]");
+    if(b){var gk=b.dataset.gt;if(EK.gc[gk])delete EK.gc[gk];else EK.gc[gk]=1;redraw();return}
+    b=e.target.closest("[data-ga]");
+    if(b){EK.gc={};if(b.dataset.ga==="1")cur.list.forEach(function(r){EK.gc[r.c]=1;EK.gc[r.c+"|"+r.d]=1});redraw();return}
     b=e.target.closest("[data-x]");
     if(b){var p=b.dataset.x.split(":"),v=p.slice(1).join(":");
       if(p[0]==="topik"){EK.topik="";EK.off={}}else if(p[0]==="grp")(KLC[KLN[+v]]||[]).forEach(function(d){delete EK.div[d]});else delete EK[p[0]][v];

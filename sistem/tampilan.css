@@ -413,7 +413,7 @@ footer .ctl{border-left:4px solid var(--red);padding:2px 0 2px 12px;max-width:80
 .ek-tb{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(27,37,102,.05),0 10px 28px rgba(27,37,102,.07);overflow:hidden}
 .ek-tb table{width:100%;border-collapse:collapse;table-layout:fixed}
 .ek-tb th{background:#F6F7FB;text-align:left;padding:10px 8px;white-space:nowrap;font:600 13px var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)}
-.ek-tb th:nth-child(2){width:21%}.ek-tb th:nth-child(3){width:34%}.ek-tb th:nth-child(4){width:20%}.ek-tb th:nth-child(5){width:25%}
+.ek-tb th:nth-child(2){width:28%}.ek-tb th:nth-child(3){width:46%}.ek-tb th:nth-child(4){width:26%}
 .ek-tb td{padding:8px;border-top:1px solid var(--line-2);font-size:14.5px;vertical-align:middle}
 .ek-tb tr:hover td{background:var(--wash)}.ek-tb tr.off td{opacity:.45}
 .ek-tb .ek-ck{width:44px;text-align:center;padding-left:0;padding-right:0}
@@ -444,12 +444,13 @@ footer .ctl{border-left:4px solid var(--red);padding:2px 0 2px 12px;max-width:80
 .ek-em em.ek-ro.to{background:#DDF3E1;color:#1D6B2B}
 .ek-em em.ek-ro.cc{background:#E6E9F0;color:#3E4A63}
 /* baris kelompok perusahaan */
-.ek-tb tr.ek-gh td{background:#EEF0F8;border-top:1px solid var(--line);border-left:4px solid var(--navy);padding:9px 8px;font-size:15px}
+.ek-tb tr.ek-gh td{background:#EEF0F8;border-top:1px solid var(--line);padding:3px 8px;font-size:15px}
+.ek-tb tr.ek-gh td:first-child{border-left:4px solid var(--navy)}
 .ek-tb tr.ek-gh:hover td{background:#EEF0F8}
 .ek-tb tr.ek-gh b{font:700 16px var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--navy-d);margin-right:10px}
 .ek-tb tr.ek-gh .ek-n{background:#fff}
-.ek-tb tr.ek-gh.c1 td{border-left-color:#0F8B8D}.ek-tb tr.ek-gh.c2 td{border-left-color:#D98200}.ek-tb tr.ek-gh.c3 td{border-left-color:#7A3FB5}
-.ek-tb tr.ek-gh.c4 td,.ek-tb tr.ek-gh.c5 td,.ek-tb tr.ek-gh.c6 td{border-left-color:#52607F}
+.ek-tb tr.ek-gh.c1 td:first-child{border-left-color:#0F8B8D}.ek-tb tr.ek-gh.c2 td:first-child{border-left-color:#D98200}.ek-tb tr.ek-gh.c3 td:first-child{border-left-color:#7A3FB5}
+.ek-tb tr.ek-gh.c4 td:first-child,.ek-tb tr.ek-gh.c5 td:first-child,.ek-tb tr.ek-gh.c6 td:first-child{border-left-color:#52607F}
 
 .ek-jb{display:inline-block;white-space:nowrap;padding:1px 10px;border-radius:6px;background:#EBE3FA;color:#4B2E8A;font:600 13px var(--body)}
 .ek-nil{color:#A9B0C0;font-size:12.5px}
@@ -1026,3 +1027,22 @@ body.lb-open{overflow:hidden}
 }
 .nocontent .fname{margin:18px 0 0;font-size:14px;color:var(--ink-3)}
 .nocontent .fname code{font:500 13px ui-monospace,Menlo,Consolas,monospace;background:var(--wash);padding:1px 5px;border-radius:3px;color:var(--ink-2)}
+
+/* bagian filter yang bisa dilipat */
+.ek-f section.ek-s{padding:0;border-bottom:0;border-top:1px solid var(--line-2)}
+.ek-fx{display:flex;gap:16px;padding:6px 0 8px}.ek-fx .ek-rs{white-space:nowrap}
+.ek-sh{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;padding:8px 0;min-height:44px;color:var(--navy-d);cursor:pointer;font:inherit}
+.ek-sh:focus-visible,.ek-gt:focus-visible{outline:3px solid #F4B740;outline-offset:1px}
+.ek-st{display:flex;align-items:center;gap:8px}
+.ek-st b{font:700 17px var(--head);letter-spacing:.04em;text-transform:uppercase}
+.ek-sel{background:var(--navy);color:#fff;border-radius:99px;padding:0 8px;font:600 12.5px var(--body)}
+.ek-sh svg,.ek-gt svg{flex:none;transition:transform .15s}
+.ek-sh[aria-expanded=false] svg,.ek-gt[aria-expanded=false] svg{transform:rotate(-90deg)}
+.ek-sb{padding:0 0 10px}
+/* baris kelompok perusahaan dan departemen */
+.ek-gt{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:6px 0;min-height:40px;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.ek-tb tr.ek-gd td{background:#FAFBFE;border-top:1px solid var(--line-2);padding:0 8px}
+.ek-tb tr.ek-gd:hover td{background:#FAFBFE}
+.ek-tb tr.ek-gd .ek-gt{padding-left:16px}
+.ek-tb tr.ek-gd b{font:700 15px var(--body);color:var(--navy-d)}
+@media print{.ek-fx{display:none!important}}
