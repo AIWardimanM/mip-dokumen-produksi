@@ -894,13 +894,13 @@ mip-dokumen-produksi/
 │  └─ … dan 5 berkas lagi
 ├─ dokumen/
 │  ├─ pdf/
-│  │  ├─ ink-prd-001.pdf
 │  │  ├─ mip-ink-eng-002.pdf
 │  │  ├─ mip-ink-eng-003.pdf
 │  │  ├─ mip-ink-eng-004.pdf
 │  │  ├─ mip-ink-eng-008.pdf
 │  │  ├─ mip-ink-eng-009.pdf
 │  │  ├─ mip-ink-eng-010.pdf
+│  │  ├─ mip-ink-prd-001.pdf
 │  │  ├─ mip-sop-eng-001.pdf
 │  │  └─ … dan 36 berkas lagi
 │  ├─ png/
