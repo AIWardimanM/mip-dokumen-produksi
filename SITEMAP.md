@@ -916,6 +916,7 @@ mip-dokumen-produksi/
 │  │  ├─ sop-eng-007-diagram-alir.png
 │  │  └─ … dan 52 berkas lagi
 │  └─ struktur-organisasi/
+│     ├─ so-engineering-2025-09.pdf
 │     ├─ so-komite-kp-2026-02.pdf
 │     ├─ so-konservasi-2026-08.pdf
 │     ├─ so-proper-2025-08.pdf
