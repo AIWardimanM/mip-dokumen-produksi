@@ -957,16 +957,20 @@ mip-dokumen-produksi/
 ├─ Mockup/
 │  ├─ 261216_3_Mockup 3 SO Baru MIP 2026_1.html
 │  ├─ 261216_3_Mockup 3 SO Baru MIP 2026_2.html
+│  ├─ 261220_1_Mockup Update SO Existing.html
 │  └─ mockup_261211_1_beranda-full.png
 ├─ sistem/
 │  ├─ mesin.js
 │  └─ tampilan.css
+├─ CLAUDE.md
 ├─ index_gabung.html
 ├─ index_pisah.html
 ├─ index.html
 ├─ PANDUAN-UPDATE.md
 ├─ prompt-konversi-dokumen-pdf-ke-js.md
 ├─ README.md
+├─ so_model.py
+├─ so_xlsx_ke_js.py
 └─ vercel.json
 ```
 
