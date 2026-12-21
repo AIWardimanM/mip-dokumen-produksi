@@ -888,10 +888,12 @@ mip-dokumen-produksi/
 │  ├─ beranda.js
 │  ├─ daftar-dokumen-eng.js
 │  ├─ daftar-dokumen-lain.js
-│  ├─ daftar-dokumen-prd_v0.js
 │  ├─ daftar-dokumen-prd.js
 │  ├─ daftar-email.js
-│  └─ … dan 5 berkas lagi
+│  ├─ pengaturan.js
+│  ├─ roster-cuti.js
+│  ├─ struktur-organisasi.js
+│  └─ tautan.js
 ├─ dokumen/
 │  ├─ pdf/
 │  │  ├─ mip-ink-eng-002.pdf
