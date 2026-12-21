@@ -50,6 +50,15 @@
      Klik kartu yang punya angka kecil di sudutnya untuk membuka atau menutup cabangnya (komputer dan HP).
      Tombol "Buka semua" dan "Tutup semua" ada di atas bagan. Awalnya semua cabang terbuka di layar lebar;
      di HP hanya cabang yang diberi buka:true.
+
+   UPDATE KONDISI SAAT INI (bukan SO resmi). SO resmi diperbarui setahun sekali; perubahan di antaranya dicatat sebagai bagan update.
+   Berkas dibuat otomatis dari Template-Update-SO-Existing.xlsx (so_xlsx_ke_js.py), bernama so-<jenis>-update-<tahun>-<bulan>.js, dan bercirikan:
+     resmi:false                          bagan tampil di tab versi tersendiri ("Update kondisi saat ini"), lengkap dengan banner dan stempel "bukan SO resmi"
+     update:{tgl,dasar,disusun}           tanggal update (YYYY-MM-DD), id SO resmi yang menjadi dasar, nama penyusun
+   Mesin membandingkan bagan update dengan SO resmi dasarnya: GANTI (pejabat berubah), VACANT BARU, UNIT BARU, dan daftar unit yang dihapus.
+   Unit dicocokkan lewat jalur judul dari puncak bagan, jadi mengganti judul unit dihitung sebagai unit baru + unit dihapus.
+   Hanya update terbaru per jenis yang tampil, dan update otomatis tersembunyi bila ada SO resmi yang lebih baru (bulan pengesahan lebih besar).
+   Alamat langsung: #/struktur/<jenis>/update
 */
 (window.MIP_PAGES=window.MIP_PAGES||{}).struktur={
   judul:"Struktur Organisasi MIP",

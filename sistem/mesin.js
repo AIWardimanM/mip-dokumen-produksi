@@ -560,10 +560,13 @@ function soUnit(n,d){
 var SO_WIDE=false;
 function soMq(){return window.matchMedia?window.matchMedia("(min-width:1200px)"):null}
 function ocNames(a){return (a||[]).map(function(s){var v=s==="Vacant",pr=/\*\*$/.test(s),n=s.replace(/\s*\*\*$/,"");return '<span class="op'+(v?' vac':'')+'">'+esc(v?"Posisi kosong":n)+(pr?'<em>Plan promosi</em>':"")+'</span>'}).join("")}
+var SO_DIFF=true;   /* tampilkan penanda perubahan pada bagan "Update kondisi saat ini" */
+var SO_STL={g:"GANTI",v:"VACANT BARU",b:"UNIT BARU"};
 function ocCard(n,cnt){
-  var vk=n.p&&n.p.length===1&&n.p[0]==="Vacant",nm=ocNames(n.p);
+  var vk=n.p&&n.p.length===1&&n.p[0]==="Vacant",nm=ocNames(n.p),st=SO_DIFF&&n._st||"";
+  if(st&&n._o&&n._o.length)nm='<span class="op old"><span class="sr">Sebelumnya: </span>'+esc(n._o.join(", "))+'</span>'+nm;
   if(n.lajur&&n.p&&n.p.length>1)nm='<span class="opw" style="--lj:'+(+n.lajur||1)+'">'+nm+'</span>';   /* daftar nama panjang dibagi beberapa lajur di layar lebar */
-  return '<span class="oc'+(n.gaya?" "+esc(n.gaya):"")+(vk?" vk":"")+(cnt?" has":"")+'">'+(n.lv?'<i class="lv">'+esc(n.lv)+'</i>':"")+'<b>'+esc(n.t)+'</b>'+nm+(cnt?'<em class="sm" aria-hidden="true">'+cnt+'</em>':"")+'</span>';
+  return '<span class="oc'+(n.gaya?" "+esc(n.gaya):"")+(vk?" vk":"")+(cnt?" has":"")+(st?" chg-"+st:"")+'">'+(st?'<i class="bdg">'+SO_STL[st]+'</i>':"")+(n.lv?'<i class="lv">'+esc(n.lv)+'</i>':"")+'<b>'+esc(n.t)+'</b>'+nm+(cnt?'<em class="sm" aria-hidden="true">'+cnt+'</em>':"")+'</span>';
 }
 /* lebar kolom = jumlah kolom daun di dalamnya (kolom bertingkat: manajer -> superintendent -> supervisor) */
 function ocLeaves(n){var k=n.c||[];if(n.w)return +n.w;return n.kolom&&k.length?k.reduce(function(a,c){return a+ocLeaves(c)},0):1}
@@ -592,13 +595,50 @@ function ocBagan(t){
   var h="";
   if(t.legenda!==false){
     var gl=t.golongan?Object.keys(t.golongan).map(function(k){return k+" "+t.golongan[k]}).join(" · "):"";
-    h+='<div class="so-key"><b>Cara membaca</b><span><i class="k-s"></i>garis atasan ke bawahan</span><span><i class="k-d"></i>fungsi independen</span><span><i class="k-o"></i>garis koordinasi</span><span><i class="k-v"></i>merah = posisi kosong</span>'+(gl?'<span>Golongan: '+esc(gl)+'</span>':"")+'<span class="on-tg"><button class="chip" type="button" data-sotg="1">Buka semua</button><button class="chip" type="button" data-sotg="0">Tutup semua</button></span></div>';
+    h+='<div class="so-key"><b>Cara membaca</b><span><i class="k-s"></i>garis atasan ke bawahan</span><span><i class="k-d"></i>fungsi independen</span><span><i class="k-o"></i>garis koordinasi</span><span><i class="k-v"></i>merah = posisi kosong</span>'+(t.resmi===false&&SO_DIFF?'<span><i class="k-g"></i>kuning = berubah dari SO resmi</span>':"")+(gl?'<span>Golongan: '+esc(gl)+'</span>':"")+'<span class="on-tg"><button class="chip" type="button" data-sotg="1">Buka semua</button><button class="chip" type="button" data-sotg="0">Tutup semua</button></span></div>';
   }
-  h+='<div class="on-tree">'+t.bagan.map(function(s){
+  h+='<div class="on-tree'+(t.resmi===false?' upd':'')+'">'+(t.resmi===false?'<span class="so-stamp">UPDATE · BUKAN SO RESMI</span>':'')+t.bagan.map(function(s){
     if(s.pemisah)return '<div class="on-sep"><span>'+esc(s.pemisah)+'</span></div>';
     return '<section class="on-sec">'+(s.judul?'<h3 class="on-st">'+esc(s.judul)+'</h3>':'')+'<div class="on-tr">'+ocNode(s.pohon)+'</div></section>';
   }).join("")+'</div>';
   if(t.tanda&&t.tanda.length)h+='<div class="on-sign">'+t.tanda.map(function(x){return '<span class="oc"><span class="op">'+esc(x.peran)+(x.tgl?' · '+esc(x.tgl):"")+'</span><b>'+esc(x.nama)+'</b><span class="op">'+esc(x.jabatan||"")+'</span></span>'}).join("")+'</div>';
+  return h;
+}
+/* ---- Update kondisi saat ini (resmi:false): dibandingkan dengan SO resmi dasarnya ----
+   Unit dicocokkan lewat jalur judul dari puncak bagan (judul unit berganti = dihitung unit baru + unit dihapus). */
+function soKids(n){var o=[];(n.samping||[]).forEach(function(x){o.push([x,"s"])});(n.c||[]).forEach(function(x){o.push([x,"c"])});(n.bawah||[]).forEach(function(x){o.push([x,"b"])});return o}
+function soMap(t){
+  var m={},sc=0;
+  function w(n,path){m[path]=n;var cnt={};soKids(n).forEach(function(r){var k=r[1]+":"+(r[0].t||"#"),c=(cnt[k]=(cnt[k]||0)+1);w(r[0],path+"/"+k+(c>1?"~"+c:""))})}
+  (t.bagan||[]).forEach(function(s){if(s.pohon)w(s.pohon,"R"+(sc++))});
+  return m;
+}
+function soNm(a){return (a||[]).map(function(s){return String(s).replace(/\s*\*\*$/,"")})}
+function soDiff(t,base){
+  var A=soMap(base),B=soMap(t),r={g:0,v:0,b:0,hapus:[]},k;
+  for(k in B){
+    var n=B[k],o=A[k];n._st="";n._o=null;
+    if(!o){n._st="b";r.b++;continue}
+    var a=soNm(o.p),b=soNm(n.p);
+    if(a.join("|")===b.join("|"))continue;
+    var va=a.filter(function(x){return x==="Vacant"}).length,vb=b.filter(function(x){return x==="Vacant"}).length;
+    n._st=vb>va?"v":"g";r[n._st]++;
+    n._o=a.filter(function(x){return x!=="Vacant"&&b.indexOf(x)<0});
+  }
+  for(k in A){if(B[k])continue;var i=k.lastIndexOf("/");if(i<0||B[k.slice(0,i)])r.hapus.push(A[k].t||"(kelompok)")}
+  return r;
+}
+function soTgl(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");return m?(+m[3])+" "+SO_BULAN[+m[2]-1]+" "+m[1]:""}
+function soUpdBar(t,g){
+  var u=t.update||{},base=null,tg=soTgl(u.tgl);
+  g.v.forEach(function(x){if(!base&&x.id===u.dasar)base=x});base=base||g.v[0];
+  var h='<div class="so-upd" role="note"><span class="so-upd-i" aria-hidden="true">!</span><div><b>Update kondisi saat ini, bukan SO resmi.</b> Bagan ini disusun dari pembaruan internal'+(tg?' tanggal <b>'+esc(tg)+'</b>':"")+(u.disusun?' oleh '+esc(u.disusun):"")+'.'+
+    (base?' Dasar: SO resmi '+esc(base.vlabel)+(base.berlaku?' ('+esc(base.berlaku)+')':"")+'.':"")+' Untuk dokumen yang sah, gunakan versi SO resmi.</div></div>';
+  if(!base)return h;
+  var d=soDiff(t,base),tot=d.g+d.v+d.b+d.hapus.length;
+  h+='<div class="so-dif"><b>Perubahan dari SO resmi:</b>'+(tot?'<span class="cp g">'+d.g+' ganti pejabat</span><span class="cp v">'+d.v+' vacant baru</span><span class="cp b">'+d.b+' unit baru</span>'+(d.hapus.length?'<span class="cp h">'+d.hapus.length+' unit dihapus</span>':""):'<span class="cp h">tidak ada perubahan</span>')+
+    '<span class="sp">'+(tot?'<button class="btn" type="button" data-sodiff="1" aria-pressed="'+SO_DIFF+'">Tampilkan perubahan: '+(SO_DIFF?'aktif':'mati')+'</button>':"")+'<button class="btn" type="button" data-sv="'+esc(base.id)+'">Buka SO resmi '+esc(base.vlabel)+'</button></span></div>';
+  if(d.hapus.length)h+='<p class="so-del">Unit dihapus dari SO resmi: '+esc(d.hapus.join(", "))+'.</p>';
   return h;
 }
 var SO_BULAN=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
@@ -616,6 +656,11 @@ function soKumpul(P){
   urut=urut.map(function(j,i){return {j:j,o:pr.indexOf(j)<0?99:pr.indexOf(j),i:i}}).sort(function(a,b){return a.o-b.o||a.i-b.i}).map(function(x){return x.j});
   return urut.map(function(j){
     var g=G[j];g.v.sort(function(a,b){return a.disahkan<b.disahkan?1:a.disahkan>b.disahkan?-1:0});
+    g.u=g.v.filter(function(t){return t.resmi===false});g.v=g.v.filter(function(t){return t.resmi!==false});
+    g.u.sort(function(a,b){var x=(a.update&&a.update.tgl)||a.disahkan,y=(b.update&&b.update.tgl)||b.disahkan;return x<y?1:x>y?-1:0});
+    g.u=g.u.slice(0,1);   /* hanya update terbaru yang tampil */
+    if(g.v[0]&&g.u[0]&&g.v[0].disahkan>g.u[0].disahkan)g.u=[];   /* SO resmi yang lebih baru menggantikan update */
+    g.u.forEach(function(t){var tg=soTgl(t.update&&t.update.tgl);t.vlabel="Update kondisi saat ini"+(tg?" · "+tg:"")});
     g.v.forEach(function(t){
       var y=t.disahkan.slice(0,4),m=+t.disahkan.slice(5),n=g.v.filter(function(x){return x.disahkan.slice(0,4)===y}).length;
       t.vlabel=y==="0000"?(t.label||t.id):(n>1&&m?SO_BULAN[m-1]+" "+y:y);
@@ -626,17 +671,19 @@ function soKumpul(P){
 function viewStruktur(P,box){
   var G=soKumpul(P),mq=soMq();
   if(!G.length){box.innerHTML='<div class="empty"><b>Segera hadir</b>Belum ada bagan struktur organisasi yang aktif.</div>';return}
-  var cj=G[0].id,cv="",hm=location.hash.match(/^#\/struktur\/([a-z0-9-]+)(?:\/(\d{4}(?:-\d{2})?))?/);
-  if(hm)G.forEach(function(g){if(g.id===hm[1]){cj=g.id;if(hm[2])g.v.forEach(function(t){if(!cv&&t.disahkan.indexOf(hm[2])===0)cv=t.id})}});
+  var cj=G[0].id,cv="",hm=location.hash.match(/^#\/struktur\/([a-z0-9-]+)(?:\/(\d{4}(?:-\d{2})?|update))?/);
+  function lst(g){return g.v.concat(g.u)}
+  if(hm)G.forEach(function(g){if(g.id===hm[1]){cj=g.id;if(hm[2])lst(g).forEach(function(t){if(!cv&&(hm[2]==="update"?t.resmi===false:t.resmi!==false&&t.disahkan.indexOf(hm[2])===0))cv=t.id})}});
   function grp(){return G.filter(function(g){return g.id===cj})[0]||G[0]}
-  function cur(){var g=grp();return g.v.filter(function(t){return t.id===cv})[0]||g.v[0]}
-  function simpanUrl(){var t=cur();try{history.replaceState(null,"","#/struktur/"+grp().id+(t.disahkan!=="0000-00"?"/"+t.disahkan:""))}catch(e){}}
+  function cur(){var l=lst(grp());return l.filter(function(t){return t.id===cv})[0]||l[0]}
+  function simpanUrl(){var t=cur();try{history.replaceState(null,"","#/struktur/"+grp().id+(t.resmi===false?"/update":t.disahkan!=="0000-00"?"/"+t.disahkan:""))}catch(e){}}
   function draw(){
     var g=grp(),t=cur(),h="";
     SO_WIDE=!!(mq&&mq.matches);
-    h+='<div class="so"><div class="seg" role="group" aria-label="Pilih jenis bagan">'+G.map(function(x){return '<button class="chip" type="button" data-sj="'+esc(x.id)+'" aria-pressed="'+(x.id===g.id)+'">'+esc(x.label)+(x.v.length>1?'<span class="n">'+x.v.length+'</span>':"")+'</button>'}).join("")+'</div>';
-    if(g.v.length>1)h+='<div class="so-v" role="group" aria-label="Pilih versi"><small>Versi</small>'+g.v.map(function(x,i){return '<button class="so-vb" type="button" data-sv="'+esc(x.id)+'" aria-pressed="'+(x.id===t.id)+'">'+esc(x.vlabel)+(i===0?'<i>terbaru</i>':"")+'</button>'}).join("")+'</div>';
+    h+='<div class="so"><div class="seg" role="group" aria-label="Pilih jenis bagan">'+G.map(function(x){return '<button class="chip" type="button" data-sj="'+esc(x.id)+'" aria-pressed="'+(x.id===g.id)+'">'+esc(x.label)+(lst(x).length>1?'<span class="n">'+lst(x).length+'</span>':"")+'</button>'}).join("")+'</div>';
+    if(lst(g).length>1)h+='<div class="so-v" role="group" aria-label="Pilih versi"><small>Versi</small>'+g.v.map(function(x,i){return '<button class="so-vb" type="button" data-sv="'+esc(x.id)+'" aria-pressed="'+(x.id===t.id)+'">'+esc(x.vlabel)+(i===0?'<i>terbaru</i>':"")+'</button>'}).join("")+g.u.map(function(x){return '<button class="so-vb upd" type="button" data-sv="'+esc(x.id)+'" aria-pressed="'+(x.id===t.id)+'">'+esc(x.vlabel)+'<i>bukan SO resmi</i></button>'}).join("")+'</div>';
     h+='<div class="so-hd"><div><h2>'+esc(t.judul)+'</h2><p>'+esc(t.berlaku||"")+'</p></div>'+(t.pdf?'<a class="btn" href="'+esc(t.pdf)+'" target="_blank" rel="noopener">'+ICON_EXT+'Buka PDF asli</a>':"")+'</div>';
+    if(t.resmi===false)h+=soUpdBar(t,g);
     if(t.bagan)h+=ocBagan(t);
     else{
       h+='<div class="so-top">'+soUnit(t.top,0)+'<span class="so-stem" aria-hidden="true"></span></div>';
@@ -653,6 +700,7 @@ function viewStruktur(P,box){
   box.addEventListener("click",function(e){
     var b=e.target.closest("[data-sj]");if(b){cj=b.dataset.sj;cv="";draw();simpanUrl();return}
     var v=e.target.closest("[data-sv]");if(v){cv=v.dataset.sv;draw();simpanUrl();return}
+    var df=e.target.closest("[data-sodiff]");if(df){SO_DIFF=!SO_DIFF;draw();return}
     var tg=e.target.closest("[data-sotg]");if(tg){var op=tg.dataset.sotg==="1";box.querySelectorAll(".on-d").forEach(function(d){d.open=op})}
   });
   if(mq&&mq.addEventListener)mq.addEventListener("change",function(){if(box.isConnected)draw()});
