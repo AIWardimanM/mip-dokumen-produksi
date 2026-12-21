@@ -917,7 +917,7 @@ mip-dokumen-produksi/
 │  │  └─ … dan 52 berkas lagi
 │  └─ struktur-organisasi/
 │     ├─ so-komite-kp-2026-02.pdf
-│     ├─ so-konservasi-2026-08.PDF
+│     ├─ so-konservasi-2026-08.pdf
 │     ├─ so-proper-2025-08.pdf
 │     ├─ so-site-2025-07.pdf
 │     ├─ so-site-2026-08.pdf
