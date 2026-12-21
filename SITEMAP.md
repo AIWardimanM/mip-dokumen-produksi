@@ -919,8 +919,7 @@ mip-dokumen-produksi/
 │     ├─ so-proper-2025-08.pdf
 │     ├─ so-site-2025-07.pdf
 │     ├─ so-site-2026-08.pdf
-│     ├─ so-tanggap-darurat-2026-10.pdf
-│     └─ struktur-mip-site-dan-kantor-pusat.pdf
+│     └─ so-tanggap-darurat-2026-10.pdf
 ├─ dokumen-js/
 │  ├─ ink-eng-002.js
 │  ├─ ink-eng-003.js
