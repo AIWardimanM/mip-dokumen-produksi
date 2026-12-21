@@ -902,7 +902,7 @@ mip-dokumen-produksi/
 │  │  ├─ mip-ink-eng-009.pdf
 │  │  ├─ mip-ink-eng-010.pdf
 │  │  ├─ mip-sop-eng-001.pdf
-│  │  └─ … dan 40 berkas lagi
+│  │  └─ … dan 36 berkas lagi
 │  ├─ png/
 │  │  ├─ ink-eng-002-diagram-alir.png
 │  │  ├─ ink-eng-003-mesin-penyambung-pipa.png
