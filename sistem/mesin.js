@@ -279,7 +279,7 @@ function block(b){
     case "eq":return '<div class="eq">'+esc(b[1])+"</div>";
     case "sum":return '<div class="sum"><div class="st">'+esc(b[1])+"</div><dl>"+b[2].map(function(r){return "<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>"}).join("")+"</dl></div>";
     case "tl":return '<div class="tlw"><div class="cap">'+inl(b[1])+'</div><div class="tl">'+b[2].map(function(s){
-      return '<div class="s'+(s[2]?" a":"")+'"><div class="lb">'+esc(s[0])+'</div><div class="bar">'+(s[2]?"Actual":"")+"</div>"+(s[1]?'<div class="mk"><span aria-hidden="true">↑</span> '+esc(s[1])+"</div>":"")+"</div>"}).join("")+"</div></div>";
+      return '<div class="s'+(s[2]?" a":"")+'"><div class="tlb">'+esc(s[0])+'</div><div class="bar">'+(s[2]?"Actual":"")+"</div>"+(s[1]?'<div class="mk"><span aria-hidden="true">↑</span> '+esc(s[1])+"</div>":"")+"</div>"}).join("")+"</div></div>";
     case "flow":{
       var row=function(a,cls){return a.map(function(t,i){return (i?'<span class="ar" aria-hidden="true">→</span>':"")+'<div class="b '+((cls&&cls[i])||"")+'">'+esc(t)+"</div>"}).join("")};
       return '<figure class="flow"><div class="r">'+row(b[1])+'</div><div class="lab">Jalur di luar jadwal</div><div class="r">'+row(b[2],["bad","ok"])+"</div><figcaption>"+esc(b[3])+"</figcaption></figure>"}
