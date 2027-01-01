@@ -1,4 +1,4 @@
-# Sitemap Dokumen Produksi
+# Sitemap Hub Link MIP 2026
 
 > Dibuat otomatis oleh `.github/scripts/buat-sitemap.js` setiap ada commit ke `main`. **Jangan diedit manual**, perubahan akan tertimpa. Daftar induk terakhir diperbarui: 2026-12-15.
 
@@ -877,11 +877,14 @@ mip-dokumen-produksi/
 │  ├─ struktur/
 │  │  ├─ _contoh-so-baru.js
 │  │  ├─ so-eng-2025.js
+│  │  ├─ so-engineering-update-2026-12.js
 │  │  ├─ so-komite-kp-2026-02.js
 │  │  ├─ so-konservasi-2026-08.js
 │  │  ├─ so-proper-2025.js
+│  │  ├─ so-proper-update-2026-12.js
 │  │  ├─ so-site-2025.js
 │  │  ├─ so-site-2026.js
+│  │  ├─ so-site-update-2026-12.js
 │  │  └─ so-tanggap-darurat-2026-10.js
 │  ├─ agenda-tim.js
 │  ├─ beranda-link-doc.js
@@ -959,6 +962,11 @@ mip-dokumen-produksi/
 │  ├─ 261216_3_Mockup 3 SO Baru MIP 2026_2.html
 │  ├─ 261220_1_Mockup Update SO Existing.html
 │  └─ mockup_261211_1_beranda-full.png
+├─ peraturan/
+│  ├─ kebijakan-MK3L-MIP-2026-06.js
+│  ├─ kebijakan-MK3L-MIP-2026-06.pdf
+│  ├─ peraturan_perusahaan-MIP-2025-08.js
+│  └─ peraturan_perusahaan-MIP-2025-08.pdf
 ├─ sistem/
 │  ├─ mesin.js
 │  └─ tampilan.css
