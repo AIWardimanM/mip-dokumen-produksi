@@ -1094,3 +1094,29 @@ body.lb-open{overflow:hidden}
 .oc.utama .op.old{color:#E8D9B8}
 .oc .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media print{.so-dif .sp{display:none!important}.so-upd,.so-stamp,.oc .bdg{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* ===== lencana BARU di tab menu ===== */
+.tabs .wrap{padding-top:10px}
+.tabs a .baru{position:absolute;top:-8px;right:2px;padding:1px 6px;border-radius:8px;background:#F4B740;color:#1B2566;font:700 10px/13px var(--body);letter-spacing:.05em;pointer-events:none}
+
+/* ===== Peraturan MIP ===== */
+.per{padding-top:20px}
+.per-tab,.per-ver,.per-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.per-tab a,.per-ver a{text-decoration:none;font-weight:600;color:var(--navy);border:1.5px solid var(--navy);border-radius:20px;padding:6px 16px;background:#fff}
+.per-tab a[aria-current]{background:var(--navy);color:#fff}
+.per-ver{margin:12px 0 0 12px;padding-left:12px;border-left:2px solid var(--line)}
+.per-ver span{font-size:13px;text-transform:uppercase;color:var(--ink-3)}
+.per-ver a:not([aria-current]){border-color:var(--line)}
+.per-ver em{font-style:normal;font-size:11px;margin-left:8px;padding:1px 7px;border-radius:8px;background:var(--navy);color:#fff}
+.per-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:16px;background:#fff;border:1px solid var(--line)}
+.per-head h2{font:700 24px/1.2 var(--head);color:var(--navy);margin:0}
+.per-head p{margin:4px 0 0;font-size:14px;color:var(--ink-3)}
+.per-cari{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.per-cari input{flex:1;min-width:0;font:inherit;padding:10px 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff}
+.per-cari span{font-size:14px;color:var(--ink-3);white-space:nowrap}
+#perisi .doc h2{display:block}
+#perisi .doc h3{grid-template-columns:auto 1fr;column-gap:12px}
+#perisi .doc [data-sec]{scroll-margin-top:72px}
+#perisi mark{background:#FFE58A}
+@media print{.per-tab,.per-ver,.per-act,.per-cari{display:none!important}}
+#perisi .body>*{min-width:0}

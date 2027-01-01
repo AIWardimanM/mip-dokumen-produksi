@@ -134,6 +134,11 @@ Setiap bagan (satu versi SO) punya **berkas sendiri** di `data/struktur/`, dinam
 
 Cara menyusun isi `bagan` (jabatan, kolom bercabang, kartu samping, posisi kosong, garis koordinasi) dijelaskan di komentar bagian atas `data/struktur-organisasi.js`.
 
+## Tugas 9. Menambah versi peraturan
+1. Unggah `.js` dan `.pdf` ke folder `peraturan/` dengan nama `<nama>-<tahun>-<bulan>` (bulan pengesahan).
+2. Di `data/peraturan.js`, tambah satu blok pada `versi` tab terkait: `v`, `judul`, `mulai`, `sampai` (bila ada), `berkas`, `kunci` (teks dalam `[" "]` di baris pertama `.js`).
+3. Commit. Versi lama tetap bisa dibuka; label "berlaku" pindah otomatis menurut tanggal.
+
 ## Memeriksa hasil dan mengembalikan bila salah
 
 - **Cek deploy:** buka vercel.com → proyekmu → **Deployments**. Status **Ready** = sukses; **Error** = gagal.

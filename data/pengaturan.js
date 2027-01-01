@@ -47,12 +47,16 @@ window.MIP_SITUS={
     "dokumen-prd":true,
     "dokumen-eng":true,
     "dokumen-lain":true,
+    peraturan:true,
     agenda:false,     /* aktifkan setelah data/agenda-tim.js diarahkan ke spreadsheet tim Produksi */
     cuti:false,       /* aktifkan setelah data/roster-cuti.js diarahkan ke roster tim Produksi */
     tautan:true,
     struktur:true,
     email:true
   },
+
+  /* menu yang diberi lencana BARU (Beranda tidak pernah). Hapus dari daftar untuk mencabutnya; [] = tanpa lencana. */
+  lencanaBaru:["dokumen-prd","dokumen-eng","dokumen-lain","peraturan","agenda","cuti","tautan","struktur","email"],
 
   zoom:[
     {nama:"DOC Selasa sd. Minggu", url:"https://us06web.zoom.us/j/89572906444?pwd=Zjkq8L7PfS8JYvo5nIai6w0vfDfZYm.1"},

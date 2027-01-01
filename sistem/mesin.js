@@ -81,6 +81,8 @@ function buildHeader(){
   if(ut&&SITUS.zoom)ut.innerHTML=SITUS.zoom.filter(function(z){return /^https?:\/\//i.test(z.url||"")}).map(function(z){return '<a href="'+esc(z.url)+'" target="_blank" rel="noopener">'+esc(z.nama)+"</a>"}).join("");
   DKODE.forEach(function(k){var a=document.querySelector('.tabs a[data-k="dok-'+String(k).toLowerCase()+'"]');if(a)a.textContent=dcfg(k).tab});
   [].forEach.call(document.querySelectorAll(".tabs a[data-k]"),function(a){var dk=a.dataset.k.indexOf("dok-")===0,k=dk?"dokumen-"+a.dataset.k.slice(4):a.dataset.k==="kontak"?"email":a.dataset.k;if(!on(k)||(dk&&DKODE.indexOf(a.dataset.k.slice(4).toUpperCase())<0))a.hidden=true});
+  /* lencana BARU: daftar menunya di data/pengaturan.js -> lencanaBaru */
+  (SITUS.lencanaBaru||[]).forEach(function(k){var d=k.indexOf("dokumen-")===0?"dok-"+k.slice(8):k==="email"?"kontak":k,a=document.querySelector('.tabs a[data-k="'+d+'"]');if(a&&d!=="beranda")a.insertAdjacentHTML("beforeend",'<span class="baru">BARU</span>')});
 }
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var IDSET=null;
@@ -1217,6 +1219,63 @@ function viewCuti(){
   });
 }
 
+/* Peraturan MIP: daftar di data/peraturan.js, isi di peraturan/*.js */
+function viewPeraturan(tid,ver){
+  var P=window.MIP_PERATURAN||{},T=P.tab||[],t=T.filter(function(x){return x.id===tid})[0]||T[0];
+  document.title=(P.judul||"Peraturan MIP")+" · "+SITE;
+  var head='<section class="hero">'+pageTopo("peraturan")+'<div class="wrap"><span class="eyebrow">'+esc(P.eyebrow||"")+'</span><h1>'+esc(P.judul||"Peraturan MIP")+'</h1><p>'+esc(P.deskripsi||"")+'</p></div>'+benches()+'</section>';
+  if(!t){main.innerHTML=head+'<div class="wrap pg"><div class="empty"><b>Segera hadir</b>Daftar peraturan belum diisi.</div></div>';return}
+  var vs=(t.versi||[]).slice().sort(function(a,b){return b.v.localeCompare(a.v)}),now=todayISO();
+  function status(x){return x.mulai>now?"akan berlaku":x.sampai&&x.sampai<now?"berakhir":""}
+  var aktif=vs.filter(function(x){return !status(x)})[0],v=vs.filter(function(x){return x.v===ver})[0]||aktif||vs[0];
+  function bulan(s){return MON[+s.slice(5,7)-1]+" "+s.slice(0,4)}
+  var pdf=v.berkas+".pdf",url="#/peraturan/"+t.id+"/"+v.v;
+  var info="Disahkan "+bulan(v.v)+(v.mulai?" · berlaku "+fmt(v.mulai)+(v.sampai?" s.d. "+fmt(v.sampai):""):"");
+  main.innerHTML=head+'<div class="wrap per"><nav class="per-tab" aria-label="Jenis peraturan">'+
+    T.map(function(x){return '<a href="#/peraturan/'+x.id+'"'+(x===t?' aria-current="true"':"")+'>'+esc(x.label)+"</a>"}).join("")+
+    '</nav><nav class="per-ver" aria-label="Versi"><span>Versi</span>'+
+    vs.map(function(x){var s=status(x)||(x===aktif?"berlaku":"");return '<a href="#/peraturan/'+t.id+'/'+x.v+'"'+(x===v?' aria-current="true"':"")+'>'+bulan(x.v)+(s?"<em>"+s+"</em>":"")+"</a>"}).join("")+
+    '</nav><div class="per-head"><div><h2>'+esc(v.judul)+"</h2><p>"+info+'</p></div><div class="per-act"><a class="btn primary" href="'+esc(pdf)+'" download>Unduh PDF</a><a class="btn" href="'+esc(pdf)+'" target="_blank" rel="noopener">Buka PDF di tab baru</a></div></div></div>'+
+    '<div id="perisi"><div class="wrap pg"><div class="empty">Memuat isi…</div></div></div>';
+  var box=document.getElementById("perisi");
+  function gambar(){
+    if(!document.body.contains(box))return;
+    var c=CON[v.kunci];
+    if(!c){box.innerHTML='<div class="wrap pg"><div class="empty"><b>Isi belum dapat dimuat</b>Gunakan tombol PDF di atas.</div></div>';return}
+    /* daftar isi memakai blok "h"; bila tidak ada (mis. kebijakan), memakai "sub" */
+    var jb=c.blocks.some(function(b){return b[0]==="h"})?"h":"sub",toc=[],html="",n=0;
+    c.blocks.forEach(function(b){
+      if(b[0]!==jb){html+=block(b);return}
+      var id="s-per"+(++n),l=jb==="h"?b[2]:b[1];toc.push({id:id,l:l.replace(/:$/,"")});
+      html+=(jb==="h"?'<h2 id="'+id+'" data-sec="'+id+'">'+inl(l)+"</h2>":'<h4 class="sub" id="'+id+'" data-sec="'+id+'">'+inl(l)+"</h4>");
+    });
+    box.innerHTML='<div class="wrap body"><nav class="toc" aria-label="Daftar isi"><h2>Daftar isi</h2><ol>'+
+      toc.map(function(x){return '<li><a href="'+url+'" data-t="'+x.id+'">'+esc(x.l)+"</a></li>"}).join("")+
+      '</ol></nav><article><div class="per-cari"><input id="q" type="search" placeholder="Cari kata di dalam peraturan ini (tekan / untuk mulai)" aria-label="Cari kata di dalam peraturan ini"><span id="per-n" aria-live="polite"></span></div><div class="doc">'+html+"</div></article></div>";
+    setupToc();
+    var doc=box.querySelector(".doc"),asli=doc.innerHTML,jeda;
+    document.getElementById("q").addEventListener("input",function(){
+      var s=this.value.trim();clearTimeout(jeda);
+      jeda=setTimeout(function(){
+        doc.innerHTML=asli;var out=document.getElementById("per-n"),jml=0;
+        if(s.length<2){out.textContent="";setupToc2();return}
+        var w=document.createTreeWalker(doc,NodeFilter.SHOW_TEXT),nodes=[],nd,re=new RegExp("("+rx(s)+")","gi");
+        while((nd=w.nextNode()))nodes.push(nd);
+        nodes.forEach(function(x){var p=x.nodeValue.split(re);if(p.length<2)return;
+          var f=document.createDocumentFragment();p.forEach(function(q,i){if(i%2){var m=document.createElement("mark");m.textContent=q;f.appendChild(m);jml++}else f.appendChild(document.createTextNode(q))});
+          x.parentNode.replaceChild(f,x)});
+        out.textContent=jml?jml+" hasil":"Tidak ditemukan";
+        var h=doc.querySelector("mark");if(h)h.scrollIntoView({block:"center"});
+        setupToc2();
+      },200);
+    });
+    /* setelah isi digambar ulang, sorotan daftar isi dipasang lagi */
+    function setupToc2(){if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;[].forEach.call(box.querySelectorAll(".toc a"),function(l){if(l.dataset.t===en.target.dataset.sec)l.setAttribute("aria-current","true");else l.removeAttribute("aria-current")})})},{rootMargin:"-72px 0px -70% 0px"});[].forEach.call(doc.querySelectorAll("[data-sec]"),function(x){io.observe(x)})}}
+  }
+  if(CON[v.kunci])return gambar();
+  var sc=document.createElement("script");sc.src=v.berkas+".js";sc.onload=gambar;sc.onerror=gambar;document.head.appendChild(sc);
+}
+
 /* router */
 function route(){
   if(!location.hash||location.hash==="#"||location.hash==="#/")history.replaceState(null,"","#/beranda");
@@ -1234,6 +1293,7 @@ function route(){
   if(m){viewDetail(m[1]);tab="dok-"+String((DOCS.filter(function(x){return x.id===m[1]})[0]||{tab:DKODE[0]||""}).tab).toLowerCase()}
   else if(dk){viewList(dk);tab="dok-"+dk.toLowerCase()}
   else if(/^#\/tautan\/?$/.test(hs)){viewLinks();tab="tautan"}
+  else if(/^#\/peraturan(\/|$)/.test(hs)){var pr=hs.split("/");viewPeraturan(pr[2],pr[3]);tab="peraturan"}
   else if(pk){viewPage(pk);tab=pk}
   else if(/^#\/agenda\/?$/.test(hs)){viewAgenda();tab="agenda"}
   else if(/^#\/cuti\/?$/.test(hs)){viewCuti();tab="cuti"}

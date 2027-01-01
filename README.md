@@ -57,11 +57,13 @@ data/                          ISI SITUS: satu berkas per menu, ini yang rutin d
   struktur-organisasi.js       Judul halaman struktur organisasi dan panduan format bagan
   struktur/                    Satu berkas per bagan (versi SO): so-<jenis>-<tahun>-<bulan>.js. _contoh-so-baru.js = templat, tidak dimuat
   daftar-email.js              Daftar email
+  peraturan.js                 Daftar tab dan versi Peraturan MIP
 dokumen/                       BERKAS DOKUMEN: dinamai <jenis>-<dept>-<nnn>, mis. sop-prd-001
   pdf/                         PDF asli, dinamai mip-<jenis>-<dept>-<nnn>.pdf (.pdf huruf kecil)
   png/                         Gambar/diagram di dalam isi dokumen (.png), dinamai <berkas>-<slug>.png
   struktur-organisasi/         PDF asli bagan organisasi, dinamai so-<jenis>-<tahun>-<bulan>.pdf
 dokumen-js/                    Isi lengkap dokumen (.js), satu berkas per dokumen
+peraturan/                     Isi (.js) dan PDF resmi Peraturan Perusahaan dan MK3L: <nama>-<tahun>-<bulan>
 hublink2026/                   GAMBAR SITUS
   logo.png  favicon.png        Logo Mandiri Coal dan ikon tab
   perusahaan/                  Logo MIP, MKP, RML, MHA (Hub Link DOC)
@@ -96,6 +98,9 @@ Mockup/                        Gambar mockup tampilan, tidak dipakai situs
 - Gambar di dalam isi dokumen: `dokumen/png/<berkas>-<slug>.png`, dengan `<slug>` berupa kata kunci isi gambar, misalnya `sop-prd-001-diagram-alir.png`, `sop-prd-004-diagram-alir-2.png`, atau `sop-prd-008-gambar-1-profil-saluran-persegi.png`. Jalur di blok gambar pada berkas isi ditulis relatif terhadap akar situs: `dokumen/png/<nama>.png`.
 
 **Beberapa departemen dalam satu situs:** setiap departemen punya satu berkas `data/daftar-dokumen-<dept>.js` (didaftarkan ke `window.MIP_DAFTAR.<DEPT>`) dan satu tab. Nama tab, alamat, teks halaman, dan pemakaian filter kelompok diatur di `data/pengaturan.js` pada bagian `daftar`. Menambah departemen baru: buat berkas daftarnya, tambah satu `<script>` dan satu tab di `index.html`, lalu isi `daftar` dan `menu` di `pengaturan.js`.
+
+## Peraturan MIP
+`data/peraturan.js` memuat daftar tab dan versi; isi (`.js`) dan PDF resmi ada di folder `peraturan/`. Halaman digambar oleh `viewPeraturan` di `sistem/mesin.js`.
 
 ## Peta kode
 

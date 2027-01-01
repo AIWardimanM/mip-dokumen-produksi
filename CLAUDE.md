@@ -51,6 +51,7 @@ Kondisi repo sekarang: bagian "Pemeriksaan otomatis" di `SITEMAP.md` (dibuat ula
 | Dokumen PRD / ENG / Lainnya | `#/dokumen-prd`, `-eng`, `-lain` | `daftar-dokumen-<dept>.js` | `viewList`, `update` |
 | Isi satu dokumen | `#/dokumen/<ID>` | `dokumen-js/<berkas>.js`, `dokumen/pdf/` | `viewDetail`, `findPdf` |
 | Struktur Organisasi | `#/struktur`, `#/struktur/<jenis>/<tahun-bulan>` | `struktur-organisasi.js`, `struktur/so-*.js` | `viewStruktur`, `soKumpul`, `ocNode` |
+| Peraturan MIP | `#/peraturan`, `#/peraturan/<tab>/<tahun-bulan>` | `peraturan.js`, `peraturan/` | `viewPeraturan` |
 | Daftar Tautan | `#/tautan` | `tautan.js` | `viewLinks` |
 | Daftar Email | `#/email` | `daftar-email.js` | `viewKontak` |
 | Agenda Tim, Roster Cuti | `#/agenda`, `#/cuti` (nonaktif) | `agenda-tim.js`, `roster-cuti.js` | `viewAgenda`, `viewCuti` |
@@ -76,6 +77,8 @@ Alamat lama tetap hidup: `#/dokumen` menuju tab pertama, `#/d/<ID>` menuju `#/do
 - **Tambah dokumen:** baris baru di daftar departemennya; bila ber-isi, tambah `dokumen-js/...`, `dokumen/pdf/mip-...pdf`, dan gambar bila ada; set `hasContent:true`.
 - **Tambah versi atau jenis SO:** berkas baru di `data/struktur/`, satu baris `<script>` di `index.html`, PDF dengan nama baku (lihat `PANDUAN-UPDATE.md`, Tugas 8).
 - **Tambah departemen:** `data/daftar-dokumen-<dept>.js`, satu `<script>` dan satu tab di `index.html`, isi `daftar` dan `menu` di `pengaturan.js`.
+- **Tambah versi peraturan:** `.js` dan `.pdf` di `peraturan/`, satu blok di `data/peraturan.js` (`PANDUAN-UPDATE.md`, Tugas 9).
+- **Lencana BARU:** daftar `lencanaBaru` di `pengaturan.js`.
 - **Matikan menu:** `menu` di `pengaturan.js`. Ini hanya menyembunyikan tampilan; berkas datanya tetap bisa diambil.
 
 ## 8. Pemeriksaan
