@@ -894,6 +894,7 @@ mip-dokumen-produksi/
 │  ├─ daftar-dokumen-prd.js
 │  ├─ daftar-email.js
 │  ├─ pengaturan.js
+│  ├─ peraturan.js
 │  ├─ roster-cuti.js
 │  ├─ struktur-organisasi.js
 │  └─ tautan.js
