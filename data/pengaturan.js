@@ -20,7 +20,7 @@ window.MIP_SITUS={
   dept:"Produksi",
   kode:"PRD",
   perusahaan:"PT Mandiri Intiperkasa",
-  namaSitus:"Dokumen Produksi",
+  namaSitus:"Hub Link MIP 2026",
 
   /* nama departemen menurut kode pada nomor dokumen (MIP/SOP/<KODE>/001).
      Kode ini juga menjadi bagian nama berkas: sop-eng-001.js, sop-prd-001.js. */
