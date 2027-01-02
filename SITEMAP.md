@@ -958,6 +958,8 @@ mip-dokumen-produksi/
 │  │  └─ rml.webp
 │  ├─ favicon.png
 │  └─ logo.png
+├─ ma-gis/
+│  └─ ma-gis.html
 ├─ Mockup/
 │  ├─ 261216_3_Mockup 3 SO Baru MIP 2026_1.html
 │  ├─ 261216_3_Mockup 3 SO Baru MIP 2026_2.html
