@@ -139,6 +139,10 @@ Cara menyusun isi `bagan` (jabatan, kolom bercabang, kartu samping, posisi koson
 2. Di `data/peraturan.js`, tambah satu blok pada `versi` tab terkait: `v`, `judul`, `mulai`, `sampai` (bila ada), `berkas`, `kunci` (teks dalam `[" "]` di baris pertama `.js`).
 3. Commit. Versi lama tetap bisa dibuka; label "berlaku" pindah otomatis menurut tanggal.
 
+## Tugas 10. Memperbarui MaGIS
+1. Ubah nama berkas versi baru (mis. `MaGIS_v_0_0_0_14.html`) menjadi `ma-gis.html`.
+2. Unggah ke folder `ma-gis/` (menimpa yang lama), commit, lalu tekan Ctrl+F5.
+
 ## Memeriksa hasil dan mengembalikan bila salah
 
 - **Cek deploy:** buka vercel.com → proyekmu → **Deployments**. Status **Ready** = sukses; **Error** = gagal.

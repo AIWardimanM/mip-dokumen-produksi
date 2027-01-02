@@ -1276,6 +1276,19 @@ function viewPeraturan(tid,ver){
   var sc=document.createElement("script");sc.src=v.berkas+".js";sc.onload=gambar;sc.onerror=gambar;document.head.appendChild(sc);
 }
 
+/* MaGIS: aplikasi mandiri di ma-gis/ma-gis.html, ditampilkan dalam bingkai. Bingkainya disimpan di luar #main
+   supaya peta dan berkas yang sudah dibuka tidak hilang saat pindah tab (hilang bila halaman dimuat ulang). */
+function viewMagis(){
+  document.title="MaGIS · "+SITE;
+  main.innerHTML="";
+  if(!document.getElementById("magis"))main.insertAdjacentHTML("afterend",
+    '<div id="magis"><div class="mg-bar"><a href="ma-gis/ma-gis.html" target="_blank" rel="noopener">Buka MaGIS di tab baru ↗</a></div><iframe src="ma-gis/ma-gis.html" title="MaGIS, Mandiri Coal GIS" allow="fullscreen; clipboard-write; geolocation"></iframe></div>');
+}
+
+/* tinggi tab menu (bisa dua baris) dipakai untuk menghitung tinggi bingkai MaGIS */
+function tinggiTab(){var t=document.querySelector(".tabs");if(t)document.documentElement.style.setProperty("--tabsh",t.offsetHeight+"px")}
+window.addEventListener("resize",tinggiTab);
+
 /* router */
 function route(){
   if(!location.hash||location.hash==="#"||location.hash==="#/")history.replaceState(null,"","#/beranda");
@@ -1293,12 +1306,17 @@ function route(){
   if(m){viewDetail(m[1]);tab="dok-"+String((DOCS.filter(function(x){return x.id===m[1]})[0]||{tab:DKODE[0]||""}).tab).toLowerCase()}
   else if(dk){viewList(dk);tab="dok-"+dk.toLowerCase()}
   else if(/^#\/tautan\/?$/.test(hs)){viewLinks();tab="tautan"}
+  else if(/^#\/magis\/?$/.test(hs)){viewMagis();tab="magis"}
   else if(/^#\/peraturan(\/|$)/.test(hs)){var pr=hs.split("/");viewPeraturan(pr[2],pr[3]);tab="peraturan"}
   else if(pk){viewPage(pk);tab=pk}
   else if(/^#\/agenda\/?$/.test(hs)){viewAgenda();tab="agenda"}
   else if(/^#\/cuti\/?$/.test(hs)){viewCuti();tab="cuti"}
   else{viewHome();tab="beranda"}
   setTab(tab);
+  var mg=tab==="magis",bx=document.getElementById("magis");
+  if(bx)bx.hidden=!mg;
+  main.hidden=mg;document.body.classList.toggle("mgs",mg);
+  tinggiTab();
   var lb=document.getElementById("lb");if(lb&&!lb.hidden)lbClose();
   window.scrollTo(0,0);
 }

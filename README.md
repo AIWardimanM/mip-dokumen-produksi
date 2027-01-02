@@ -69,6 +69,7 @@ hublink2026/                   GAMBAR SITUS
   perusahaan/                  Logo MIP, MKP, RML, MHA (Hub Link DOC)
   kategori/  meeting/          Ikon kartu Hub Link DOC
   beranda/                     Poster dan foto galeri Beranda
+ma-gis/ma-gis.html               Aplikasi MaGIS (satu berkas mandiri)
 sistem/                        MESIN SITUS: dipakai bersama oleh semua departemen
   mesin.js                     Seluruh logika halaman (satu IIFE, 1.230 baris); peta kodenya ada di bagian "Peta kode" di bawah
   tampilan.css                 Seluruh tampilan (variabel di :root); peta bagiannya ada di bagian "Peta kode" di bawah
@@ -101,6 +102,9 @@ Mockup/                        Gambar mockup tampilan, tidak dipakai situs
 
 ## Peraturan MIP
 `data/peraturan.js` memuat daftar tab dan versi; isi (`.js`) dan PDF resmi ada di folder `peraturan/`. Halaman digambar oleh `viewPeraturan` di `sistem/mesin.js`.
+
+## MaGIS
+`ma-gis/ma-gis.html` adalah aplikasi GIS mandiri, ditampilkan dalam bingkai di `#/magis` (`viewMagis`). Versi baru: ganti nama berkas menjadi `ma-gis.html`, lalu timpa.
 
 ## Peta kode
 

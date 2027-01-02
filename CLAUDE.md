@@ -52,6 +52,7 @@ Kondisi repo sekarang: bagian "Pemeriksaan otomatis" di `SITEMAP.md` (dibuat ula
 | Isi satu dokumen | `#/dokumen/<ID>` | `dokumen-js/<berkas>.js`, `dokumen/pdf/` | `viewDetail`, `findPdf` |
 | Struktur Organisasi | `#/struktur`, `#/struktur/<jenis>/<tahun-bulan>` | `struktur-organisasi.js`, `struktur/so-*.js` | `viewStruktur`, `soKumpul`, `ocNode` |
 | Peraturan MIP | `#/peraturan`, `#/peraturan/<tab>/<tahun-bulan>` | `peraturan.js`, `peraturan/` | `viewPeraturan` |
+| MaGIS | `#/magis` | `ma-gis/ma-gis.html` (aplikasi mandiri, 2,8 MB, jangan dibaca utuh) | `viewMagis` |
 | Daftar Tautan | `#/tautan` | `tautan.js` | `viewLinks` |
 | Daftar Email | `#/email` | `daftar-email.js` | `viewKontak` |
 | Agenda Tim, Roster Cuti | `#/agenda`, `#/cuti` (nonaktif) | `agenda-tim.js`, `roster-cuti.js` | `viewAgenda`, `viewCuti` |

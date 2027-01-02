@@ -1120,3 +1120,12 @@ body.lb-open{overflow:hidden}
 #perisi mark{background:#FFE58A}
 @media print{.per-tab,.per-ver,.per-act,.per-cari{display:none!important}}
 #perisi .body>*{min-width:0}
+
+/* ===== MaGIS: bingkai selebar layar di bawah tab menu ===== */
+#magis[hidden]{display:none}
+#magis .mg-bar{height:30px;line-height:30px;padding:0 12px;text-align:right;font-size:14px;background:#fff}
+#magis iframe{display:block;width:100%;height:calc(100vh - var(--tabsh,52px) - 32px);height:calc(100dvh - var(--tabsh,52px) - 32px);min-height:420px;border:0}
+body.mgs footer{display:none}
+@media print{#magis{display:none}}
+/* layar lebar: tab menu turun ke baris kedua bila tidak muat, supaya semua tab terlihat */
+@media (min-width:721px){.tabs .wrap{flex-wrap:wrap;overflow:visible;row-gap:10px}}
